@@ -176,6 +176,7 @@ Each layer only leans on the ones above it on this page, so it reads top to bott
 | `tools/wifi-fw.sh` | Fetches the three CYW43455 firmware files (`brcmfmac43455-sdio.bin`, `.txt`, `.clm_blob`) plus the licence `copyright` into. |
 | `tools/mkapp.sh` | The app SDK (6.52.0): one C file into `NAME.APP` for `JT/APPS/` on the card. |
 | `arch/arm64/update.c`, `tools/update-sign.sh` | Self-update with a fallback kernel (9.3.0). |
+| `arch/arm64/release_key.h`, `tools/release-key.sh`, `tools/release-sign.sh` | CI-signed updates (13.27.6): the release job signs each `kernel8.img` with CI's own key, so a Pi updates with no step on the Mac. `appsig_os_ok` takes it for the kernel image only; `appsig_ok` (apps) never does. `release-key.sh` makes the key once on the Mac and sets the `JT_RELEASE_KEY` secret; `release-sign.sh` refuses a key the header does not hold. All zero means no CI key yet. |
 | `arch/arm64/store.c`, `tools/store-add.sh`, `store/` | The app store (6.55.0). |
 | `tools/plankapp.sh`, `user/pklibc/`, `store/slide.pk`, `store/code.pk` | Plank programs as apps (6.57.0). |
 | `ask.c`'s `app_build`, `relay.py`'s `build_app` | Samantha writes apps (6.59.0). |
@@ -188,10 +189,11 @@ Each layer only leans on the ones above it on this page, so it reads top to bott
 | `arch/arm64/wifi_cfg.sh` | Writes the build file `arch/arm64/wifi_cfg.h` (gitignored, never in git): the network name and its key (worked out at build time, never the. |
 | `tools/checks/wpa-test.c` | Host test for `wpa.h` against the SHA-1, HMAC-SHA1, PRF and RFC 3394 key-unwrap test vectors; run by the suite. |
 | `tools/gen/sample-song.py` | Writes `HELLO.WAV`, the sample song: 8 bars at 120 bpm in C major (bass, arpeggio pad and lead), 16 s, 16-bit mono 22050 Hz, about 690 KB, pure arithmetic so every run is byte-identical. `tools/flash-pi.sh` puts it in `JT/MUSIC/` only when the folder has no `.WAV` or `.MP3`; `tools/checks/arm64-music-check.py` plays it as a third song. |
+| `tools/gen/gen-book.py`, `docs/book/*.md`, `docs/book/page.html`, `landing/book/` | The Joshua Tree Book (13.27.4), built the way Plank's is: one chapter per Markdown file in `docs/book/`, rendered to one page at `landing/book/index.html`, with `docs/GUIDE.md` as Appendix A (its photos shrunk into `landing/book/img/`) and chapter plates in `landing/book/art/`: dithered, with scanlines, the ink baked in (a CSS mask printed as black bars in some PDF viewers). `--check` fails if the page is stale; `--pdf` prints it. |
 | `tools/gen/map.py` | Draws `docs/architecture.svg`, Joshua Tree at a glance in three panels: where it runs, the layers, talking to Samantha (13.21.3 cut it from seven, so the README stays short). Reads the app count from `landing/progress.svg`, so it cannot drift. |
 | `tools/gen/gen_stickers.py` | Draws the sticker sheet in `docs/brand/stickers/` (13.21.5): the park circle, the `joshua@tree %` prompt and "A computer, from scratch.", 3 inch SVGs (the die-cut tree is `docs/brand/tree.png` itself) with the fonts and art inside, ready for a print shop. |
 | `tools/gen/gen_readme_banner.py` | Draws `docs/brand/readme-banner.png`, the README's banner (13.24.0, issue #1156): the landing hero as a still, the park painting, the glyph in one ink, Tree Sans Display at the hero's tracking and its gold. `tools/checks/readme-banner-check.py` keeps the README on it. |
-| `tools/gen/readme-shots.py` | Takes the README's Pi screenshot, `docs/brand/readme-weather.png` (13.25.0): one headless virt boot on the park wallpaper, Weather opened from the dock with a fixed reading served by the script, a QMP screendump with rounded corners. |
+| `tools/gen/readme-shots.py` | Takes the README's Pi screenshot, `docs/brand/readme-desktop.png` (13.25.0): one headless virt boot on the park wallpaper, the bare desktop, a QMP screendump with rounded corners. |
 | `tools/gen/svgkit.py` | The kit both pictures are drawn with (6.59.2): the brand tokens' colours, spacing and radii on an 8 point grid, Tree Sans subset to each picture's letters and embedded as woff2 (through uv's fonttools), and 8 by 8 pixel icons on terracotta tiles with a dither and scan lines. |
 | `tools/gen/humans.py` | Draws `docs/apps-for-humans.svg`, the plain-words picture of how a new app reaches the Pi (the store, Samantha, or you) and what the seal means, for someone who has never read the code (6.59.1). Drawn with `svgkit.py`, like `map.py`. |
 | `tools/gen/wallraw.py` | The baked tree photo in `drivers/wallpaper.h`: `write_header` up-filters it (each byte minus the one a row above) and deflates it, about 520 KB in place of 1.5 MB of raw RGB (4.23.0); `wallpaper_rgb()` gives the raw pixels back to the fixture generators and the wallpaper checks. The kernel unpacks it on first use in `kernel/wallmap.c` (`wall_photo_get`), and `png-check.sh` fails if the un-filter is wrong. |
@@ -565,7 +567,7 @@ None of this is kernel code. It builds and runs on the Mac.
 - `fuzz_parsers.c` covers HTTP, HTML and JSON. `kmalloc_host.c` is the one heap call `drivers/fat.c` makes, as malloc, for every host build of it.
 - `fuzz_decoders.c` covers PNG and JPEG.
 - `fuzz_browser.c` (6.48.2) covers `arch/arm64/browser.c`'s `to_text` (tags, entities, `<style>` rules, forms, then `fill` and `open` on every field) and `take_cookies`.
-- `fuzz_appsig.c` (6.54.0) covers `arch/arm64/appsig.c` with the vendored BearSSL built for the host: a throwaway key signs an image through `tools/signapp.sh`, then every cut and mutation of the.
+- `fuzz_appsig.c` (6.54.0) covers `arch/arm64/appsig.c` with the vendored BearSSL built for the host: a throwaway key signs an image through `tools/signapp.sh`, then every cut and mutation of the signature is refused. Since 13.27.6 it also proves the kernel image passes `appsig_os_ok` under the app key and CI's release key (signed through `tools/release-sign.sh`), never under a third key, that the release key never passes `appsig_ok`, and that an all-zero release key trusts nothing.
 - `fuzz_uimg.c` (6.51.0) covers `arch/arm64/uimg.h`'s `uimg_ok`, the app image check, and applies every relocation it passes into a buffer of the image's own size; `tools/checks/uimg-fuzz-check.sh` runs it.
 - `fuzz_dns.c` (6.48.5) covers `drivers/dns.h`'s `dns_answer`, the DNS reply reader `drivers/net.c` calls in both kernels; `tools/checks/dns-fuzz-check.sh` runs it.
 - `fuzz_wifi.c` (6.48.4) covers `arch/arm64/wifi_proto.h`'s `escan_walk` (scan results, chosen by any access point in range), `sdpcm_parse` and `bcdc_reply`, with every short scan-entry length and a.
@@ -613,8 +615,8 @@ None of this is kernel code. It builds and runs on the Mac.
 | `landing/ad/icons/*.png` | The 26 app icons as the OS draws them: 23 rendered from `art/icons/*.svg`, plus Portfolio, Activity and Clock cropped. |
 | `tools/ad-desktop-capture.py` | Headless QEMU run that drives the real kernel over QMP (Apps grid scroll, snap Samantha and Notes, send a line) and. |
 | `tools/ad-audio.py` | Narration and sound for the ad: Samantha's ElevenLabs voice per line, the `docs/hardware/ad/music2.py` bed cut to 30 s. |
-| `landing/joshua-tree-ad-v13-nimbus.mp4` | The film on the landing (13.x), in the calm Fable style: 29 s, 1920x1080 h264, 16 steady shots under one curved horizon. |
-| `landing/joshua-tree-ad-v13-nimbus-poster.jpg` | The film's poster: the end card, the mark and Joshua Tree on the desert horizon. |
+| `landing/joshua-tree-ad.mp4` | The film on the landing (13.x), in the calm Fable style: 17 s, silent, 1920x1080 h264, 10 steady shots, real OS screens only under one curved horizon. |
+| `landing/joshua-tree-ad-poster.jpg` | The film's poster: the end card, the mark and Joshua Tree on the desert horizon. |
 
 ### Where to go next
 
@@ -1496,7 +1498,7 @@ The Claude app section of GUIDE.md has the full list.
 
 10.0 is gated on an audit against this model: what is new since the 2026-10-08 network review, read against what an account, the card and the network may and may not be trusted with. Every surface below takes input from outside the kernel.
 
-- **Self-update (9.3.0, `update.c`).** The image and its signature come over HTTPS from GitHub (host name and chain checked as for any page), and nothing touches the card until `appsig_ok` passes.
+- **Self-update (9.3.0, `update.c`).** The image and its signature come over HTTPS from GitHub (host name and chain checked as for any page), and nothing touches the card until `appsig_os_ok` passes (the app key's signature, or since 13.27.6 CI's release key's, which no app check takes).
 - **Languages (9.2.0).** `utf8_next` stops at the first byte that is not a continuation, so it never reads past a string's end.
 - **USB touch (9.0.0, `hid_layout`).** A report descriptor is the device's to write.
 - **The screen reader (9.1.0).** It speaks the dock's names through the relay's `/api/tts`, with the same token and escaping as Samantha's own answers.
@@ -1717,7 +1719,7 @@ Every QEMU check writes into its own temp directory (`tools/checks/scratch.py`).
 - `JT_KEEP_TMP=1` keeps it for debugging.
 - `tools/checks/tmp-paths-check.py` fails any new fixed `/tmp/jt-*` path.
 
-### The suite (410 checks)
+### The suite (411 checks)
 
 | What it proves | File | Mode |
 |---|---|---|
@@ -1905,7 +1907,7 @@ Every QEMU check writes into its own temp directory (`tools/checks/scratch.py`).
 | Wi-Fi scan result and frame parser fuzz (ASan/UBSan; 6.48.4) | `tools/checks/wifi-fuzz-check.sh` | once |
 | DNS reply reader fuzz, both kernels (ASan/UBSan; 6.48.5) | `tools/checks/dns-fuzz-check.sh` | once |
 | App image check fuzz (ASan/UBSan, truncation+mutation, relocations applied; 6.51.0) | `tools/checks/uimg-fuzz-check.sh` | once |
-| App signature check fuzz with the vendored BearSSL (ASan/UBSan; a throwaway key through tools/signapp.sh; cuts, mutations, a flipped image byte, another name; 6.54.0) and every store app in landing/apps signed by the shipped key (6.55.0) | `tools/checks/appsig-fuzz-check.sh` | once |
+| App signature check fuzz with the vendored BearSSL (ASan/UBSan; a throwaway key through tools/signapp.sh; cuts, mutations, a flipped image byte, another name; 6.54.0) and every store app in landing/apps signed by the shipped key (6.55.0); the kernel image under CI's release key through tools/release-sign.sh passes appsig_os_ok, never appsig_ok, and an all-zero release key trusts nothing (13.27.6) | `tools/checks/appsig-fuzz-check.sh` | once |
 | HTTP/JSON/FAT16 parser fuzz (ASan/UBSan, truncation+mutation+nasties) | `tools/checks/parser-fuzz-check.sh` | once |
 | Text-input bounds: json.c maxlen 0/1/truncation + auth const-time compare (ASan/UBSan) | `tools/checks/input-bounds-check.sh` | once |
 | Password hashing, host harness: PBKDF2-HMAC-SHA256 vectors (RFC 7914, RFC 6070 for SHA-256), legacy record upgrade, USERS.TXT parse | `tools/checks/auth-check.sh` | once |
@@ -1988,6 +1990,7 @@ Every QEMU check writes into its own temp directory (`tools/checks/scratch.py`).
 | Landing hero: a real portrait before any click (pixels, undistorted), default boot opens Samantha's face, Esc reaches the desktop, ?desktop opts out, phone and tablet hold; fails if the poster is removed | `tools/checks/hero-poster-check.mjs` | retry |
 | Landing hero: Click or Tap to boot lifts the poster onto her face well before the 60 s fallback, even after the serial log is trimmed | `tools/checks/landing-poster-click-check.mjs` | once |
 | Landing page never overflows horizontally at phone widths | `tools/checks/mobile-overflow-check.mjs` | once |
+| Landing hero (13.27.7, back in CI): the H1 keeps 4.5:1 in light mode, the chart ticks too, the eyebrow never changes height, and the tour never rewrites the H1 | `tools/checks/hero-contrast-check.mjs` | once |
 | Landing opens on screenshots, the live demo is at ?demo | `tools/checks/landing-shots-hero-check.mjs` | once |
 | Landing: benchmark labels clear, one app count, See the desktop link styled, sections visible on load | `tools/checks/landing-layout-check.mjs` | once |
 | Portfolio voice: on by default, mute button top right, remembered across a reload, absent outside portfolio | `tools/checks/portfolio-mute-check.mjs` | once |
@@ -2061,7 +2064,7 @@ Every QEMU check writes into its own temp directory (`tools/checks/scratch.py`).
 | Spawn and wait (8.4.0): a card app spawns kids with words and waits for each exit status, two at once in the other order, a fault reported as -1, -ENOENT for no such app and -ECHILD for a stranger's pid, every kid's line in the Terminal before the parent's summary (skips where the tools are missing) | `tools/checks/arm64-spawn-check.py` | retry |
 | Sockets (8.5.0): a card app connects to a TCP server on the host, writes a line and reads the server's capitalised answer through fd 100, a write after close is -EBADF, a dead port is -ECONNREFUSED and a bad name -EHOSTUNREACH (skips where the tools are missing) | `tools/checks/arm64-sock-check.py` | retry |
 | The desktop comes first (8.6.0): a single-threaded card app that computes for seconds without yielding is cut off at least ten times, finishes with the right sum, and `sched` says no app held the core longer than 60 ms in a turn (skips where the tools are missing) | `tools/checks/arm64-sched-check.py` | retry |
-| Self-update (9.3.0): with a throwaway key and a stub release, update opens Software Update, a bad signature stages nothing, a good one stages KERNEL8.NEW, TRYBOOT.TXT and UPDATE.VER, the old kernel drops an update that never started and a kernel built as the new version commits it after 20 s (skips where the tools are missing) | `tools/checks/arm64-update-check.py` | retry |
+| Self-update (9.3.0): with throwaway keys and a stub release signed as release.yml signs it (tools/release-sign.sh, CI's key, 13.27.6), update opens Software Update, a bad signature stages nothing, a good one stages KERNEL8.NEW, TRYBOOT.TXT and UPDATE.VER, the old kernel drops an update that never started and a kernel built as the new version commits it after 20 s (skips where the tools are missing) | `tools/checks/arm64-update-check.py` | retry |
 | Languages (9.2.0): every word of twelve rows has a glyph and is read as characters, Settings' Language page draws all twelve names, Español is kept on the card across a reboot and the screen reader speaks Spanish, then Japanese (skips where the tools are missing) | `tools/checks/arm64-lang-check.py` | retry |
 | Screen reader (9.1.0): Cmd+F5 turns it on, three quick arrows along the dock give three caption lines and only the resting one is spoken, and `reader off` in the Terminal stops it (skips where the tools are missing) | `tools/checks/arm64-reader-check.py` | retry |
 | Touch screens (9.0.0): on QEMU virt a usb-tablet on qemu-xhci is read from its report descriptor as an absolute pointer, and taps open the Terminal and Samantha's tiles they land on (skips where the tools are missing) | `tools/checks/arm64-touch-check.py` | retry |
