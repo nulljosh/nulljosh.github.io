@@ -12,7 +12,7 @@ SKIP = {'nulljosh.github.io', 'homebrew-tap', 'labs', 'dotfiles', 'scripts', 'ru
 # live projects with no GitHub remote yet (see ~/Documents/Code/CLAUDE.md); drop one once it gets a repo
 LOCAL = {'noema'}
 # subdomain -> source, where they differ
-ALIAS = {'plain': ('plaintxt',), 'swing': ('irisa', 'marmoset')}  # swing is mid-rename; rename the row once the new host serves
+ALIAS = {'swing': ('irisa', 'marmoset')}  # swing is mid-rename; rename the row once the new host serves
 FOLD = re.compile(r'^(Fold |Point links|Move |Merge )')  # monorepo bookkeeping, not real work
 
 def gh(*args):
