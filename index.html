@@ -59,9 +59,16 @@ li:first-child{border-top:0}
 .foot-landscape{position:relative;height:clamp(200px,24vw,380px);margin-top:24px;background:var(--bulb);filter:drop-shadow(0 -6px 10px rgba(120,80,0,.18));-webkit-mask:url(pwa/footer-landscape.svg) center bottom/cover no-repeat;mask:url(pwa/footer-landscape.svg) center bottom/cover no-repeat;pointer-events:none}
 .foot-landscape::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),conic-gradient(rgba(255,255,255,.3) 25%,transparent 0 50%,rgba(255,255,255,.3) 0 75%,transparent 0) 0 0/4px 4px}
 @media(max-width:760px){.foot-landscape{-webkit-mask-position:right bottom;mask-position:right bottom}.foot{padding:40px 20px 0}.foot-band{margin-top:40px}.foot-story{grid-template-columns:1fr}.foot-dir{grid-template-columns:1fr 1fr}.foot-rule{flex-wrap:wrap;white-space:normal}.foot-rule::before{flex-basis:100%;order:-1}}
+
+.wall{position:fixed;inset:0;z-index:-1;pointer-events:none;isolation:isolate;background:#fff}
+.wall::before,.wall::after{content:"";position:absolute;inset:0}
+.wall::before{background:radial-gradient(circle,#000 0,#fff 70%) 0 0/14px 14px,linear-gradient(100deg,#fff 62%,#000 100%);background-blend-mode:screen;filter:contrast(18)}
+.wall::after{background:var(--bulb);mix-blend-mode:lighten}
+@media(max-width:760px){.wall{opacity:.5}}
 </style>
 </head>
 <body>
+<div class="wall" aria-hidden="true"></div>
 <aside class="sidebar">
 <h1><a href="/"><img src="pwa/logo.svg" alt="" class="logo">Jaybulb</a></h1>
 <h2>I make things for screens.</h2>
