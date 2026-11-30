@@ -48,3 +48,7 @@ Prices come from the public store (`itunes.apple.com/lookup?id=`), not from gues
 
 ## iOS app icon, regeneration rule (2026-07-12)
 The recurring TestFlight icon scaling glitch came from hand-exporting `icon.svg` (intrinsic 200×200, rounded corners) into the 1024 slot, sometimes at intrinsic size, always double-masked by iOS. Never export by hand: run `scripts/make-appicon.sh`, renders at 1024, flattens corners onto bg, asserts 1024×1024/no-alpha.
+
+## The loop
+
+A `/loop` runs `/mobbin` against the landing until it reads as A+. Handoff, current state and the restart prompt live in `docs/LOOP-HANDOFF.md`.

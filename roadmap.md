@@ -4,12 +4,8 @@
 
 ## Landing (mobbin pass 2026-11-30, vs sindresorhus.com/apps and plank)
 Rule: white page, yellow only as an accent (logo, underlines, heatmap, hover). No app icons, no featured second list, no dark mode.
-- [x] 3.1 Price and button columns line up on every row (sindre: fixed tag column). S
-- [x] 3.1 One sidebar line, a list headline with real weight (sindre, plank: one big confident line). S
-- [x] 3.1 Footer copy says each thing once; drop the bulb and pencil line now the art is gone. S
 - [ ] 3.2 Proof line under the headline: projects, App Store count, commits this year, counted live (sindre: 64 apps, 13 years). S
 - [ ] 3.2 Filter chips: All, App Store, Web, Open source, Paid, over the one list (sindre). M
-- [x] 3.3 Mobile row: price sits beside the name, not on its own line. S
 - [ ] 4.0 `apple` checks over desktop and phone: 8pt grid, type scale, focus, tap targets.
 
 ## DECISION 2026-08-11: Nullfolio is not shipping to the App Store
