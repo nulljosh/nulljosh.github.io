@@ -1,6 +1,6 @@
 # Portfolio Technical Whitepaper
 
-**v3.0.0** | August 2026
+**v3.1.0** | November 2026
 
 Shipping a lot of small apps only counts if someone can find them. [heyitsmejosh.com](https://heyitsmejosh.com)
 exists as the one front door to everything I've built, so a link to one project

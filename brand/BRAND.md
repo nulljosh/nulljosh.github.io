@@ -19,7 +19,7 @@ Defined in `brand/tokens.css`. Light only, on purpose.
 
 | Role | Value |
 |---|---|
-| Bulb (the logo only) | `#ffca30` |
+| Bulb (logo, link underlines, heatmap, selection, button hover) | `#ffca30` |
 | Ink | `#000` |
 | Footer body | `#333` |
 | Blurbs, prices, footer meta | `#555` |
@@ -27,13 +27,13 @@ Defined in `brand/tokens.css`. Light only, on purpose.
 | Hairline (borders, rules) | `#eee` |
 | Button / hover | `#f4f4f4` / `#e8e8e8` |
 
-Everything is white. The logo is the only colour on the page. No dots, dither, landscape or footer art.
+White page, yellow as an accent only: the logo, 2 px link underlines, the commit heatmap, text selection and button hover. No yellow fills on the sidebar, buttons or footer. No dots, dither, landscape or footer art.
 
 ## Type
 System font only: SF Pro, then Lato, then Helvetica. No webfonts, no serif.
 
 ## Layout
-White sidebar with a hairline on the left, one project list on the right, plain footer at the bottom. Buttons are flat light grey blocks with square corners. Links are bold, no underline.
+White sidebar with a hairline on the left, one project list on the right, plain footer at the bottom. Buttons are flat light grey blocks with square corners. Links get a 2 px bulb underline.
 
 ## Not this file
 `/tokens.css` is the shared system every app site loads (clay accent, cream paper). Don't copy the portfolio's yellow into it, and don't pull its clay into here.

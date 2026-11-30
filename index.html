@@ -19,28 +19,29 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;font-family:var(--font);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.5}
-::selection{background:#e8e8e8;color:var(--ink)}
+::selection{background:var(--bulb);color:var(--ink)}
 a{color:var(--ink)}
 .sidebar{position:fixed;inset:0 auto 0 0;width:250px;padding:0 25px;background:var(--paper);border-right:1px solid var(--hairline);display:flex;flex-direction:column}
 .sidebar h1{margin:20px 0 30px;text-align:center;font-weight:400;font-size:2em}
 .sidebar h1 a{text-decoration:none}
 .logo{height:40px;position:relative;top:8px;margin-right:8px}
-.sidebar h2{font-weight:400;font-size:1.3em;margin:0 0 1em}
+.sidebar h2{font-weight:400;font-size:1.15em;line-height:1.45;margin:0 0 1em;color:var(--ink-2)}
 .sidebar nav{margin-top:auto;padding-bottom:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.sidebar nav a{text-decoration:none;letter-spacing:-.5px}
+.sidebar nav a{letter-spacing:-.5px}
 .content{margin-left:250px;padding:0;min-width:0;overflow-wrap:anywhere}
-.section{padding:20px 40px 35px;margin-bottom:35px;border-bottom:1px solid var(--hairline);max-width:860px}
-.section h2{font-size:1.25em;font-weight:400;margin:20px 0}
-.button{display:inline-block;text-decoration:none;color:inherit;background:#f4f4f4;padding:9px 14px;margin:8px 5px 8px 0;white-space:nowrap;font-size:.95rem}
-.button:hover{background:#e8e8e8}
+.section{padding:20px 40px 35px;max-width:860px}
+.section h2{font-size:1.75em;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:24px 0 16px}
+.button{display:inline-block;text-decoration:none;color:inherit;background:#f4f4f4;padding:9px 14px;margin:8px 5px 8px 0;white-space:nowrap;font-size:.95rem;min-width:104px;text-align:center}
+.button:hover{background:var(--bulb)}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 ul{list-style:none;margin:0;padding:0}
 li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--hairline)}
 li:first-child{border-top:0}
-.who a{font-weight:600;text-decoration:none}
+.who a{font-weight:600}
+.who a,.foot a,.sidebar nav a{text-decoration:underline;text-decoration-color:var(--bulb);text-decoration-thickness:2px;text-underline-offset:4px}
 .who span{display:block;font-size:.875rem;color:var(--ink-2)}
 .price{font-size:.875rem;color:var(--ink-2);text-align:right}
-@media(max-width:760px){.sidebar{position:static;width:auto;border-right:0;padding:0 20px 14px;overflow-wrap:anywhere}.sidebar nav{margin-top:8px;padding-bottom:0}.sidebar h1{margin:14px 0}.content{margin-left:0}.section{padding:20px}li{grid-template-columns:minmax(0,1fr) auto}.price{grid-column:1;text-align:left}.button{grid-column:2;grid-row:1/3}}
+@media(max-width:760px){.sidebar{position:static;width:auto;border-right:0;padding:0 20px 14px;overflow-wrap:anywhere}.sidebar nav{margin-top:8px;padding-bottom:0}.sidebar h1{margin:14px 0}.content{margin-left:0}.section{padding:20px}li{grid-template-columns:minmax(0,1fr) auto}.who{grid-row:1/3}.button{grid-column:2;grid-row:1;margin:0}.price{grid-column:2;grid-row:2;text-align:center;font-size:.8rem}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 .foot-band{margin-top:60px;border-top:1px solid var(--hairline)}
@@ -48,23 +49,18 @@ li:first-child{border-top:0}
 .foot-story{display:grid;grid-template-columns:1fr;gap:28px;align-items:start;padding-bottom:36px}
 .foot-story h2{font-size:1.6em;font-weight:600;line-height:1.1;margin:0 0 10px}
 .foot-story p{margin:0;max-width:52ch;font-size:1rem;color:var(--ink-2)}
-.foot-rule{display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--ink-3)}
-.foot-rule::before{content:"";order:1;flex:1;height:1px;background:var(--hairline)}
-.foot-rule>:first-child{order:0}.foot-rule>:last-child{order:2}
 .foot-dir{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:32px 0}
 .foot-dir h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}
 .foot-dir ul{list-style:none;padding:0;margin:0}.foot-dir li{display:block;margin:6px 0;padding:0;border:0}
-.foot-dir a{text-decoration:none}
 .foot-meta{margin:0;padding:18px 0;border-top:1px solid var(--hairline);color:var(--ink-3);font-size:.8rem}
-@media(max-width:760px){.foot{padding:40px 20px 0}.foot-band{margin-top:40px}.foot-story{grid-template-columns:1fr}.foot-dir{grid-template-columns:1fr 1fr}.foot-rule{flex-wrap:wrap;white-space:normal}.foot-rule::before{flex-basis:100%;order:-1}}
+@media(max-width:760px){.foot{padding:40px 20px 0}.foot-band{margin-top:40px}.foot-story{grid-template-columns:1fr}.foot-dir{grid-template-columns:1fr 1fr}}
 
 </style>
 </head>
 <body>
 <aside class="sidebar">
 <h1><a href="/"><img src="pwa/logo.svg" alt="" class="logo">Jaybulb</a></h1>
-<h2>I make things for screens.</h2>
-<h2>Apps are free, a few are 99 cents, plus an OS and a language.</h2>
+<h2>I make things for screens. Apps are free, a few are 99 cents, plus an OS and a language.</h2>
 <nav><a href="#apps">Apps</a><a href="https://github.com/nulljosh">GitHub</a><a href="mailto:info@jaybulb.com">Email</a></nav>
 </aside>
 <main class="content" id="top">
@@ -133,9 +129,8 @@ li:first-child{border-top:0}
 <footer class="foot">
 <section class="foot-story">
 <div><h2>Bright ideas,<br>written down.</h2>
-<p>Jaybulb is one person in Langley, BC making small software that costs 99 cents or nothing. A bulb for the idea, a pencil for the work. Every app runs on the web first, then on iPhone and Mac.</p></div>
+<p>Jaybulb is one person in Langley, BC making small software that costs 99 cents or nothing. Every app runs on the web first, then on iPhone and Mac.</p></div>
 </section>
-<div class="foot-rule" aria-hidden="true"><span>Jaybulb</span><span>Bright ideas, written down.</span></div>
 <nav class="foot-dir" aria-label="Footer">
 <div><h3>Apps</h3><ul><li><a href="#apps">All projects</a></li><li><a href="#apps">Prices</a></li><li><a href="https://apps.apple.com/developer/id6779522177">App Store</a></li><li><a href="docs.html">Docs</a></li></ul></div>
 <div><h3>Open source</h3><ul><li><a href="https://joshuatree.jaybulb.com">Joshua Tree</a></li><li><a href="https://turing.jaybulb.com">Turing</a></li><li><a href="https://plank.jaybulb.com">Plank</a></li><li><a href="https://github.com/nulljosh">GitHub</a></li></ul></div>
@@ -150,7 +145,8 @@ li:first-child{border-top:0}
 <style>
 .foot-cadence{margin:32px 0}
 #cad-grid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;max-width:100%}
-#cad-grid i{aspect-ratio:1;background:currentColor;opacity:.08}
+#cad-grid i{aspect-ratio:1;background:#f0f0f0}
+#cad-grid i[style]{background:var(--bulb)}
 #cad-repos{opacity:.6}
 </style>
 <script>
