@@ -19,22 +19,21 @@ Defined in `brand/tokens.css`. Light only, on purpose.
 
 | Role | Value |
 |---|---|
-| Bulb (sidebar, buttons, underlines) | `#ffca30` |
-| Bulb light (icon top, footer floor) | `#ffe48a` |
+| Bulb (the logo only) | `#ffca30` |
 | Ink | `#000` |
-| Body on the footer band | `#333` |
-| Blurbs and prices | `#555` |
-| Text on the warm band | `#6b5a2e` |
+| Footer body | `#333` |
+| Blurbs, prices, footer meta | `#555` |
 | Paper | `#fff` |
-| Hairline | `#eee` |
+| Hairline (borders, rules) | `#eee` |
+| Button / hover | `#f4f4f4` / `#e8e8e8` |
 
-The footer is a full-width band that fades from paper to bulb light and runs into the landscape (`pwa/footer-landscape.svg`).
+Everything is white. The logo is the only colour on the page. No dots, dither, landscape or footer art.
 
 ## Type
 System font only: SF Pro, then Lato, then Helvetica. No webfonts, no serif.
 
 ## Layout
-Yellow sidebar on the left, one project list on the right, footer band at the bottom. Buttons are flat yellow blocks with square corners. Links get a 2 px bulb underline.
+White sidebar with a hairline on the left, one project list on the right, plain footer at the bottom. Buttons are flat light grey blocks with square corners. Links are bold, no underline.
 
 ## Not this file
 `/tokens.css` is the shared system every app site loads (clay accent, cream paper). Don't copy the portfolio's yellow into it, and don't pull its clay into here.
