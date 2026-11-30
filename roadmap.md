@@ -124,3 +124,6 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
   - Using cadence
   - Bump or delete that project?
   - Screenshots (not yet read): `notes/attachments/2026-11-23/22650-1.png`
+
+## Ingested 2026-11-29
+- [ ] Refresh theme: less maybulb, more Joshua Tree
