@@ -37,6 +37,12 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 ul{list-style:none;margin:0;padding:0}
 li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--hairline)}
 li:first-child{border-top:0}
+#list.folded li:nth-child(n+7){display:none}
+.more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:12px;border:0;background:#f4f4f4;color:var(--ink);font:inherit;font-size:.95rem;cursor:pointer}
+.more:hover{background:var(--bulb)}
+.more:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.more svg{transition:transform .2s}
+.more[aria-expanded="true"] svg{transform:rotate(180deg)}
 .who a{font-weight:600}
 .who a,.foot a,.sidebar nav a{text-decoration:underline;text-decoration-color:var(--bulb);text-decoration-thickness:2px;text-underline-offset:4px}
 .who span{display:block;font-size:.875rem;color:var(--ink-2)}
@@ -66,64 +72,72 @@ li:first-child{border-top:0}
 <main class="content" id="top">
 <section class="section" id="apps">
 <h2>Everything I make. Mostly free.</h2>
-<ul>
-<li><div class="who"><a href="https://epiphany.jaybulb.com">Epiphany</a><span>Finance dashboard</span></div><span class="price">$0.99</span><a class="button" href="https://apps.apple.com/app/id6779522175">App Store</a></li>
-<li><div class="who"><a href="https://talli.jaybulb.com">Talli</a><span>Benefits and grades tracker</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6782366555">App Store</a></li>
-<li><div class="who"><a href="https://nimble.jaybulb.com">Nimble Answers</a><span>Ask a question, get one sentence</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6807858746">App Store</a></li>
-<li><div class="who"><a href="https://bugle.jaybulb.com">Bugle</a><span>RSS and Atom reader</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6787759999">App Store</a></li>
-<li><div class="who"><a href="https://joshuatree.jaybulb.com">Joshua Tree</a><span>An operating system built from scratch. Boots in your browser</span></div><span class="price">Free</span><a class="button" href="https://github.com/nulljosh/joshuatree">GitHub</a></li>
-<li><div class="who"><a href="https://turing.jaybulb.com">Turing</a><span>Samantha: a small, private AI that lives on your Mac</span></div><span class="price">Free</span><a class="button" href="https://github.com/nulljosh/turing">GitHub</a></li>
-<li><div class="who"><a href="https://kernel.jaybulb.com">Kernel</a><span>Chapter by chapter book summaries</span></div><span class="price">$0.99</span><a class="button" href="https://apps.apple.com/app/id6792376485">App Store</a></li>
-<li><div class="who"><a href="https://hamurapi.jaybulb.com">Hamurapi</a><span>Be king for ten years</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6819131590">App Store</a></li>
-<li><div class="who"><a href="https://coda.jaybulb.com">Coda</a><span>Daily quote game</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6804394619">App Store</a></li>
-<li><div class="who"><a href="https://pan.jaybulb.com">Pan</a><span>Graphing calculator</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6794988370">App Store</a></li>
-<li><div class="who"><a href="https://toroid.jaybulb.com">Toroid</a><span>Game of Life on a wrapping grid</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6806324937">App Store</a></li>
-<li><div class="who"><a href="https://doorstock.jaybulb.com">Doorstock</a><span>Garage door inventory &amp; jobs</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6791106082">App Store</a></li>
+<ul id="list">
 <li><div class="who"><a href="https://patois.jaybulb.com">Patois</a><span>Learn anything: languages, code, math</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6783501611">App Store</a></li>
+<li><div class="who"><a href="https://turing.jaybulb.com">Turing</a><span>Samantha: a small, private AI that lives on your Mac</span></div><span class="price">Free</span><a class="button" href="https://github.com/nulljosh/turing">GitHub</a></li>
+<li><div class="who"><a href="https://coda.jaybulb.com">Coda</a><span>Daily quote game</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6804394619">App Store</a></li>
+<li><div class="who"><a href="https://epiphany.jaybulb.com">Epiphany</a><span>Finance dashboard</span></div><span class="price">$0.99</span><a class="button" href="https://apps.apple.com/app/id6779522175">App Store</a></li>
+<li><div class="who"><a href="https://echo.jaybulb.com">Echo</a><span>On-device speech to text for iPhone and Mac</span></div><span class="price">$0.99</span><a class="button" href="https://apps.apple.com/app/id6782604262">App Store</a></li>
+<li><div class="who"><a href="https://joshuatree.jaybulb.com">Joshua Tree</a><span>An operating system built from scratch. Boots in your browser</span></div><span class="price">Free</span><a class="button" href="https://github.com/nulljosh/joshuatree">GitHub</a></li>
+<li><div class="who"><a href="https://kernel.jaybulb.com">Kernel</a><span>Chapter by chapter book summaries</span></div><span class="price">$0.99</span><a class="button" href="https://apps.apple.com/app/id6792376485">App Store</a></li>
+<li><div class="who"><a href="https://talli.jaybulb.com">Talli</a><span>Benefits and grades tracker</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6782366555">App Store</a></li>
 <li><div class="who"><a href="https://melete.jaybulb.com">Melete</a><span>Startup ideas, voted by the crowd</span></div><span class="price">Free, $0.99 premium</span><a class="button" href="https://apps.apple.com/app/id6785162492">App Store</a></li>
-<li><div class="who"><a href="https://airwell.jaybulb.com">Airwell</a><span>Guided breathing</span></div><span class="price">Free</span><a class="button" href="https://airwell.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://nimble.jaybulb.com">Nimble Answers</a><span>Ask a question, get one sentence</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6807858746">App Store</a></li>
+<li><div class="who"><a href="https://machaon.jaybulb.com">Machaon</a><span>Track what you take, and what it does</span></div><span class="price">Free, $0.99 export</span><a class="button" href="https://apps.apple.com/app/id6785764864">App Store</a></li>
+<li><div class="who"><a href="https://doorstock.jaybulb.com">Doorstock</a><span>Garage door inventory &amp; jobs</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6791106082">App Store</a></li>
+<li><div class="who"><a href="https://scrounger.jaybulb.com">Scrounger</a><span>Craigslist classifieds browser</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6809031662">App Store</a></li>
+<li><div class="who"><a href="https://eponym.jaybulb.com">Eponym</a><span>Dictionary that shows where words come from</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6794988021">App Store</a></li>
+<li><div class="who"><a href="https://hamurapi.jaybulb.com">Hamurapi</a><span>Be king for ten years</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6819131590">App Store</a></li>
+<li><div class="who"><a href="https://bugle.jaybulb.com">Bugle</a><span>RSS and Atom reader</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6787759999">App Store</a></li>
 <li><div class="who"><a href="https://plain.jaybulb.com">Plaintxt</a><span>Plain text editor</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6809841903">App Store</a></li>
-<li><div class="who"><a href="https://icelus.jaybulb.com">Icelus</a><span>Describe a screen and it takes shape</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6794988951">App Store</a></li>
+<li><div class="who"><a href="https://pan.jaybulb.com">Pan</a><span>Graphing calculator</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6794988370">App Store</a></li>
+<li><div class="who"><a href="https://gastown.jaybulb.com">Gastown</a><span>A Vancouver colony game: send a crew, build machines that run themselves, raise the Gastown Steam Clock</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6782618198">App Store</a></li>
 <li><div class="who"><a href="https://temida.jaybulb.com">Temida</a><span>Litigation planner</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6787857503">App Store</a></li>
-<li><div class="who"><a href="https://blackcomb.jaybulb.com">Blackcomb</a><span>A small WebKit browser</span></div><span class="price">Free</span><a class="button" href="https://blackcomb.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://mailbag.jaybulb.com">Mailbag</a><span>Inbox zero, one button</span></div><span class="price">Free</span><a class="button" href="https://mailbag.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://plank.jaybulb.com">Plank</a><span>A compiled language you can read in an evening</span></div><span class="price">Free</span><a class="button" href="https://github.com/nulljosh/plank">GitHub</a></li>
-<li><div class="who"><a href="https://noema.jaybulb.com">Noema</a><span>Mathematics lab</span></div><span class="price">Free</span><a class="button" href="https://noema.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://duke.jaybulb.com">Duke</a><span>Duke plays while you sleep: Duolingo, Factorio, Game Dev Tycoon and FEZ on autopilot</span></div><span class="price">Free</span><a class="button" href="https://duke.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://toroid.jaybulb.com">Toroid</a><span>Game of Life on a wrapping grid</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6806324937">App Store</a></li>
 <li><div class="who"><a href="https://vancouvervice.jaybulb.com">Vancouver Vice</a><span>A crime game in the real city</span></div><span class="price">Free</span><a class="button" href="https://vancouvervice.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://tripwire.jaybulb.com">Tripwire</a><span>API drift watcher</span></div><span class="price">Free</span><a class="button" href="https://tripwire.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://hormuz.jaybulb.com">Hormuz</a><span>Strait status &amp; oil signals</span></div><span class="price">Free</span><a class="button" href="https://hormuz.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://fieldbook.jaybulb.com">Fieldbook</a><span>89 fields with check questions</span></div><span class="price">Free</span><a class="button" href="https://fieldbook.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://numen.jaybulb.com">Numen</a><span>Free-form calculator</span></div><span class="price">Free</span><a class="button" href="https://numen.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://keyrate.jaybulb.com">Keyrate</a><span>Typing test</span></div><span class="price">Free</span><a class="button" href="https://keyrate.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://dream.jaybulb.com">Dream</a><span>Dream journal</span></div><span class="price">Free</span><a class="button" href="https://dream.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://homeqi.jaybulb.com">Homeqi</a><span>Home assessment</span></div><span class="price">Free</span><a class="button" href="https://homeqi.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://costanza.jaybulb.com">Costanza</a><span>Poetry network</span></div><span class="price">Free</span><a class="button" href="https://costanza.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://flamingo.jaybulb.com">Flamingo</a><span>The unofficial GTA VI map: every place in Leonida and all 91 missions</span></div><span class="price">Free</span><a class="button" href="https://flamingo.jaybulb.com">Open</a></li>
 <li><div class="who"><a href="https://atlin.jaybulb.com">Atlin</a><span>Homes for sale and rent, anywhere</span></div><span class="price">Free</span><a class="button" href="https://atlin.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://bcgd.jaybulb.com">BC Garage Doors</a><span>Conversion site &amp; inventory</span></div><span class="price">Free</span><a class="button" href="https://bcgd.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://elah.jaybulb.com">Elah</a><span>Nine public domain Bibles, offline, on iPhone, iPad and Mac</span></div><span class="price">Free</span><a class="button" href="https://elah.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://sighting.jaybulb.com">Sighting</a><span>Lost and found pets near you: a board, a map, printable posters and alerts</span></div><span class="price">Free</span><a class="button" href="https://sighting.jaybulb.com">Open</a></li>
 <li><div class="who"><a href="https://cyllene.jaybulb.com">Cyllene</a><span>App Store Connect, on your Mac</span></div><span class="price">Free</span><a class="button" href="https://cyllene.jaybulb.com">Open</a></li>
 <li><div class="who"><a href="https://cartons.jaybulb.com">Cartons</a><span>Days until your UPS package shows up</span></div><span class="price">Free</span><a class="button" href="https://cartons.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://echo.jaybulb.com">Echo</a><span>On-device speech to text for iPhone and Mac</span></div><span class="price">$0.99</span><a class="button" href="https://apps.apple.com/app/id6782604262">App Store</a></li>
-<li><div class="who"><a href="https://gastown.jaybulb.com">Gastown</a><span>A Vancouver colony game: send a crew, build machines that run themselves, raise the Gastown Steam Clock</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6782618198">App Store</a></li>
-<li><div class="who"><a href="https://flamingo.jaybulb.com">Flamingo</a><span>The unofficial GTA VI map: every place in Leonida and all 91 missions</span></div><span class="price">Free</span><a class="button" href="https://flamingo.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://machaon.jaybulb.com">Machaon</a><span>Track what you take, and what it does</span></div><span class="price">Free, $0.99 export</span><a class="button" href="https://apps.apple.com/app/id6785764864">App Store</a></li>
+<li><div class="who"><a href="https://mailbag.jaybulb.com">Mailbag</a><span>Inbox zero, one button</span></div><span class="price">Free</span><a class="button" href="https://mailbag.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://keyrate.jaybulb.com">Keyrate</a><span>Typing test</span></div><span class="price">Free</span><a class="button" href="https://keyrate.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://secretary.jaybulb.com">Secretary</a><span>A phone number that answers for you</span></div><span class="price">On the web</span><a class="button" href="https://secretary.jaybulb.com">Open</a></li>
 <li><div class="who"><a href="https://mirage.jaybulb.com">Mirage</a><span>A small desert platformer that runs inside Joshua Tree, a computer built from scratch</span></div><span class="price">Free</span><a class="button" href="https://mirage.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://duke.jaybulb.com">Duke</a><span>Duke plays while you sleep: Duolingo, Factorio, Game Dev Tycoon and FEZ on autopilot</span></div><span class="price">Free</span><a class="button" href="https://duke.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://eponym.jaybulb.com">Eponym</a><span>Dictionary that shows where words come from</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6794988021">App Store</a></li>
-<li><div class="who"><a href="https://scrounger.jaybulb.com">Scrounger</a><span>Craigslist classifieds browser</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6809031662">App Store</a></li>
-<li><div class="who"><a href="https://sighting.jaybulb.com">Sighting</a><span>Lost and found pets near you: a board, a map, printable posters and alerts</span></div><span class="price">Free</span><a class="button" href="https://sighting.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://brain.jaybulb.com">Brain</a><span>RAG over my notes</span></div><span class="price">Free</span><a class="button" href="https://brain.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://elah.jaybulb.com">Elah</a><span>Nine public domain Bibles, offline, on iPhone, iPad and Mac</span></div><span class="price">Free</span><a class="button" href="https://elah.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://tocks.jaybulb.com">Tocks</a><span>A clock that does what the iPhone clock does, in a browser tab</span></div><span class="price">Free</span><a class="button" href="https://tocks.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://blackcomb.jaybulb.com">Blackcomb</a><span>A small WebKit browser</span></div><span class="price">Free</span><a class="button" href="https://blackcomb.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://airwell.jaybulb.com">Airwell</a><span>Guided breathing</span></div><span class="price">Free</span><a class="button" href="https://airwell.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://bcgd.jaybulb.com">BC Garage Doors</a><span>Conversion site &amp; inventory</span></div><span class="price">Free</span><a class="button" href="https://bcgd.jaybulb.com">Open</a></li>
 <li><div class="who"><a href="https://joshemon.jaybulb.com">Joshemon</a><span>A monster-collecting RPG for the Game Boy Advance, written in C</span></div><span class="price">Free</span><a class="button" href="https://joshemon.jaybulb.com">Open</a></li>
 <li><div class="who"><a href="https://plan.jaybulb.com">Plan</a><span>My next ten years on one page: LECSS, KPU, SFU, UBC</span></div><span class="price">Free</span><a class="button" href="https://plan.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://grouse.jaybulb.com">Grouse</a><span>Learn to break in on your own machine</span></div><span class="price">Free</span><a class="button" href="https://grouse.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://tocks.jaybulb.com">Tocks</a><span>A clock that does what the iPhone clock does, in a browser tab</span></div><span class="price">Free</span><a class="button" href="https://tocks.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://plank.jaybulb.com">Plank</a><span>A compiled language you can read in an evening</span></div><span class="price">Free</span><a class="button" href="https://github.com/nulljosh/plank">GitHub</a></li>
+<li><div class="who"><a href="https://noema.jaybulb.com">Noema</a><span>Mathematics lab</span></div><span class="price">Free</span><a class="button" href="https://noema.jaybulb.com">Open</a></li>
 <li><div class="who"><a href="https://tether.jaybulb.com">Tether</a><span>Your mouse, back in a second</span></div><span class="price">On the web</span><a class="button" href="https://tether.jaybulb.com">Open</a></li>
 <li><div class="who"><a href="https://things.jaybulb.com">Things</a><span>Everything I use, one list</span></div><span class="price">Free</span><a class="button" href="https://things.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://secretary.jaybulb.com">Secretary</a><span>A phone number that answers for you</span></div><span class="price">On the web</span><a class="button" href="https://secretary.jaybulb.com">Open</a></li>
-<li><div class="who"><a href="https://jmux.jaybulb.com">Jmux</a><span>A terminal with vertical tabs, for coding agents</span></div><span class="price">Free</span><a class="button" href="https://jmux.jaybulb.com">Open</a></li>
 <li><div class="who"><a href="https://stormy.jaybulb.com">Stormy</a><span>The forecast, and nothing else</span></div><span class="price">Free</span><a class="button" href="https://stormy.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://numen.jaybulb.com">Numen</a><span>Free-form calculator</span></div><span class="price">Free</span><a class="button" href="https://numen.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://tripwire.jaybulb.com">Tripwire</a><span>API drift watcher</span></div><span class="price">Free</span><a class="button" href="https://tripwire.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://jmux.jaybulb.com">Jmux</a><span>A terminal with vertical tabs, for coding agents</span></div><span class="price">Free</span><a class="button" href="https://jmux.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://costanza.jaybulb.com">Costanza</a><span>Poetry network</span></div><span class="price">Free</span><a class="button" href="https://costanza.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://grouse.jaybulb.com">Grouse</a><span>Learn to break in on your own machine</span></div><span class="price">Free</span><a class="button" href="https://grouse.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://brain.jaybulb.com">Brain</a><span>RAG over my notes</span></div><span class="price">Free</span><a class="button" href="https://brain.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://icelus.jaybulb.com">Icelus</a><span>Describe a screen and it takes shape</span></div><span class="price">Free</span><a class="button" href="https://apps.apple.com/app/id6794988951">App Store</a></li>
+<li><div class="who"><a href="https://hormuz.jaybulb.com">Hormuz</a><span>Strait status &amp; oil signals</span></div><span class="price">Free</span><a class="button" href="https://hormuz.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://fieldbook.jaybulb.com">Fieldbook</a><span>89 fields with check questions</span></div><span class="price">Free</span><a class="button" href="https://fieldbook.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://dream.jaybulb.com">Dream</a><span>Dream journal</span></div><span class="price">Free</span><a class="button" href="https://dream.jaybulb.com">Open</a></li>
+<li><div class="who"><a href="https://homeqi.jaybulb.com">Homeqi</a><span>Home assessment</span></div><span class="price">Free</span><a class="button" href="https://homeqi.jaybulb.com">Open</a></li>
 <li><div class="who"><a href="https://github.com/nulljosh/labs">Labs</a><span>Small experiments &amp; build-your-owns</span></div><span class="price">Free</span><a class="button" href="https://github.com/nulljosh/labs">GitHub</a></li>
 </ul>
+<button class="more" id="more" type="button" aria-expanded="false" aria-controls="list" hidden><span></span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+// ponytail: first FEATURED rows show, the rest fold behind one button; no JS means the full list
+(()=>{const FEATURED=6,l=document.getElementById('list'),b=document.getElementById('more'),n=l.children.length-FEATURED;if(n<1)return
+const set=open=>{l.classList.toggle('folded',!open);b.setAttribute('aria-expanded',open);b.firstChild.textContent=open?'Show fewer':'Show all '+l.children.length+' projects'}
+set(false);b.hidden=false
+b.onclick=()=>{const open=b.getAttribute('aria-expanded')!=='true';set(open);if(!open)b.scrollIntoView({block:'nearest'})}})()
+</script>
 </section>
 <div class="foot-band">
 <footer class="foot">
