@@ -34,7 +34,7 @@ One list: `#apps` in `index.html`, every project one `<li>`, no hero, no second 
 Before deploying run `python3 scripts/sync-projects.py` (`--dry` to preview). It keys every row to its GitHub repo or labs
 folder, so renames can't add dupes, drops rows that are archived, gone, or quiet for 120 days (App Store apps stay),
 and adds new public repos with a jaybulb.com homepage. Names and blurbs are hand-curated; it never rewrites them.
-No per-row prices: every app is free, some with a subscription (Joshua, 2026-12-02); say it once in the copy. Journal lives in Writing, not Work.
+No price column. Free apps show no price; a paid app ends its blurb with ` · $0.99` (Epiphany, Echo, Kernel as of 2026-12-02, held until the Dec 23 price test in labs/GTM.md). Check the live store (`itunes.apple.com/lookup?id=`) before changing one. Journal lives in Writing, not Work.
 Rows are ordered most to least relevant (App Store + ratings, repo size, age; pinned first: Joshua Tree, Turing, Epiphany, Talli, Echo). The first 6 show; the rest fold behind `#more` (FEATURED in the inline script, `nth-child(n+7)` in CSS: change both). Labs stays last.
 
 ## Working rules
