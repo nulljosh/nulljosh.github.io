@@ -4,7 +4,7 @@
 Sources are nulljosh's public repos plus the folders of the labs monorepo. Each row is keyed to its
 source, so a renamed subdomain can never add a second row. Rows whose source is archived, gone, or
 quiet for STALE_DAYS are dropped, unless the app is on the App Store. Public repos with a jaybulb.com
-homepage that the list doesn't have yet are added. Curated blurbs and prices are left alone; a renamed repo renames its row in place."""
+homepage that the list doesn't have yet are added. Curated blurbs are left alone; a renamed repo renames its row in place."""
 import datetime, html, json, re, subprocess, sys
 
 STALE_DAYS = 120
@@ -56,7 +56,7 @@ def renamed(href, src):
 
 def main(dry):
     page = open('index.html').read()
-    a = page.index('<ul>', page.index('id="apps"')) + 4; b = page.index('</ul>', a)
+    a = page.index('>', page.index('<ul', page.index('id="apps"'))) + 1; b = page.index('</ul>', a)
     rows = re.findall(r'<li>.*?</li>', page[a:b])
     src, today, kept, seen, log = sources(), datetime.date.today(), [], set(), []
     for li in rows:
@@ -66,7 +66,7 @@ def main(dry):
         if href.startswith('/'): kept.append(li); continue  # pages on jaybulb.com itself (e.g. /cadence) have no repo
         k = key(href, src)
         if not k and (k := renamed(href, src)) and src[k]['home']:
-            # keep the curated blurb and price; only the name and the links follow the rename
+            # keep the curated blurb; only the name and the links follow the rename
             title = k[:1].upper() + k[1:]
             li = li.replace(href, src[k]['home']).replace(f'">{name}</a>', f'">{title}</a>')
             log.append(f'~ {name}: renamed to {title}'); name = title
@@ -85,7 +85,7 @@ def main(dry):
         title = n[:1].upper() + n[1:]
         about = html.escape(s['about'].split('. ')[0].rstrip('.'))
         kept.insert(len(kept) - 1, f'<li><div class="who"><a href="{s["home"]}">{title}</a><span>{about}</span></div>'
-                    f'<span class="price">On the web</span><a class="button" href="{s["home"]}">Open</a></li>')
+                    f'<a class="button" href="{s["home"]}">Open</a></li>')
         log.append(f'+ {title}: new repo')
     print('\n'.join(log) or 'in sync', f'\n{len(kept)} rows')
     if not dry:

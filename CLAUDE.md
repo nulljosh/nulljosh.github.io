@@ -33,8 +33,8 @@ System font only. No webfonts, no serif. `tokens-lovefrom.css` is legacy, only `
 One list: `#apps` in `index.html`, every project one `<li>`, no hero, no second list. `apps.html` redirects to `/#apps`.
 Before deploying run `python3 scripts/sync-projects.py` (`--dry` to preview). It keys every row to its GitHub repo or labs
 folder, so renames can't add dupes, drops rows that are archived, gone, or quiet for 120 days (App Store apps stay),
-and adds new public repos with a jaybulb.com homepage. Names, blurbs and prices are hand-curated; it never rewrites them.
-Prices come from the public store (`itunes.apple.com/lookup?id=`), not from guesses. Journal lives in Writing, not Work.
+and adds new public repos with a jaybulb.com homepage. Names and blurbs are hand-curated; it never rewrites them.
+No per-row prices: every app is free, some with a subscription (Joshua, 2026-12-02); say it once in the copy. Journal lives in Writing, not Work.
 Rows are ordered most to least relevant (App Store + ratings, repo size, age; pinned first: Joshua Tree, Turing, Epiphany, Talli, Echo). The first 6 show; the rest fold behind `#more` (FEATURED in the inline script, `nth-child(n+7)` in CSS: change both). Labs stays last.
 
 ## Working rules
