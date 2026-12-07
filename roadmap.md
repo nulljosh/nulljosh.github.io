@@ -133,3 +133,6 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
 
 ## Ingested 2026-11-29
 - [ ] Refresh theme: less maybulb, more Joshua Tree
+
+## Ingested 2026-12-07
+- [ ] Projects need to sync. Names are getting stale: Icelus is Davey now, Plaintxt is Plain.
