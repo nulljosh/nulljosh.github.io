@@ -136,3 +136,6 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
 
 ## Ingested 2026-12-07
 - [ ] Projects need to sync. Names are getting stale: Icelus is Davey now, Plaintxt is Plain.
+
+## Ingested 2026-12-13
+- [ ] (Note "Portfolio") "Direction and inspiration. What's this missing. Research other portfolio pages across web."
