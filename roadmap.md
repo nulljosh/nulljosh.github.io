@@ -139,3 +139,5 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
 
 ## Ingested 2026-12-13
 - [ ] (Note "Portfolio") "Direction and inspiration. What's this missing. Research other portfolio pages across web."
+- [x] (Note "Portfolio") Renamed apps still show old names (Noema is now Ergot). Done 2026-12-13.
+- [ ] (Note "Jmux") Put Jmux near the top of the portfolio.
