@@ -139,3 +139,6 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
 
 ## Ingested 2026-12-13
 - [ ] (Note "Portfolio") "Direction and inspiration. What's this missing. Research other portfolio pages across web."
+
+## Ingested 2026-12-14
+- [ ] (Note "Portfolio") "Redesign to look like things and Joshua tree". Goes with #54 and #60.
