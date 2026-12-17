@@ -142,3 +142,6 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
 
 ## Ingested 2026-12-14
 - [ ] (Note "Portfolio") "Redesign to look like things and Joshua tree". Goes with #54 and #60.
+
+## Ingested 2026-12-17
+- [ ] (Note "Jaybulb") Add the BC Garage Doors work to the portfolio.
