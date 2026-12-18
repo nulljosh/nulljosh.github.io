@@ -37,7 +37,7 @@ Before deploying run `python3 scripts/sync-projects.py` (`--dry` to preview). It
 folder, so renames can't add dupes, drops ones that are archived, gone, or quiet for 120 days (App Store apps stay),
 and adds new public repos with a jaybulb.com homepage to the last shelf. Names and blurbs are hand-curated; it never rewrites them.
 Icons live in `images/apps/` as 320px WebP (or SVG), from each repo's `brand/icon-1024.png`. CSS rounds the corners.
-No prices anywhere, and never say apps are free or 99 cents: they are paid now. Journal and Labs live in the footer.
+No prices anywhere, and never "free or 99 cents". Apps are free to download with a Pro subscription inside (Joshua, 2026-12-18). Journal and Labs live in the footer.
 
 ## Working rules
 
