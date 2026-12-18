@@ -1,0 +1,391 @@
+[
+ {
+  "shelf": "Start here",
+  "items": [
+   {
+    "name": "Joshua Tree",
+    "url": "https://joshuatree.jaybulb.com",
+    "blurb": "An operating system built from scratch. Boots in your browser",
+    "source": "https://github.com/nulljosh/joshuatree",
+    "icon": "images/apps/joshuatree.svg"
+   },
+   {
+    "name": "Turing",
+    "url": "https://turing.jaybulb.com",
+    "blurb": "Samantha: a small, private AI that lives on your Mac",
+    "source": "https://github.com/nulljosh/turing",
+    "icon": "images/apps/turing.webp"
+   },
+   {
+    "name": "Jmux",
+    "url": "https://jmux.jaybulb.com",
+    "blurb": "A terminal with vertical tabs, for coding agents",
+    "icon": "images/apps/jmux.webp"
+   },
+   {
+    "name": "Epiphany",
+    "url": "https://epiphany.jaybulb.com",
+    "blurb": "Finance dashboard",
+    "store": "6779522175",
+    "icon": "images/apps/epiphany.webp"
+   },
+   {
+    "name": "Talli",
+    "url": "https://talli.jaybulb.com",
+    "blurb": "When your BC assistance cheque lands, and how much",
+    "store": "6782366555",
+    "icon": "images/apps/talli.webp"
+   },
+   {
+    "name": "Echo",
+    "url": "https://echo.jaybulb.com",
+    "blurb": "On-device speech to text for iPhone and Mac",
+    "store": "6782604262",
+    "icon": "images/apps/echo.webp"
+   }
+  ]
+ },
+ {
+  "shelf": "Everyday",
+  "items": [
+   {
+    "name": "Nimble Answers",
+    "url": "https://nimble.jaybulb.com",
+    "blurb": "Ask a question, get one sentence",
+    "store": "6807858746",
+    "icon": "images/apps/nimble.webp"
+   },
+   {
+    "name": "Machaon",
+    "url": "https://machaon.jaybulb.com",
+    "blurb": "Track what you take, and what it does",
+    "store": "6785764864",
+    "icon": "images/apps/machaon.webp"
+   },
+   {
+    "name": "Atlin",
+    "url": "https://atlin.jaybulb.com",
+    "blurb": "Homes for sale and rent, anywhere",
+    "store": "6824157219",
+    "icon": "images/apps/atlin.webp"
+   },
+   {
+    "name": "Airwell",
+    "url": "https://airwell.jaybulb.com",
+    "blurb": "Guided breathing",
+    "store": "6810806058",
+    "icon": "images/apps/airwell.webp"
+   },
+   {
+    "name": "Mailbag",
+    "url": "https://mailbag.jaybulb.com",
+    "blurb": "Inbox zero, one button",
+    "store": "6811141466",
+    "icon": "images/apps/mailbag.webp"
+   },
+   {
+    "name": "Cartons",
+    "url": "https://cartons.jaybulb.com",
+    "blurb": "Days until your UPS package shows up",
+    "store": "6825115360",
+    "icon": "images/apps/cartons.webp"
+   },
+   {
+    "name": "Scrounger",
+    "url": "https://scrounger.jaybulb.com",
+    "blurb": "Craigslist classifieds browser",
+    "store": "6809031662",
+    "icon": "images/apps/scrounger.webp"
+   },
+   {
+    "name": "Sighting",
+    "url": "https://sighting.jaybulb.com",
+    "blurb": "Lost and found pets near you: a board, a map, printable posters and alerts",
+    "store": "6829546358",
+    "icon": "images/apps/sighting.webp"
+   },
+   {
+    "name": "Tocks",
+    "url": "https://tocks.jaybulb.com",
+    "blurb": "A clock that does what the iPhone clock does, in a browser tab",
+    "store": "6826916379",
+    "icon": "images/apps/tocks.webp"
+   },
+   {
+    "name": "Stormy",
+    "url": "https://stormy.jaybulb.com",
+    "blurb": "The forecast, and nothing else",
+    "icon": "images/apps/stormy.webp"
+   },
+   {
+    "name": "Dream",
+    "url": "https://dream.jaybulb.com",
+    "blurb": "Dream journal that reads each dream against your old ones",
+    "icon": "images/apps/dream.webp"
+   },
+   {
+    "name": "Homeqi",
+    "url": "https://homeqi.jaybulb.com",
+    "blurb": "24 questions that score your home by feng shui",
+    "icon": "images/apps/homeqi.webp"
+   }
+  ]
+ },
+ {
+  "shelf": "Learn",
+  "items": [
+   {
+    "name": "Patois",
+    "url": "https://patois.jaybulb.com",
+    "blurb": "Learn anything: languages, code, math",
+    "store": "6783501611",
+    "icon": "images/apps/patois.webp"
+   },
+   {
+    "name": "Kernel",
+    "url": "https://kernel.jaybulb.com",
+    "blurb": "Chapter by chapter book summaries",
+    "store": "6792376485",
+    "icon": "images/apps/kernel.webp"
+   },
+   {
+    "name": "Eponym",
+    "url": "https://eponym.jaybulb.com",
+    "blurb": "Dictionary that shows where words come from",
+    "store": "6794988021",
+    "icon": "images/apps/eponym.webp"
+   },
+   {
+    "name": "Bugle",
+    "url": "https://bugle.jaybulb.com",
+    "blurb": "News, blogs and podcasts in one timeline",
+    "store": "6787759999",
+    "icon": "images/apps/bugle.webp"
+   },
+   {
+    "name": "Elah",
+    "url": "https://elah.jaybulb.com",
+    "blurb": "Nine public domain Bibles, offline, on iPhone, iPad and Mac",
+    "store": "6829146794",
+    "icon": "images/apps/elah.webp"
+   },
+   {
+    "name": "Costanza",
+    "url": "https://costanza.jaybulb.com",
+    "blurb": "Poetry network",
+    "store": "6829546496",
+    "icon": "images/apps/costanza.webp"
+   },
+   {
+    "name": "Ergot",
+    "url": "https://ergot.jaybulb.com",
+    "blurb": "One lab for every STEM field",
+    "icon": "images/apps/ergot.webp"
+   },
+   {
+    "name": "Fieldbook",
+    "url": "https://fieldbook.jaybulb.com",
+    "blurb": "89 fields with check questions",
+    "icon": "images/apps/fieldbook.webp"
+   }
+  ]
+ },
+ {
+  "shelf": "Play",
+  "items": [
+   {
+    "name": "Vancouver Vice",
+    "url": "https://vancouvervice.jaybulb.com",
+    "blurb": "A GTA-style crime game in the real Vancouver",
+    "icon": "images/apps/vancouvervice.webp"
+   },
+   {
+    "name": "Flamingo",
+    "url": "https://flamingo.jaybulb.com",
+    "blurb": "The unofficial GTA VI map: every place in Leonida and all 91 missions",
+    "store": "6839451677",
+    "icon": "images/apps/flamingo.webp"
+   },
+   {
+    "name": "Coda",
+    "url": "https://coda.jaybulb.com",
+    "blurb": "Movie quote trivia game: one line, name the movie, show, game, song or book",
+    "store": "6804394619",
+    "icon": "images/apps/coda.webp"
+   },
+   {
+    "name": "Hamurapi",
+    "url": "https://hamurapi.jaybulb.com",
+    "blurb": "Be king for ten years: the 1968 strategy game, rebuilt",
+    "store": "6819131590",
+    "icon": "images/apps/hamurapi.webp"
+   },
+   {
+    "name": "Gastown",
+    "url": "https://gastown.jaybulb.com",
+    "blurb": "A Vancouver colony game: send a crew, build machines that run themselves, raise the Gastown Steam Clock",
+    "store": "6782618198",
+    "icon": "images/apps/gastown.webp"
+   },
+   {
+    "name": "Toroid",
+    "url": "https://toroid.jaybulb.com",
+    "blurb": "Conway's Game of Life, a pattern simulator, on a wrapping grid",
+    "store": "6806324937",
+    "icon": "images/apps/toroid.webp"
+   },
+   {
+    "name": "Joshemon",
+    "url": "https://joshemon.jaybulb.com",
+    "blurb": "A monster-collecting RPG for the Game Boy Advance, written in C",
+    "icon": "images/apps/joshemon.webp"
+   },
+   {
+    "name": "Mirage",
+    "url": "https://mirage.jaybulb.com",
+    "blurb": "A small desert platformer that runs inside Joshua Tree, a computer built from scratch",
+    "icon": "images/apps/mirage.webp"
+   }
+  ]
+ },
+ {
+  "shelf": "Tools",
+  "items": [
+   {
+    "name": "Cyllene",
+    "url": "https://cyllene.jaybulb.com",
+    "blurb": "App Store Connect, on your Mac",
+    "store": "6829353117",
+    "icon": "images/apps/cyllene.webp"
+   },
+   {
+    "name": "Plaintxt",
+    "url": "https://plain.jaybulb.com",
+    "blurb": "Plain text editor",
+    "store": "6809841903",
+    "icon": "images/apps/plain.webp"
+   },
+   {
+    "name": "Pan",
+    "url": "https://pan.jaybulb.com",
+    "blurb": "Graphing calculator",
+    "store": "6794988370",
+    "icon": "images/apps/pan.webp"
+   },
+   {
+    "name": "Numen",
+    "url": "https://numen.jaybulb.com",
+    "blurb": "Free-form calculator",
+    "icon": "images/apps/numen.webp"
+   },
+   {
+    "name": "Blackcomb",
+    "url": "https://blackcomb.jaybulb.com",
+    "blurb": "A small WebKit browser",
+    "store": "6809355192",
+    "icon": "images/apps/blackcomb.webp"
+   },
+   {
+    "name": "Keyrate",
+    "url": "https://keyrate.jaybulb.com",
+    "blurb": "Typing test",
+    "store": "6830043245",
+    "icon": "images/apps/keyrate.webp"
+   },
+   {
+    "name": "Duke",
+    "url": "https://duke.jaybulb.com",
+    "blurb": "Duke plays while you sleep: Duolingo, Factorio, Game Dev Tycoon and FEZ on autopilot",
+    "icon": "images/apps/duke.webp"
+   },
+   {
+    "name": "Plank",
+    "url": "https://plank.jaybulb.com",
+    "blurb": "A compiled language you can read in an evening",
+    "source": "https://github.com/nulljosh/plank",
+    "icon": "images/apps/plank.webp"
+   },
+   {
+    "name": "Davey",
+    "url": "https://davey.jaybulb.com",
+    "blurb": "Describe a screen and it takes shape",
+    "store": "6794988951",
+    "icon": "images/apps/davey.webp"
+   },
+   {
+    "name": "Trippy",
+    "url": "https://tripwire.jaybulb.com",
+    "blurb": "API drift watcher",
+    "icon": "images/apps/tripwire.webp"
+   },
+   {
+    "name": "Grouse",
+    "url": "https://grouse.jaybulb.com",
+    "blurb": "Learn to break in on your own machine",
+    "icon": "images/apps/grouse.webp"
+   },
+   {
+    "name": "Tether",
+    "url": "https://tether.jaybulb.com",
+    "blurb": "Your mouse, back in a second",
+    "icon": "images/apps/tether.webp"
+   }
+  ]
+ },
+ {
+  "shelf": "Work and life",
+  "items": [
+   {
+    "name": "Doorstock",
+    "url": "https://doorstock.jaybulb.com",
+    "blurb": "Garage door inventory & jobs",
+    "store": "6791106082",
+    "icon": "images/apps/doorstock.webp"
+   },
+   {
+    "name": "Temida",
+    "url": "https://temida.jaybulb.com",
+    "blurb": "Litigation planner",
+    "store": "6787857503",
+    "icon": "images/apps/temida.webp"
+   },
+   {
+    "name": "BC Garage Doors",
+    "url": "https://bcgd.jaybulb.com",
+    "blurb": "Garage door repair in Langley, BC",
+    "icon": "images/apps/bcgd.webp"
+   },
+   {
+    "name": "Secretary",
+    "url": "https://secretary.jaybulb.com",
+    "blurb": "A phone number that answers for you",
+    "icon": "images/apps/secretary.webp"
+   },
+   {
+    "name": "Melete",
+    "url": "https://melete.jaybulb.com",
+    "blurb": "Startup ideas, voted by the crowd",
+    "store": "6785162492",
+    "icon": "images/apps/melete.webp"
+   },
+   {
+    "name": "Hormuz",
+    "url": "https://hormuz.jaybulb.com",
+    "blurb": "Is the Strait of Hormuz open? Ship counts and oil prices",
+    "icon": "images/apps/hormuz.webp"
+   },
+   {
+    "name": "Plan",
+    "url": "https://plan.jaybulb.com",
+    "blurb": "My next ten years on one page: LECSS, KPU, SFU, UBC",
+    "icon": "images/apps/plan.svg"
+   },
+   {
+    "name": "Things",
+    "url": "https://things.jaybulb.com",
+    "blurb": "Everything I use, one list",
+    "icon": "images/apps/things.svg"
+   }
+  ]
+ }
+]

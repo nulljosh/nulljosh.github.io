@@ -1,6 +1,6 @@
 <img src="icon.svg" width="80">
 
-![version](https://img.shields.io/badge/version-v3.1.0-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-v4.0.0-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
 Me, on the internet. Portfolio and project hub at [jaybulb.com](https://jaybulb.com).
 
@@ -14,11 +14,11 @@ Me, on the internet. Portfolio and project hub at [jaybulb.com](https://jaybulb.
 
 ## Stack
 
-Static HTML, CSS and JavaScript. No build step. System font. The project list syncs from GitHub with `scripts/sync-projects.py`; brand kit in `brand/`. Native iOS companion app (`ios/`) plus an Apple Watch companion (`watchos/`) with the work list and bio ported for the wrist.
+Static HTML, CSS and JavaScript. System font. `python3 scripts/build.py` writes `index.html` from `projects.json` and `scripts/page.html`. The list syncs from GitHub with `scripts/sync-projects.py`; brand kit in `brand/`. Native iOS companion app (`ios/`) plus an Apple Watch companion (`watchos/`) with the work list and bio ported for the wrist.
 
 ## Deploy
 
-Push to `main`. GitHub Pages deploys it through Actions. The domain is in `CNAME`.
+`sh scripts/deploy-jaybulb.sh` puts it on Cloudflare Pages. A push alone deploys nothing.
 
 ## License
 

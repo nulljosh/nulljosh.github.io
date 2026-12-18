@@ -6,17 +6,13 @@ A `/loop` that runs `/mobbin` over and over on the jaybulb.com landing, comparin
 
 ## Where things stand
 
-- v3.1.0 is tagged and live at https://jaybulb.com: price and button columns line up, one sidebar line, bigger list headline, duplicate footer line and bulb-and-pencil line removed, phone rows put the price under the button.
-- The rule is a white page with yellow only as an accent: logo, 2 px link underlines, the footer commit heatmap, text selection and button hover. Sidebar, buttons and footer stay white.
-- The GitHub Pages deploy workflow is gone. It published to the lapsed heyitsmejosh.com domain and kept failing. jaybulb.com is Cloudflare. Tests are green.
-- Still open in roadmap.md, Landing section: the proof line with live counts (3.2), filter chips (3.2), and the `apple` checks over desktop and phone (4.0).
+- v4.0.0: jaybulb.com now matches things.jaybulb.com. The list is `projects.json`, the template is `scripts/page.html`, and `scripts/build.py` writes `index.html`.
+- The proof line and filter items are done (facts band and find box). No prices on the page.
 
-## Next, in order
+## Next
 
-1. Proof line under the headline: projects, App Store count, commits this year, counted live.
-2. Filter chips over the one list: All, App Store, Web, Open source, Paid.
-3. `apple` pass at desktop and phone: 8pt grid, type scale, focus, tap targets.
-4. Then run `/mobbin` again for anything new it finds.
+1. `apple` pass at desktop and phone: 8pt grid, type scale, focus, tap targets.
+2. Then run `/mobbin` again for anything new it finds.
 
 ## Restart prompt
 

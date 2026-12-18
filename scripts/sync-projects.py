@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Sync the #apps list in index.html with GitHub. Run before deploying: python3 scripts/sync-projects.py [--dry]
+"""Sync projects.json with GitHub, then rebuild index.html. Run before deploying: python3 scripts/sync-projects.py [--dry]
 
 Sources are nulljosh's public repos plus the folders of the labs monorepo. Each row is keyed to its
 source, so a renamed subdomain can never add a second row. Rows whose source is archived, gone, or
 quiet for STALE_DAYS are dropped, unless the app is on the App Store. Public repos with a jaybulb.com
-homepage that the list doesn't have yet are added. Curated blurbs are left alone; a renamed repo renames its row in place."""
-import datetime, html, json, re, subprocess, sys
+homepage that the list doesn't have yet join the last shelf; move them, and give them an icon, by hand. Curated blurbs are left alone; a renamed repo renames its row in place."""
+import datetime, json, os, re, subprocess, sys
 
 STALE_DAYS = 120
-SKIP = {'nulljosh.github.io', 'homebrew-tap', 'labs', 'dotfiles', 'scripts', 'runs', 'launch', 'journal', '.github'}
+SKIP = {'nulljosh.github.io', 'homebrew-tap', 'labs', 'dotfiles', 'scripts', 'runs', 'launch', 'journal', '.github', 'brain'}  # brain sits behind a login
 # live projects with no GitHub remote yet (see ~/Documents/Code/CLAUDE.md); drop one once it gets a repo
 LOCAL = set()
 # subdomain -> source, where they differ
@@ -55,41 +55,37 @@ def renamed(href, src):
     return new if new != m.group(1) and new in src else None
 
 def main(dry):
-    page = open('index.html').read()
-    a = page.index('>', page.index('<ul', page.index('id="apps"'))) + 1; b = page.index('</ul>', a)
-    rows = re.findall(r'<li>.*?</li>', page[a:b])
-    src, today, kept, seen, log = sources(), datetime.date.today(), [], set(), []
-    for li in rows:
-        href = re.search(r'class="who"><a href="([^"]+)"', li).group(1)
-        name = re.search(r'">([^<]+)</a><span>', li).group(1)
-        store = 'apps.apple.com' in li
-        if href.startswith('/'): kept.append(li); continue  # pages on jaybulb.com itself (e.g. /cadence) have no repo
-        k = key(href, src)
-        if not k and (k := renamed(href, src)) and src[k]['home']:
-            # keep the curated blurb; only the name and the links follow the rename
-            title = k[:1].upper() + k[1:]
-            li = li.replace(href, src[k]['home']).replace(f'">{name}</a>', f'">{title}</a>')
-            log.append(f'~ {name}: renamed to {title}'); name = title
-        if k and k in seen: log.append(f'- {name}: duplicate of {k}'); continue
-        s = src.get(k) if k else None
-        if k: seen.add(k)
-        if not s and not store: log.append(f'- {name}: no repo or labs folder'); continue
-        if s and not store:
-            if s['archived']: log.append(f'- {name}: archived'); continue
-            if s['date'] and (today - datetime.date.fromisoformat(s['date'])).days > STALE_DAYS:
-                log.append(f'- {name}: quiet since {s["date"]}'); continue
-        kept.append(li)
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'projects.json')
+    shelves = json.load(open(path))
+    src, today, seen, log = sources(), datetime.date.today(), set(), []
+    stale = lambda s: s['date'] and (today - datetime.date.fromisoformat(s['date'])).days > STALE_DAYS
+    for sh in shelves:
+        kept = []
+        for it in sh['items']:
+            name, href, store = it['name'], it['url'], it.get('store')
+            k = key(href, src)
+            if not k and (k := renamed(href, src)) and src[k]['home']:
+                # keep the curated blurb and icon; only the name and the link follow the rename
+                it['name'], it['url'] = k[:1].upper() + k[1:], src[k]['home']
+                log.append(f'~ {name}: renamed to {it["name"]}'); name = it['name']
+            if k and k in seen: log.append(f'- {name}: duplicate of {k}'); continue
+            s = src.get(k) if k else None
+            if k: seen.add(k)
+            if not store:
+                if not s: log.append(f'- {name}: no repo or labs folder'); continue
+                if s['archived']: log.append(f'- {name}: archived'); continue
+                if stale(s): log.append(f'- {name}: quiet since {s["date"]}'); continue
+            kept.append(it)
+        sh['items'] = kept
     for n, s in sorted(src.items()):
-        if n in seen or n in SKIP or not s['home'] or s['archived'] or s['private'] or not s['about']: continue
-        if s['date'] and (today - datetime.date.fromisoformat(s['date'])).days > STALE_DAYS: continue
+        if n in seen or n in SKIP or not s['home'] or s['archived'] or s['private'] or not s['about'] or stale(s): continue
         title = n[:1].upper() + n[1:]
-        about = html.escape(s['about'].split('. ')[0].rstrip('.'))
-        kept.insert(len(kept) - 1, f'<li><div class="who"><a href="{s["home"]}">{title}</a><span>{about}</span></div>'
-                    f'<a class="button" href="{s["home"]}">Open</a></li>')
+        shelves[-1]['items'].append({'name': title, 'url': s['home'], 'blurb': s['about'].split('. ')[0].rstrip('.')})
         log.append(f'+ {title}: new repo')
-    print('\n'.join(log) or 'in sync', f'\n{len(kept)} rows')
+    print('\n'.join(log) or 'in sync', f'\n{sum(len(s["items"]) for s in shelves)} projects')
     if not dry:
-        open('index.html', 'w').write(page[:a] + '\n' + '\n'.join(kept) + '\n' + page[b:])
+        json.dump(shelves, open(path, 'w'), indent=1, ensure_ascii=False)
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build.py')], check=True)
 
 if __name__ == '__main__':
     main('--dry' in sys.argv)
