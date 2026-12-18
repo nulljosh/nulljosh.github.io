@@ -11,7 +11,7 @@ slug = lambda t: ''.join(c if c.isalnum() else '-' for c in t.lower()).strip('-'
 FALLBACK = 'icon.svg'  # a new repo added by sync-projects.py shows the bulb until it gets its own icon
 
 # the icons that float around the headline: (icon, x%, y%, depth 1-3, size px, tilt deg)
-SKY = [('joshuatree.svg', 9, 15, 3, 112, -8), ('flamingo.webp', 89, 20, 3, 120, 8), ('patois.webp', 16, 70, 3, 108, 6),
+SKY = [('joshuatree.webp', 9, 15, 3, 112, -8), ('flamingo.webp', 89, 20, 3, 120, 8), ('patois.webp', 16, 70, 3, 108, 6),
        ('hormuz.webp', 86, 66, 2, 96, -8), ('turing.webp', 4, 44, 1, 84, 10), ('costanza.webp', 96, 45, 1, 76, -12),
        ('nimble.webp', 29, 11, 1, 72, 6), ('tripwire.webp', 71, 87, 2, 84, 10), ('cartons.webp', 31, 89, 2, 84, -10),
        ('elah.webp', 69, 10, 1, 76, -6), ('grouse.webp', 50, 94, 1, 70, 4), ('hamurapi.webp', 94, 88, 3, 100, -6),

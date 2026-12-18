@@ -2,7 +2,7 @@
 
 ## Project
 
-Static portfolio for `jaybulb.com`. v4.0.0.
+Static portfolio for `jaybulb.com`. v4.1.0.
 
 ## Important files
 
