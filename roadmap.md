@@ -4,7 +4,8 @@
 
 ## Landing (mobbin pass 2026-11-30, vs sindresorhus.com/apps and plank)
 4.0 (2026-12-18): rebuilt to match things.jaybulb.com, with app icons, shelves, live counts, find box and dark mode. No prices.
-- [ ] 4.0 `apple` checks over desktop and phone: 8pt grid, type scale, focus, tap targets.
+4.1 (2026-12-18, vs sindresorhus.com/apps, panic.com, Plank): painted Joshua Tree icon, store buttons line up along each row, Cartons and Mailbag corners trimmed, full-height logo tap target, hero motion and tile glows rest when unseen.
+- [x] 4.1 `apple` checks over desktop and phone: 8pt grid, type scale, focus, tap targets.
 
 ## DECISION 2026-08-11: Nullfolio is not shipping to the App Store
 App 6788180394 stays rejected under **4.2 Minimum Functionality** and will not be
