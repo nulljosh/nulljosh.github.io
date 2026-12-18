@@ -3,9 +3,7 @@
 > Priority tier 4 (2026-10-17): portfolio and meta. Order: live blockers, ship pushes, active features, portfolio, exploratory. See ~/Documents/Code/LOOP-HANDOFF.md.
 
 ## Landing (mobbin pass 2026-11-30, vs sindresorhus.com/apps and plank)
-Rule: white page, yellow only as an accent (logo, underlines, heatmap, hover). No app icons, no featured second list, no dark mode.
-- [ ] 3.2 Proof line under the headline: projects, App Store count, commits this year, counted live (sindre: 64 apps, 13 years). S
-- [ ] 3.2 Filter chips: All, App Store, Web, Open source, Paid, over the one list (sindre). M
+4.0 (2026-12-18): rebuilt to match things.jaybulb.com, with app icons, shelves, live counts, find box and dark mode. No prices.
 - [ ] 4.0 `apple` checks over desktop and phone: 8pt grid, type scale, focus, tap targets.
 
 ## DECISION 2026-08-11: Nullfolio is not shipping to the App Store
