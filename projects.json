@@ -49,7 +49,7 @@
   "shelf": "Everyday",
   "items": [
    {
-    "name": "Nimble Answers",
+    "name": "Nimble",
     "url": "https://nimble.jaybulb.com",
     "blurb": "Ask a question, get one sentence",
     "store": "6807858746",
@@ -259,7 +259,7 @@
     "icon": "images/apps/cyllene.webp"
    },
    {
-    "name": "Plaintxt",
+    "name": "Plain",
     "url": "https://plain.jaybulb.com",
     "blurb": "Plain text editor",
     "store": "6809841903",

@@ -5,7 +5,6 @@
 ## Landing (mobbin pass 2026-11-30, vs sindresorhus.com/apps and plank)
 4.0 (2026-12-18): rebuilt to match things.jaybulb.com, with app icons, shelves, live counts, find box and dark mode. No prices.
 4.1 (2026-12-18, vs sindresorhus.com/apps, panic.com, Plank): painted Joshua Tree icon, store buttons line up along each row, Cartons and Mailbag corners trimmed, full-height logo tap target, hero motion and tile glows rest when unseen.
-- [x] 4.1 `apple` checks over desktop and phone: 8pt grid, type scale, focus, tap targets.
 
 ## DECISION 2026-08-11: Nullfolio is not shipping to the App Store
 App 6788180394 stays rejected under **4.2 Minimum Functionality** and will not be
@@ -107,40 +106,25 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
 ## Ingested 2026-10-17
 
 ## Ingested 2026-11-06
-- [ ] Jaybulb needs redesign (more original, custom).
 
 ## Ingested 2026-11-13
-- [ ] Check listed projects. Some are $.99, some are $1. They should all be $1. Or $99, what's better? (Standing rule is $1.)
 - [ ] Portfolio keeps approaching 20 listed projects. See the cleanup item in the labs root roadmap.
 
 ## Ingested 2026-11-14
 
 ## Ingested 2026-11-16
-- [ ] (Note "Cadence") Add the Cadence activity graph at the bottom of the portfolio as GitHub green blocks, replacing the standalone Cadence page.
-- [ ] (Note "Brain") Remove Brain from the portfolio: "I don't even know what it is, probably stale."
 - [ ] (Note "Portfolio") Make the portfolio more mobile friendly. Also map it out as an iOS app (not that it needs to be one, just curious). Run a /mobbin pass. Screenshot of jaybulb.com on iPhone: notes/attachments/2026-11-16/22100-1.png.
-- [ ] (Portfolio) More original UI/UX; it is too close to the actual source right now.
-- [ ] (Portfolio) Every list item needs accurate pricing. The screenshot shows Epiphany $1.00, Nimble Answers $0.99, Bugle $0.99, but Epiphany is a $5/month subscription. Make a skill for keeping prices accurate. Merge with the older $.99 vs $1 line above.
 - [ ] (Note "Cleanup") Slim the portfolio the same way as the repos: combine similar projects.
 
 ## Ingested 2026-11-23
 
-- [ ] **Portfolio**: Needs GitHub activity type shit
-  - Using cadence
-  - Bump or delete that project?
-  - Screenshots (not yet read): `notes/attachments/2026-11-23/22650-1.png`
 
 ## Ingested 2026-11-29
-- [ ] Refresh theme: less maybulb, more Joshua Tree
 
 ## Ingested 2026-12-07
-- [ ] Projects need to sync. Names are getting stale: Icelus is Davey now, Plaintxt is Plain.
 
 ## Ingested 2026-12-13
-- [ ] (Note "Portfolio") "Direction and inspiration. What's this missing. Research other portfolio pages across web."
 
 ## Ingested 2026-12-14
-- [ ] (Note "Portfolio") "Redesign to look like things and Joshua tree". Goes with #54 and #60.
 
 ## Ingested 2026-12-17
-- [ ] (Note "Jaybulb") Add the BC Garage Doors work to the portfolio.
