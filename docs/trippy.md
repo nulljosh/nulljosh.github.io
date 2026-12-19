@@ -1,0 +1,26 @@
+# How it works
+
+Two halves that share a name and a GitHub label: the apps fix issues, the watcher files them.
+
+## The apps
+
+| Path | What |
+|---|---|
+| `app/Sources/TripwireCore` | Shared by every app |
+| `Board` | Everything on screen, the sweep, and merging |
+| `Fixer` | Clones the repo, has the fix written, opens the pull request |
+| `Engine`, `Ollama`, `Local` | The models: Claude Code and Codex, Samantha, and installing her |
+| `GitHub`, `SignIn` | The GitHub API and the sign-in |
+| `app/Sources/TripwireMac` | The Mac app |
+| `app/Phone` | The iPhone and iPad app. It has no git, so it hands issues to `fix.yml` |
+| `app/Sources/tripwire` | The command line tool |
+
+A sweep sorts the issues first, so only the ones code can settle cost a run. Each fix starts from a fresh clone. The model gets no shell and no token, and `Fixer.refuse` turns down changes to CI and keys. A pull request closes its issue when it is merged, by you or, if you turned that on, by the app once every test has passed.
+
+## The watcher
+
+`worker.js` runs on Cloudflare every hour. It compares each vendor's OpenAPI spec with the copy from last time, finds the calls in your repos, and opens an issue. `ci.js` opens one issue per red workflow and starts `.github/workflows/fix.yml`. State lives in Cloudflare KV. `web/` is the landing page and `tui/` a terminal view of the last report.
+
+## Landing page
+
+`web/index.html` is static. `web/demo.js` turns its first section into a working sample of the app: made-up issues, a sweep that runs, diffs and Merge. It sends nothing anywhere. Without scripts the headline and a picture stay. Colours and sizes come from `web/tokens.css`, shown at `/brand`.
