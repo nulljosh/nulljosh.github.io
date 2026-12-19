@@ -20,3 +20,9 @@ test("sitemap urls exist", () => {
   const missing = paths.filter(p => { const f = p.replace(/^\//, ""); return !(existsSync(join(root, f)) || existsSync(join(root, f, "index.html"))); });
   assert.deepEqual(missing, []);
 });
+
+test("no old project names on the page", () => {
+  const page = readFileSync(join(root, "index.html"), "utf8");
+  const old = ["Plaintxt", "Icelus", "Nimble Answers", "Quotestreak", "Thinkpond", "Curbfind", "Windgate", "Conics", "Tripwire", "Noema", "Voxprint"];
+  assert.deepEqual(old.filter(n => new RegExp(`>${n}<`, "i").test(page)), []);
+});
