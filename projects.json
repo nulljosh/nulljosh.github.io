@@ -314,9 +314,9 @@
    },
    {
     "name": "Trippy",
-    "url": "https://tripwire.jaybulb.com",
-    "blurb": "API drift watcher",
-    "icon": "images/apps/tripwire.webp"
+    "url": "https://trippy.jaybulb.com",
+    "blurb": "Fixes your open GitHub issues",
+    "icon": "images/apps/trippy.webp"
    },
    {
     "name": "Grouse",
