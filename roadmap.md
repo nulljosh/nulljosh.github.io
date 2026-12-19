@@ -113,7 +113,6 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
 ## Ingested 2026-11-14
 
 ## Ingested 2026-11-16
-- [ ] (Note "Portfolio") Make the portfolio more mobile friendly. Also map it out as an iOS app (not that it needs to be one, just curious). Run a /mobbin pass. Screenshot of jaybulb.com on iPhone: notes/attachments/2026-11-16/22100-1.png.
 - [ ] (Note "Cleanup") Slim the portfolio the same way as the repos: combine similar projects.
 
 ## Ingested 2026-11-23
