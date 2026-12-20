@@ -1,6 +1,6 @@
 # Architecture
 
-One file does the work. Everything else is examples, tests and docs.
+There are two compilers that do the same job. `plank.py` is the first, one file, and the one to read. `compiler/` is Plank written in Plank, and the one people install. `test.py` keeps them the same.
 
 | File | What it does |
 |---|---|
@@ -11,21 +11,68 @@ One file does the work. Everything else is examples, tests and docs.
 | `apps/*.pk` | Seven real programs: a tool-using agent loop that talks to Ollama over HTTP and JSON, a calculator with its own parser, a to-do CLI that saves to a file, word frequency, a budget ledger, a maze solver, Game of Life. Each has a `.out`; `test.py` runs them like the examples and the landing shows their output. |
 | `tests/*.pk` | The language testing itself: strings, lists, dicts, types, control. Each is a Plank program full of `assert` that prints `ok`. |
 | `list_helper` in `plank.py` | first, last, index_of, insert, remove_at, reverse, sum, min, max on lists, mostly inline IR; min and max sort a copy and take an end. |
+| `contracted` in `plank.py` | Turns `requires` and `ensures` into plain statements just before a body is compiled. A `requires` is an `if` with a `throw` in its `else`. With an `ensures`, the body becomes a closure called on the spot, so every `return` lands in `result`. `old(x)` is a hidden `let` named after the expression. `compiler/codegen.pk` has the same function. |
+| `plank check` | `check_file` writes a Plank program: yours with `main` renamed, a maker for each parameter type, and a loop per function. It builds that once and runs it once per function, so a crash or a hang costs one function. `PLANK_SEED` fixes the random numbers, so the answer does not change from run to run. `goes_outside` walks the calls by name and refuses anything that can reach a file, the shell or the network. |
 | `plank fmt` | `Fmt` prints the AST back out in the layout the examples use: two-space indent, one-line `if` and `match` arms where the source had them, lists and calls spread over lines where the source did. Comments are kept by the lexer with their line numbers and put back by line; a blank line survives where the source had one. `test.py` runs `plank fmt --check` over the repo, and `fmt` refuses any file it cannot format twice to the same text. |
 | `plank doc` | `DOCS` in `plank.py` holds one signature and one line per built-in; `test.py` checks the table names exactly the built-ins the compiler has. |
 | `plank repl` | Keeps the definitions and statements typed so far, rebuilds and reruns the whole program after each entry, and prints only the output past what was shown before. A bare expression is tried as `print(...)` first. A line that fails to compile or run is dropped. |
-| `nulljosh/homebrew-plank` | The Homebrew tap: `brew install nulljosh/tap/plank-lang` installs `plank.py` as `plank` with `uv` as a dependency. Bump the formula's url and sha256 at each release. |
+| `tools/pack.sh`, `tools/formula.sh` | `pack.sh` makes `plank-VERSION.tar.gz`: the compiler as LLVM IR, written by a copy of the compiler that the compiler built, and the C runtime. `make` turns the two into a binary with clang. `formula.sh` prints the Homebrew formula for it, and `release.sh` puts that in the tap. |
 | `plank test [dir]` | Built into the CLI: compiles every `.pk` in the folder and passes it when it exits 0 printing `ok`. `test.py` is the repo's own suite; `plank test` is for programs written in Plank. |
-| `test.py` | Compiles every example, diffs the output, and runs every `tests/*.pk`, checks 27 error messages at compile time and run time, then runs everything again with the collector firing every 4KB. CI runs it on macOS and Ubuntu. |
+| `test.py` | Compiles every example, diffs the output, and runs every `tests/*.pk`, checks 27 error messages at compile time and run time, then runs everything again with the collector firing every 4KB. CI runs it on macOS and Ubuntu. `python3 test.py PLANK` puts another plank through the same suite; CI does that with the packed one, and installs it with Homebrew. |
 | `docs/SPEC.md` | The language reference. |
 | `docs/HACKERS-AND-PAINTERS.md` | Paul Graham's book summarized, and the eight design rules Plank takes from it. |
 | `docs/LOOP-HANDOFF.md` | Where the build loop stands and the prompt that restarts it. |
 | `docs/COMPARE.md` | The scorecard against Python, Ruby and Swift. The roadmap works down it. |
 | `site/index.html`, `site/icon.svg`, `wrangler.toml` | The landing page at plank.heyitsmejosh.com, deployed as Cloudflare static assets. Drifting-plank canvas, hero, and a demo window that plays the real examples. |
-| `compiler/*.pk`, `plank tokens` | The compiler written in Plank, growing toward 5.0 (self-hosting). `lexer.pk` and `parser.pk` are ports of `lex` and `Parser`; the tree is one generic `Ast` struct (kind, line, children) in the shape of plank.py's dataclasses. `loader.pk` gathers the imports and packages, gives a module's names their prefix, and adds `Json`, `Set` and `Result` when they are used. `types.pk` reads types, which are text, as in plank.py. `codegen.pk` is `Codegen`. It writes LLVM IR as text with `ptr` for every pointer, so it needs clang 15 or newer. `embed.pk` holds the C runtime and the types written in Plank; `tools/gen-embed.py` copies them out of plank.py, and `test.py` fails if it is stale. Four things differ from plank.py. Structs, tuples and enums are rows of 8-byte words, so there are no LLVM struct types to name. A closure is compiled once, not twice: its first line is text written last, when the first `return` has already said what it returns. Generics copy nothing: `Frame` holds the function being written and its `binds` say that `T` is `int`, or that `Point` is `shapes.Point` inside a module, and every type read from the tree goes through them. The JSON reader is Plank calling the runtime through `extern fn`, not IR. `plank.pk` is the command line: `tokens`, `ast`, `emit` and `build`. `test.py` diffs tokens and trees over every `.pk` in the repo, then builds and runs every program, under GC stress too, checks its error messages against the same list plank.py has to pass, and last has it compile itself and checks that the copy writes the same IR. |
+| `compiler/*.pk`, `plank tokens` | The compiler written in Plank, which is what people install. `lexer.pk` and `parser.pk` are ports of `lex` and `Parser`; the tree is one generic `Ast` struct (kind, line, children) in the shape of plank.py's dataclasses. `loader.pk` gathers the imports and packages, gives a module's names their prefix, and adds `Json`, `Set` and `Result` when they are used. `types.pk` reads types, which are text, as in plank.py. `codegen.pk` is `Codegen`. `fmt.pk` is `Fmt`; the tree remembers where braces closed and the lexer hands over the comments, and neither shows in `plank ast`. `build.pk` gets from a file to a binary, `check.pk` and `repl.pk` are the commands by those names, and the shell reads the repl's lines, since `input` cannot tell an empty line from the end. `plank.pk` is the command line, with every command plank.py has, and they behave exactly the same, and `run` hands the terminal to the program through C's `system`. It writes LLVM IR as text with `ptr` for every pointer, so it needs clang 15 or newer. `embed.pk` holds the C runtime and the types written in Plank; `tools/gen-embed.py` copies them out of plank.py, and `test.py` fails if it is stale. Four things differ from plank.py. Structs, tuples and enums are rows of 8-byte words, so there are no LLVM struct types to name. A closure is compiled once, not twice: its first line is text written last, when the first `return` has already said what it returns. Generics copy nothing: `Frame` holds the function being written and its `binds` say that `T` is `int`, or that `Point` is `shapes.Point` inside a module, and every type read from the tree goes through them. The JSON reader is Plank calling the runtime through `extern fn`, not IR. `plank.pk` is the command line: `tokens`, `ast`, `emit` and `build`. `test.py` diffs tokens and trees over every `.pk` in the repo, then builds and runs every program, under GC stress too, checks its error messages against the same list plank.py has to pass, and last has it compile itself and checks that the copy writes the same IR. |
 | `book/*.md`, `tools/gen-book.py`, `site/book/` | The Plank Book, fourteen chapters in plain Markdown. `gen-book.py` turns them into one page with highlighted code at `/book/`; It also prints `docs/SPEC.md` and this file as Appendices A and B, so the book never drifts from the docs, and inlines the diagrams in `book/art/`. `--pdf` prints `site/book/plank-book.pdf` (7 x 9.25 in, gitignored) through headless Chrome; `release.sh` makes it before deploying. `--check` compiles every ```plank block with a `fn main`, diffs it against the ```output block under it, runs `plank fmt --check` on it, and fails if the page is stale. `test.py` runs the check. |
 | `tools/gen-demo.py`, `site/demo.js` | The generator reads every example, its `.out`, and `plank emit` output into `demo.js`. `test.py` fails if `demo.js` is stale, so the landing can never show output the compiler did not produce. |
 | `roadmap.md`, `MONEY.md`, `CLAUDE.md` | What is next, what it earns (nothing, on purpose), and notes for the agent. |
+
+## Every mistake in one run
+
+Only `compiler/` does this; `plank.py` stops at the first. There is no second pass: `codegen.pk` checks types as it writes, so it notes a mistake and goes on.
+
+- `stmt` catches what a statement throws, puts the scopes and loops back as they were, and calls `carry_on`, which declares what the statement would have and still looks inside its blocks.
+- A name whose own line is broken has the type `?`. Reading it throws an empty message, which `wrong` does not note.
+- A function or type that did not compile goes in `broken`, and `follows` drops any complaint that names one.
+- In the parser, `program_past` steps over a piece that does not parse, to the next line that starts another.
+- `report` in `build.pk` sorts what was noted, drops repeats and stops at 20.
+
+## Tasks
+
+A task is a thread that shares nothing, so there is no lock in a Plank program and one in the runtime.
+
+- Every task has its own heap and collector: the struct `my` in the runtime. Nobody stops for another's collection.
+- `copy.<type>`, written by the compiler for each type that needs it, copies a value and all it reaches. Closures carry the copier for their variables as a third word.
+- `pk_pack` points the heap at an empty one while that runs. What comes out is a parcel, and whoever receives it adds its blocks to their own table, so a message is copied once. A task's result stays in its parcel and each `wait()` copies it, so anyone can wait twice.
+- `pk_lock` guards the queues, the sleepers and the count of tasks. Going to sleep checks whether everybody now is, with nothing to wake them; then `main` is woken with an error.
+- A channel is a block of kind `PK_HANDLE` that points at something counted. The collector lets go of it when the handle dies.
+- A program with no tasks is built with `PK_ALONE`, which makes all of it plain statics, at no cost.
+
+A dict whose keys are not plain gets a row of four functions for its key type: `hash`, `eq`, `copy` and `show`.
+
+## Functions in English
+
+Nothing after the loader knows about them. `fill_in` in `compiler/loader.pk` looks at each file as it is read: a function whose body is only strings (`english_of`) gets the body of the function by that name in `main.written.pk`, if the comment over it there is the same English and the first line is the same. The lines keep the numbers of the written file, so a mistake in it is reported there. One with no Plank becomes a function that throws, plus an error, so the rest of the program is still checked.
+
+`compiler/write.pk` is `plank write`. It loads the program with room for what is missing (`prog.wanted`), and for each one sends the rules of the language, the `plank doc` table, the program's signatures and the English. The answer goes through the parser, the compiler and `check_file`, and whatever they say goes back with the next question. `test.py` does all of that with a pretend model, a shell command that prints answers from files.
+
+## Packages
+
+`package_path` in `compiler/loader.pk` turns `github.com/user/repo@tag/file.pk` into a file under `~/.plank/pkg`, and `fetch_package` gets it with curl. With a `plank.lock` in the folder or above, the tag is swapped for the commit first, so the file comes from a folder named after the commit and two programs can pin the same tag differently. `plank lock` is the same loading with permission to ask `git ls-remote` for what is missing.
+
+## The language server
+
+`compiler/lsp.pk` is `plank lsp`. It has no model of the language of its own: for every change it compiles what is in the editor, up to but not including clang, which takes a few milliseconds for most programs.
+
+- Mistakes are `prog.errors`, and the quoted name in a message says which word to mark.
+- A variable's type comes from `seen`, which `declare` in `codegen.pk` fills in.
+- What stands left of a dot: the program is compiled again with a method there that nothing has, and the compiler's own complaint, `[int] has no method plank__here()`, names the type. A half-typed line becomes a whole one that way too.
+- Functions, types, fields and methods come from the tree, their comments from the lines above them.
+- The three `pk_` functions it needs, a message in, a message out and `%20` as a space, are in the runtime.
+
+`tests/lsp.py` asks it what an editor asks. `editors/vscode/test` does the same from inside a real VS Code.
 
 ## The pipeline
 
