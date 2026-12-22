@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const root = new URL("./", import.meta.url).pathname;
@@ -34,6 +35,20 @@ test("projects.json has the shape the iOS app decodes and every icon it loads ex
     }
   }
   assert.deepEqual(problems, []);
+});
+
+// Type-checks against the iOS SDK where Xcode is installed. SwiftUI doesn't exist on Linux, so there it only checks syntax.
+test("the iOS app's Swift compiles", t => {
+  const dir = join(root, "ios/Sources");
+  const files = readdirSync(dir).filter(f => f.endsWith(".swift")).map(f => join(dir, f));
+  assert.ok(files.length > 0);
+  const sdk = spawnSync("xcrun", ["--sdk", "iphonesimulator", "--show-sdk-path"], { encoding: "utf8" });
+  const run = sdk.status === 0
+    ? spawnSync("xcrun", ["--sdk", "iphonesimulator", "swiftc", "-typecheck", "-parse-as-library", "-swift-version", "5", "-target", "arm64-apple-ios17.0-simulator", ...files], { encoding: "utf8" })
+    : spawnSync("swiftc", ["-parse", "-parse-as-library", ...files], { encoding: "utf8" });
+  if (run.error?.code === "ENOENT") return t.skip("no Swift compiler here");
+  t.diagnostic(sdk.status === 0 ? "type-checked against the iOS SDK" : "syntax only, no iOS SDK here");
+  assert.equal(run.status, 0, run.stderr);
 });
 
 test("no old project names on the page", () => {
