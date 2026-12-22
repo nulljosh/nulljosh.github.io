@@ -233,7 +233,7 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
   hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = -((e.clientX - r.left) / r.width - .5); my = -((e.clientY - r.top) / r.height - .5); go(); });
   new IntersectionObserver(([e]) => sky.classList.toggle('rest', !e.isIntersecting)).observe(hero);
   hero.addEventListener('pointerleave', () => { mx = my = 0; go(); });
-  addEventListener('scroll', () => { sky.style.setProperty('--sy', Math.min(scrollY, innerHeight).toFixed(0)); }, { passive: true });
+  addEventListener('scroll', go, { passive: true });
 })();
 
 // Shelves rise in as they arrive; the nav marks the shelf you're on; the facts count up once.
