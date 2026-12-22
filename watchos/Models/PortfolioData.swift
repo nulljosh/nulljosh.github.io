@@ -1,11 +1,7 @@
 import Foundation
 
-/// The portfolio site has no backend and no JSON data file -- `index.html`'s work list
-/// and `ios/Sources/PortfolioApp.swift`'s `work` array are both hand-maintained literals
-/// (see that file's "ponytail: content hardcoded to mirror index.html" comment). There is
-/// nothing to fetch and no pairing step that would make sense for a static bio page, so
-/// this is a full local port: the same work list, copied as a Swift literal the same way
-/// the iOS app copies it, kept in sync by hand like the two existing copies already are.
+/// A hand-kept short work list for the watch. The site and the iOS app both read
+/// `projects.json` instead; this copy has to be updated by hand.
 struct WorkItem: Identifiable {
     var id: String { name }
     let name: String
