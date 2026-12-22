@@ -147,6 +147,8 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 .foot nav{display:flex;gap:8px;flex-wrap:wrap;max-width:520px;justify-content:flex-end}
 .foot nav a{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:999px;background:#1d1d1f;color:#fff;text-decoration:none;font-size:17px;font-weight:500;letter-spacing:-.022em}
 .foot small{grid-column:1/-1;color:color-mix(in srgb,var(--fg) 70%,transparent);font-size:13px;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent);padding-top:24px}
+.foot canvas{display:none;position:absolute;left:0;bottom:0;width:100%;height:360px;pointer-events:none}
+.foot.dots{position:relative;overflow:hidden;padding-bottom:376px}.foot.dots canvas{display:block}
 
 @media (hover:none){.find kbd{display:none}}
 @media (max-width:980px){.float.d1{display:none}
@@ -160,7 +162,7 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
   .first .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.first .tile{height:160px}.first .icon{width:96px;height:96px}
   .first .grid b{font-size:17px;line-height:24px;margin-top:12px}.first .blurb{font-size:15px;line-height:20px}
   .tile .icon{width:80px;height:80px}.cadence{padding:32px 24px}
-  .foot{grid-template-columns:1fr;padding:32px 24px 24px}.foot nav{justify-content:flex-start}
+  .foot{grid-template-columns:1fr;padding:32px 24px 24px}.foot canvas{height:300px}.foot.dots{padding-bottom:316px}.foot nav{justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .grid li{opacity:1;transform:none}.float{transform:translate(-50%,-50%) rotate(var(--r));animation:none}*{transition:none!important}}
 </style>
@@ -215,6 +217,7 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
   </div>
   <nav aria-label="Elsewhere"><a href="https://journal.jaybulb.com">Journal</a><a href="notes/">Notes</a><a href="docs.html">Docs</a><a href="https://things.jaybulb.com">Things</a><a href="https://github.com/nulljosh/labs">Labs</a><a href="https://buymeacoffee.com/jaybulb">Coffee</a><a href="mailto:info@jaybulb.com">Email</a></nav>
   <small>&copy; 2026 Joshua Trommel &middot; Made in Vancouver, BC &middot; Nothing here tracks you.</small>
+  <canvas aria-hidden="true"></canvas>
 </footer>
 
 <script>
@@ -286,6 +289,36 @@ fetch('cadence/data.json').then(r => r.json()).then(({ stats, heatmap }) => {
   document.getElementById('cad-line').textContent = stats.total30.toLocaleString() + ' commits in 30 days, ' + stats.streak + '-day streak, best day ' + stats.bestDay + '.';
   document.getElementById('cad-repos').textContent = 'Most active: ' + Object.entries(stats.perRepo || {}).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([r, n]) => r + ' ' + n).join(', ') + '.';
 }).catch(() => document.getElementById('cadence').remove());
+
+// Footer: the bulb set in moving dots, like the Nimbus under Joshua Tree's footer. Rests when unseen; one still frame for reduced motion.
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, S = 8;
+  const foot = document.querySelector('.foot'), c = foot.querySelector('canvas'), ctx = c.getContext('2d'), mark = new Image();
+  let dots = [], seen = false, raf = 0;
+  const draw = t => {
+    ctx.clearRect(0, 0, c.width, c.height); ctx.beginPath();
+    for (const [x, y, ink] of dots) { const r = S * (.08 + .36 * ink) * (1 + .22 * Math.sin(x * .02 + y * .03 - t / 700)); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7); }
+    ctx.fill();
+    raf = seen && !still ? requestAnimationFrame(draw) : 0;
+  };
+  const go = () => { cancelAnimationFrame(raf); draw(performance.now()); };
+  const size = () => {
+    const w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1), cols = Math.ceil(w / S), rows = Math.ceil(h / S);
+    const small = document.createElement('canvas'); small.width = cols; small.height = rows;
+    const s = small.getContext('2d'), mh = rows * .88, mw = mh * mark.width / mark.height;
+    s.drawImage(mark, (cols - mw) / 2, (rows - mh) / 2, mw, mh);
+    const p = s.getImageData(0, 0, cols, rows).data; // one pixel a dot: black line big, yellow glass middling, empty small
+    dots = Array.from({ length: cols * rows }, (_, i) => { const k = i * 4, light = (p[k] * .3 + p[k + 1] * .59 + p[k + 2] * .11) / 255;
+      return [(i % cols + .5) * S, (Math.floor(i / cols) + .5) * S, p[k + 3] / 255 * (1 - .65 * light)]; });
+    c.width = w * dpr; c.height = h * dpr; ctx.scale(dpr, dpr); go();
+  };
+  mark.src = 'pwa/logo.svg';
+  mark.decode().then(() => {
+    foot.classList.add('dots'); size();
+    new ResizeObserver(size).observe(c);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(c);
+  }).catch(() => foot.classList.remove('dots'));
+})();
 </script>
 </body>
 </html>
