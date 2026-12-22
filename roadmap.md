@@ -30,7 +30,7 @@ Icons across all apps shipping to the App Store, portfolio page + ASC.
 
 ## Deferred (2026-07-21)
 - [ ] Custom SVG piece-level animation of the Animoji (e.g. animate.css-style or custom)
-- [ ] Port the Animoji float/animation to iOS app
+- [ ] Restore the iOS app's work list and contact footer: `ios/Sources/PortfolioApp.swift` had been committed empty, and now holds only the bio header with the floating memoji
 
 ## App Store submission freeze, LIFTED 2026-08-18
 Freeze lifted 2026-08-18 (Guideline 5.6 suspension expired). Submitted that day and now
