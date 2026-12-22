@@ -268,9 +268,15 @@
    {
     "name": "Pan",
     "url": "https://pan.jaybulb.com",
-    "blurb": "Graphing and free-form calculator",
+    "blurb": "Graphing calculator",
     "store": "6794988370",
     "icon": "images/apps/pan.webp"
+   },
+   {
+    "name": "Numen",
+    "url": "https://numen.jaybulb.com",
+    "blurb": "Free-form calculator",
+    "icon": "images/apps/numen.webp"
    },
    {
     "name": "Blackcomb",
