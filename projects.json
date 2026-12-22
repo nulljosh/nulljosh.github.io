@@ -144,7 +144,7 @@
    {
     "name": "Kernel",
     "url": "https://kernel.jaybulb.com",
-    "blurb": "Chapter by chapter book summaries",
+    "blurb": "Reads your PDF or EPUB to you, word for word",
     "store": "6792376485",
     "icon": "images/apps/kernel.webp"
    },
@@ -304,6 +304,13 @@
     "blurb": "A compiled language you can read in an evening",
     "source": "https://github.com/nulljosh/plank",
     "icon": "images/apps/plank.webp"
+   },
+   {
+    "name": "Pith",
+    "url": "https://pith.jaybulb.com",
+    "blurb": "Makes files smaller than gzip, bzip2 and xz, with nothing lost",
+    "source": "https://github.com/nulljosh/pith",
+    "icon": "images/apps/pith.svg"
    },
    {
     "name": "Davey",
