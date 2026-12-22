@@ -13,6 +13,7 @@ There are two compilers that do the same job. `plank.py` is the first, one file,
 | `list_helper` in `plank.py` | first, last, index_of, insert, remove_at, reverse, sum, min, max on lists, mostly inline IR; min and max sort a copy and take an end. |
 | `contracted` in `plank.py` | Turns `requires` and `ensures` into plain statements just before a body is compiled. A `requires` is an `if` with a `throw` in its `else`. With an `ensures`, the body becomes a closure called on the spot, so every `return` lands in `result`. `old(x)` is a hidden `let` named after the expression. `compiler/codegen.pk` has the same function. |
 | `plank check` | `check_file` writes a Plank program: yours with `main` renamed, a maker for each parameter type, and a loop per function. It builds that once and runs it once per function, so a crash or a hang costs one function. `PLANK_SEED` fixes the random numbers, so the answer does not change from run to run. `goes_outside` walks the calls by name and refuses anything that can reach a file, the shell or the network. |
+| `plank prove` | `compiler/prove.pk`, below. |
 | `plank fmt` | `Fmt` prints the AST back out in the layout the examples use: two-space indent, one-line `if` and `match` arms where the source had them, lists and calls spread over lines where the source did. Comments are kept by the lexer with their line numbers and put back by line; a blank line survives where the source had one. `test.py` runs `plank fmt --check` over the repo, and `fmt` refuses any file it cannot format twice to the same text. |
 | `plank doc` | `DOCS` in `plank.py` holds one signature and one line per built-in; `test.py` checks the table names exactly the built-ins the compiler has. |
 | `plank repl` | Keeps the definitions and statements typed so far, rebuilds and reruns the whole program after each entry, and prints only the output past what was shown before. A bare expression is tried as `print(...)` first. A line that fails to compile or run is dropped. |
@@ -23,11 +24,11 @@ There are two compilers that do the same job. `plank.py` is the first, one file,
 | `docs/HACKERS-AND-PAINTERS.md` | Paul Graham's book summarized, and the eight design rules Plank takes from it. |
 | `docs/LOOP-HANDOFF.md` | Where the build loop stands and the prompt that restarts it. |
 | `docs/COMPARE.md` | The scorecard against Python, Ruby and Swift. The roadmap works down it. |
-| `site/index.html`, `site/icon.svg`, `wrangler.toml` | The landing page at plank.heyitsmejosh.com, deployed as Cloudflare static assets. Drifting-plank canvas, hero, and a demo window that plays the real examples. |
+| `site/index.html`, `site/icon.svg`, `wrangler.toml` | The landing page at plank.jaybulb.com, deployed as Cloudflare static assets. Drifting-plank canvas, hero, and a demo window that plays the real examples. |
 | `compiler/*.pk`, `plank tokens` | The compiler written in Plank, which is what people install. `lexer.pk` and `parser.pk` are ports of `lex` and `Parser`; the tree is one generic `Ast` struct (kind, line, children) in the shape of plank.py's dataclasses. `loader.pk` gathers the imports and packages, gives a module's names their prefix, and adds `Json`, `Set` and `Result` when they are used. `types.pk` reads types, which are text, as in plank.py. `codegen.pk` is `Codegen`. `fmt.pk` is `Fmt`; the tree remembers where braces closed and the lexer hands over the comments, and neither shows in `plank ast`. `build.pk` gets from a file to a binary, `check.pk` and `repl.pk` are the commands by those names, and the shell reads the repl's lines, since `input` cannot tell an empty line from the end. `plank.pk` is the command line, with every command plank.py has, and they behave exactly the same, and `run` hands the terminal to the program through C's `system`. It writes LLVM IR as text with `ptr` for every pointer, so it needs clang 15 or newer. `embed.pk` holds the C runtime and the types written in Plank; `tools/gen-embed.py` copies them out of plank.py, and `test.py` fails if it is stale. Four things differ from plank.py. Structs, tuples and enums are rows of 8-byte words, so there are no LLVM struct types to name. A closure is compiled once, not twice: its first line is text written last, when the first `return` has already said what it returns. Generics copy nothing: `Frame` holds the function being written and its `binds` say that `T` is `int`, or that `Point` is `shapes.Point` inside a module, and every type read from the tree goes through them. The JSON reader is Plank calling the runtime through `extern fn`, not IR. `plank.pk` is the command line: `tokens`, `ast`, `emit` and `build`. `test.py` diffs tokens and trees over every `.pk` in the repo, then builds and runs every program, under GC stress too, checks its error messages against the same list plank.py has to pass, and last has it compile itself and checks that the copy writes the same IR. |
-| `book/*.md`, `tools/gen-book.py`, `site/book/` | The Plank Book, fourteen chapters in plain Markdown. `gen-book.py` turns them into one page with highlighted code at `/book/`; It also prints `docs/SPEC.md` and this file as Appendices A and B, so the book never drifts from the docs, and inlines the diagrams in `book/art/`. `--pdf` prints `site/book/plank-book.pdf` (7 x 9.25 in, gitignored) through headless Chrome; `release.sh` makes it before deploying. `--check` compiles every ```plank block with a `fn main`, diffs it against the ```output block under it, runs `plank fmt --check` on it, and fails if the page is stale. `test.py` runs the check. |
+| `book/*.md`, `tools/gen-book.py`, `site/book/` | The Plank Book, in plain Markdown. `gen-book.py` turns them into one page with highlighted code at `/book/`; it also prints `docs/SPEC.md` as Appendix A, so the book never drifts from the docs, and inlines the diagrams in `book/art/`. `--pdf` prints `site/book/plank-book.pdf` (7 x 9.25 in, gitignored) through headless Chrome; `release.sh` makes it before deploying. `--check` compiles every ```plank block with a `fn main`, diffs it against the ```output block under it, runs `plank fmt --check` on it, and fails if the page is stale. `test.py` runs the check. |
 | `tools/gen-demo.py`, `site/demo.js` | The generator reads every example, its `.out`, and `plank emit` output into `demo.js`. `test.py` fails if `demo.js` is stale, so the landing can never show output the compiler did not produce. |
-| `roadmap.md`, `MONEY.md`, `CLAUDE.md` | What is next, what it earns (nothing, on purpose), and notes for the agent. |
+| `docs/ROADMAP.md`, `docs/MONEY.md`, `CLAUDE.md` | What is next, what it earns (nothing, on purpose), and notes for the agent. |
 
 ## Every mistake in one run
 
@@ -52,11 +53,90 @@ A task is a thread that shares nothing, so there is no lock in a Plank program a
 
 A dict whose keys are not plain gets a row of four functions for its key type: `hash`, `eq`, `copy` and `show`.
 
+## Traits
+
+A trait is gone by the time code is written: its methods have become ordinary methods of each type.
+
+- The parser lays a `Trait` and an `Impl` out like an enum with no cases, so `plank check`, the editor and the formatter find their methods where an enum keeps its own. A method that is only a signature has `nil` where its body goes.
+- `implement` in `codegen.pk` runs once every type is known and before any signature is read. Each method of the trait becomes `Type.name`, the impl's or else the trait's, with `Self` bound to the type the way `T` is bound in a generic. A contract on the trait's method is put in front of the impl's own.
+- A generic type keeps what impls gave it in `extras`, and `fill` signs those each time the type is made with real types.
+- `<T: Shape>` stays in the tree as the text of the type parameter. `meets` checks it once a call has worked out what `T` is, against `impls`, a set of `Type:Trait`.
+- `plank.py` reads and formats traits, and refuses to compile them.
+
+## Proofs
+
+`compiler/prove.pk` runs a function once with names in place of its arguments. Nothing is compiled for it, though the file has to compile first.
+
+- `Prover` keeps the value of each variable as a term Z3 can read, and `path`, a condition that says what is true at this point: the `requires`, the branches taken, and what earlier calls promised. Two ways through an `if` are walked one after the other, and `meet` joins them: a variable that differs becomes `(ite path a b)`. Every term gets a name, so the text grows with the function and not with the number of ways through it.
+- `need` writes down something that has to be true here (a divisor that is not zero, a `requires`, an `ensures`), as a `Goal` with its path. After it, the rest may count on it.
+- Each goal is one question: can the path be true and the goal false? No is a proof. Yes comes with arguments, and `breaking` asks again with small bounds to find ones that are easy to read.
+- Ints are Z3's whole numbers put through `wrap`, which is exact for 64 bits. Its 64-bit vectors would say the same, but it cannot settle `a / b * b + a % b == a` with them in any useful time.
+- Calling a function with a contract asks for its `requires`, then makes up a fresh value and assumes its `ensures`. So a function that calls itself needs a contract, and a proof can lean on one that is not there; `prove_file` follows who leans on whom, and takes `ok` back from anything that rests on less.
+- `loop` stands one round for all of them. The invariants have to hold on the way in. Then every variable the body assigns gets a fresh value, the invariants are assumed of those, and the body runs once; each way to the next round has to keep them and shrink the `decreases`. After the loop, all that is left is the invariants and that the condition is false, joined with each `break`. What breaks such a goal may be a state the loop never gets to, so it is `open`, not `FAIL`. While the program runs, `kept` and `shrinks` in `codegen.pk` check the same clauses.
+- A call that can lead back to the function being proved, by `calls_from`, has to shrink its `decreases`. A loop or a call with none marks the verdict `endless`, which `can_go_on` passes to everything that leans on it.
+- Whatever it does not know throws its reason, which becomes a `skip`. `test.py` holds the verdicts for `tests/native/prove.pk`.
+
+## What a function may touch
+
+`hold_to_uses` in `codegen.pk` runs last, when every function is written out, and only if some function has a `uses`. The IR of a function names everything it calls or takes the address of, so there is nothing to work out about types, methods or generics: `reaches` is read straight from the text, constants that hold closures included. From each function with a `uses`, `hold` walks that graph breadth first. `touches` says which C functions of the runtime reach outside, and every `extern fn` is `c`. A new built-in that touches something has to go in `touches`.
+
+In the tree a `uses` is a clause like `requires`, with a list of names where the condition goes; `promises` gives the clauses without it.
+
+## Own structs
+
+The check needs no pass of its own. Every own value carries `Val.from`, the stack slot of its owner, and `Frame.owners` says who is gone. `jump` and `branch` note that for the block they go to and `label` starts from what was noted, so `if`, loops, `and`, `break` and `try` all follow from the blocks the compiler writes anyway. A jump back to a block that is already written is a loop, and `meet` complains if something is missing that was there the first time.
+
+- `take` moves a value out and leaves null in the slot. `borrow` notes what the call being written has in hand. Whatever a call gives back starts as a `temp`; a `let` renames it, and otherwise it goes at the end of the statement.
+- A slot holds the value or null, so dropping is one call, `pk_drop`, and a value that is gone on one path only needs no flag.
+- `pk_own` tells the runtime of every slot when its function starts and `pk_disown` forgets them when it returns. `pk_panic` empties the slots of all the functions it is about to jump over. The slots of the function with the `try` are left to its `catch`, which knows which of them belong to the `try`.
+- `no_holding` keeps own types out of every other type, so there is no way to a second owner. That is what makes the rest enough.
+
+## Constants
+
+A `let` at the top of a file is a `Let` in the tree, an item like a function. `Gen.constant` works its value out again wherever the name stands, in a scope with nothing else in it, and LLVM folds that to one number. `steady` keeps it to literals, operators and other constants, so there is no code to run before `main` and nothing for tasks to share. `program` works each one out once into a frame it throws away, which is how a mistake in one nobody uses is still told. The prover does the same in `Prover.constant`.
+
+## Proved indexes
+
+`plank build --proved` runs `prove_indexes` between loading a program and compiling it. It walks each function with the same `Prover` that `plank prove` uses, with `reach` set. Then what the prover does not understand becomes a value nothing is known about, a `Term` with no name, where `plank prove` would give up. A list is known by its length alone. Each `xs[i]` leaves a `Goal` that points at its node, and when every goal of a node is proved the node's `sure` is set and `index_ptr` writes no check. A proved `invariant` works the same way.
+
+What makes it safe is what it forgets. Lists are shared, so `forget` drops every length whenever any list may have grown or shrunk, and `Reach` decides what may do that: anything it does not know to be harmless. A clause it leans on is either proved or still checked while the program runs. `drop` runs where nothing shows it, so a program with a `drop` that changes a list is left alone. To test it, keep the checks it takes out, make them abort, and run random programs with shared lists, pops, throws and helpers.
+
+A list nothing else can stand for keeps its length when others change. `owned` finds those: made by a `[]`, `chars` or `split` right where they get their name, and every use of the name is one that gives it no other (`keeps_in`). A closure is walked where it is written, knowing nothing of a variable that ever changes, and a variable that a closure changes is never known (`wild`). `test.py` has a program for each of these that is wrong without it.
+
+`plank prove` uses the same walk, with `strict` set, for a function with lists or text in it: what is only checked as the program runs has to be proved too, and what an index needs is only reported.
+
+The compiler makes promises about itself: the whole lexer, what writes numbers in a wasm file, and what finds a file and a line. `itself` in `test.py` proves them. `plank.py` skips `invariant` and `decreases` when it builds the compiler, and only then, because the one it builds then builds itself and keeps to them.
+
+An `ensures`, and a `match` used as a value, are a closure called where it is written. `in_place` compiles that without the closure: each `return` stores its value and jumps to the end of it.
+
+## Sized ints and --bare
+
+A `u8` is an i64 like an `int`, always holding a number that fits; `cut` brings it back to size after each step. So lists, dicts, printing and closures needed next to nothing. `Val.plain` marks a number as it stands in the source, and `adapt` gives it the size the place wants. Only `to_c` and `from_c`, on the way to C and back, and `peek` and `poke` use the real width. What comes from C is widened here, since not every ABI promises clean upper bits.
+
+`Gen(bare: true)` is the same generator with the runtime taken away: `call_c` throws, so anything that needs the runtime is an error on its own line, and `call_out` is what an `extern fn` goes through. `export` wraps each function for C. Every function gets `noimplicitfloat` and `noredzone`, which is what a kernel needs. An `ensures` needs a closure to check, so it is left to `plank prove`.
+
+In the prover the bits are arithmetic: a mask that is known is a sum of `mod` and `div` pieces, which is exact, below 0 too. Two unknown numbers get only a few facts. What `peek` or C gives back is a new unknown.
+
+## Plank in a page
+
+`compiler/wasm.pk` turns the IR into a WebAssembly module, with no LLVM: the first piece of a backend of Plank's own. It reads only what `codegen.pk` writes, about 30 instructions, so a new one there needs a line here.
+
+- The module joins `site/live/runtime.wasm`, the C runtime with `tools/live.c`, and shares its memory, function table and stack pointer. A pointer is an i32 in a local and 8 bytes in memory, so `codegen.pk`'s offsets hold. In the runtime, a pointer the IR also reads is `_Alignas(8)`.
+- An `alloca` that is only loaded and stored is a local. The rest are in a frame on the runtime's stack.
+- `order_blocks` finds the dominators and `tree` writes nested blocks from them (Ramsey, "Beyond Relooper"). A function with a `try` is a loop around a switch: `longjmp` is a wasm exception, and `setjmp` writes the function's frame and the block to go on from into the `jmp_buf`, so a catch knows whether a throw is its own.
+- The collector cannot see wasm's locals, so in a page nothing is freed.
+
+`tools/gen-live.py` makes `runtime.wasm` with Zig's C compiler, when the runtime has changed, and `compiler.wasm` by having Plank compile itself. `site/live/worker.js` runs the two off the page's thread, for the landing and for every program in the book. `test.py` runs the examples, the tests and the error messages this way too, in Node, and they have to come out the same.
+
 ## Functions in English
 
 Nothing after the loader knows about them. `fill_in` in `compiler/loader.pk` looks at each file as it is read: a function whose body is only strings (`english_of`) gets the body of the function by that name in `main.written.pk`, if the comment over it there is the same English and the first line is the same. The lines keep the numbers of the written file, so a mistake in it is reported there. One with no Plank becomes a function that throws, plus an error, so the rest of the program is still checked.
 
-`compiler/write.pk` is `plank write`. It loads the program with room for what is missing (`prog.wanted`), and for each one sends the rules of the language, the `plank doc` table, the program's signatures and the English. The answer goes through the parser, the compiler and `check_file`, and whatever they say goes back with the next question. `test.py` does all of that with a pretend model, a shell command that prints answers from files.
+`compiler/write.pk` is `plank write`. It loads the program with room for what is missing (`prog.wanted`), and for each one sends the rules of the language, the `plank doc` table, the program's signatures and the English. The answer goes through the parser, the compiler and then `verdict_on`: `prove_named` when the function is one `beyond` lets the prover walk, else `check_file`. Whatever they say goes back with the next question.
+
+`prove_named` is stricter than `plank prove`. A proof that only holds if the function finishes is refused, since a loop that never ends would keep any promise. And one that calls a function with no Plank yet waits, since that function is only a throw until then; it is settled when the last one is written. A `decreases` over the body of an answer is the one clause a model may add, and `fill_in` joins it to the clauses of the function in English. `test.py` does all of that with a pretend model, a shell command that prints answers from files.
+
+A ``` block is only another way to write a string: `fenced` in the lexer gives a `str` token that holds the block without its indent, marks included, and `plank fmt` prints a string like that (`is_fence`) as a block again. So `english_of` needs to know nothing about it. `wording` compares what a function says word by word, but exactly when there is code in it, since an indent means something in Python. For a body that is one block of C, `same_as_c` in `compiler/check.pk` wraps the C as `plank_c`, links it to the same kind of program `plank check` makes, and has each random call compare the two. `source` in `compiler/build.pk` blanks everything in a `.md` file but its Plank, so the line numbers in errors are right.
 
 ## Packages
 

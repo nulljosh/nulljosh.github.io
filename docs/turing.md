@@ -1,16 +1,21 @@
 # Architecture
 
-Turing teaches a small AI model to write and answer the way you do. It reads everything you have written, your notes and your project docs, and trains the model on that until it picks up your voice and knows your work. The result is called Samantha, and you talk to her from the terminal.
+Turing is the project. Samantha is its first model: a small assistant that runs on your own computer, picks a tool and does the thing, and asks before anything that writes, sends or deletes.
 
-The whole thing runs on this Mac. Nothing is uploaded, no rented graphics cards, no bill. It is a small enough model to train at home, nudged toward your writing rather than rebuilt from scratch, which is why it fits.
-
-Code lives in `app/`, repo helpers in `scripts/`, and supporting documents in `docs/`. Root files are project metadata, launchers, and deployment configuration.
+![Turing architecture](../architecture.svg)
 
 ## How it runs
 
-First `prep_data.py` gathers your wiki and project documentation and cuts it into training examples, holding some back to check the results against. Then the training step runs on the Mac's own chip. It does not make a new copy of the model; it saves only the adjustments, a few megabytes rather than gigabytes. `parse_log.py` turns the training log into `web/status.json` so you can watch it improve.
+1. **You ask.** The Mac app (`gui/`), the iPhone app (`ios/`, on its own models or paired with the Mac) or the terminal (`app/chat.py`).
+2. **The harness** (`app/harness.py`) keeps the conversation, shows each tool call, and waits for a yes before a write.
+3. **The router** (`app/tools.py`) matches plain commands with no model. Looser wording goes to her own picker (`app/tools_agent.py`), a small model trained for that one job.
+4. **A tool runs** (`app/tools_*.py`), or, when no tool fits, `app/ask.py` answers from the FAQ, your notes, the web and her offline library. If nothing holds the answer, she says so.
 
-Once she is trained, `app/ask.py` and `app/chat.py` handle questions. Before answering, they look up the relevant passages from your notes through the brain project, so answers come from what you actually wrote instead of being made up. Common questions are matched even when worded differently, and anything that changes with time, like who currently holds an office, is looked up live rather than remembered. `app/serve.py` runs the prompt you type into.
+Other assistants reach her tools over MCP (`app/mcp_server.py`). The website (`web/`, `worker.js`) is separate and runs on Cloudflare; the Mac app never calls it.
+
+Training runs on free Kaggle GPUs from `training/`, and `eval/` scores the results. See `docs/TRAINING.md`.
+
+## Every file
 
 | File | What it owns |
 |---|---|
@@ -35,7 +40,7 @@ Once she is trained, `app/ask.py` and `app/chat.py` handle questions. Before ans
 | `app/tools_blender.py` | Her Blender tools, split out of tools_files for size. blender_info (read only) opens a .blend, .glb, .gltf, .obj, .fbx, .stl or .ply inside home with `blender -b` and says how many objects and vertices it holds, with the first twenty names. render_blend (a write, asks first) renders frame 1 of a .blend to a PNG named like it, in the same folder, never over an existing file; a 180 second limit; headless answers and runs nothing. convert_3d (a write, asks first) turns one of those files into glb, obj, stl, ply or fbx beside it, never over an existing file (an .obj's .mtl included), a 300 second limit. make_3d (a write, asks first) makes a cube, sphere, cone, cylinder or torus as a new glb, obj, stl, ply, fbx or blend file in an allowed folder, never over a file, a 180 second limit. text_3d (a write, asks first) makes up to 30 letters, numbers and spaces into thick 3D text in the same formats, the words handed to Blender as an argument, never as code. Own `ROUTES` table, spliced in after the file routes in app/tools_routes.py. Tested by `tests/test_blender.py`, which mocks subprocess and never runs Blender. |
 | `tests/test_blender.py` | Unit checks for app/tools_blender.py: routes, home-only refusal, headless answers without running, no-overwrite, a missing Blender gets a plain reply. Subprocess is mocked throughout. |
 | `training/kaggle/nightly.py` | Training without Claude: `rotate.py` runs it on the picker's days. If the Kaggle kernel is idle it logs the finished round (base, seed, in-kernel SFT and DPO scores) to `eval/kaggle-nightly.log` and pushes the next round with the next base and seed (`training/kaggle/kernel-metadata.json`). Free GPU quota is the only limit. When Kaggle refuses the next push (weekly quota), the line is marked and the next wake retries the same push instead of logging the old run again. `--check` is its self-check. |
-| `training/kaggle/rotate.py` | One Kaggle round a day: `.github/workflows/train.yml` runs it every 6 hours. Each weekday (UTC) belongs to one track (coder 3 days, picker 2, tools 2: about 30 of Kaggle's free GPU hours a week). Every wake logs any finished round of every track; only today's track pushes, once (`eval/kaggle-rotation.log`). `--today` names the track, `--check` is its self-check. |
+| `training/kaggle/rotate.py` | One Kaggle round a day: `.github/workflows/train.yml` runs it every 6 hours. Each weekday (UTC) belongs to one track (coder 3 days, picker 2, tools 2: about 30 of Kaggle's free GPU hours a week). Every wake logs any finished round of every track; only today's track pushes, once (`eval/kaggle-rotation.log`). When 25 or more labelled misses land in `training/teacher_batches/` after a picker round, the picker swaps days with today's track, so the week's GPU hours stay the same. `--today` names the track, `--check` is its self-check. |
 | `training/kaggle/track.py` | The coder and tool tracks on Kaggle, run by `rotate.py`: logs the finished round's score lines (CODER or AGENT) to `eval/kaggle-TRACK.log` on the train-log branch and pushes the next round with a new seed. `training/kaggle/agent/kernel.py` LoRA-trains Qwen3.5-2B on When2Call, ToolACE and NL2SH (call, ask, decline or answer; a sentence to a shell command) and scores When2Call's test split and NL2SH before and after. `training/kaggle/coder/kernel.py` QLoRA-trains Phi-4-mini on OpenCoder and self-oss-instruct rows pulled from Hugging Face and scores HumanEval+ and MBPP+ before and after. `--check` is its self-check. |
 | `training/kaggle/refresh_data.py` | Run by `train.yml` before each round: downloads the `samantha-hands` Kaggle dataset, replaces its test set with a fixed 500-row hard set drawn with a fixed seed from the retired blind sets (`eval/heldout*.jsonl`, sealed ones never read), adds the teacher batches that pass `extra_to_data.keep`, drops every train, valid and DPO row whose sentence is in the hard set, and writes `manifest.json` naming the hard set. A new dataset version is published only when something changed. `--check` is its self-check. |
 | `app/tools_video.py` | Her video tools. video_info (read only) asks ffprobe for the length, size, picture and sound of a .mp4, .mov, .m4v, .mkv or .webm inside home. trim_video (a write, asks first) cuts between two times and vertical_video (a write, asks first) centre-crops to 1080x1920, each into a new `-clip.mp4` or `-vertical.mp4` beside the original, never over a file, written to a .part file and moved into place; a 900 second limit; headless answers and runs nothing. Own `ROUTES` table, spliced in after the Blender routes in tools_routes.py. trim_audio (a write, asks first) cuts a piece out of a .mp3, .m4a, .wav, .aac, .flac or .ogg between two times, into <name>-clip in the same format (ffmpeg picks the codec from the extension), never over a file. extract_audio (a write, asks first) pulls the sound out of a video into an .mp3, .m4a or .wav beside it, never over a file, and mute_video (a write, asks first) makes a silent `-muted.mp4` copy, and make_gif (a write, asks first) turns up to 30 seconds into a looping `.gif`, and speed_video (a write, asks first) makes a `-2x.mp4` copy at 0.25x to 4x, and cut_out_video (a write, asks first) removes a middle section into a `-cut.mp4`, and join_videos (a write, asks first) puts two videos one after the other into a `-joined.mp4`, and caption_video (a write, asks first) adds an .srt or .vtt as a mov_text captions track (with none beside the video it writes one from her Whisper transcript, voice.segments) into a `-captioned.mp4`, picture and sound copied untouched (Homebrew's ffmpeg has no libass, so nothing is burned in).  compress_video (a write, asks first) makes a smaller copy beside it, at most 1280 wide, and says both sizes. still_frame (a write, asks first) saves one frame at a time you name as <name>-frame.png. add_music (a write, asks first) puts a song under it as <name>-music.mp4: cut to the video's length, faded out, and under the video's own sound when it has some. |
@@ -84,7 +89,6 @@ Once she is trained, `app/ask.py` and `app/chat.py` handle questions. Before ans
 | `ios/App/Theme.swift` | The palette and type, and her mark drawn natively. |
 | `ios/App/Info.plist` | The iPhone app's bundle settings: local network, microphone and speech permissions, the samantha:// URL scheme. |
 | `ios/UITests/Shots.swift` | Walks every screen with the mock Samantha and saves a screenshot of each, for grading. |
-| `docs/ARCHITECTURE.md` | The iPhone app's plan and graded screen checklist. |
 | `app/phone_bridge.py` | The phone's door: chat_pipe's protocol over HTTP for the iPhone app. The Mac app opens it from File > Pair iPhone (`Door`: on, off, or a new secret), inside its own process so one loaded model serves both; `--lan` starts it by hand. `POST /v1/ask` streams `{working}`, `{confirm}` and `{answer}` as Server-Sent Events, `POST /v1/confirm` carries the phone's yes or no, `GET /v1/ping` tests pairing. Every request is HMAC-signed with a secret in `~/.samantha/phone-token` (mode 600), fresh within 60 seconds and never replayed; listens on 127.0.0.1 unless `--lan`. |
 | `app/chat_pipe.py` | A line-delimited JSON front door for a native GUI: `{"ask": ...}` in, `{"working": ...}` per tool call, `{"confirm": ...}`/`{"yes": ...}` before a write, exactly one `{"answer": ...}` per turn. `{"pair": "on"|"off"|"new"}` opens, closes or re-keys the iPhone's door, from the Mac's window only. `OneAtATime` keeps the window and the iPhone to one turn at a time on one thread. Same harness.Session and chat.safe_turn as the terminal, a different door, same as app/serve.py and app/mcp_server.py. `--check` proves the protocol with no model A `/voice` or `/face` ask (any chat.toggle() word) never reaches the harness: it flips spoken replies or the face window and answers with a `{"mode": ...}` line first. A confirm for a paid render carries a `note` naming the price. |
 | `app/code_cli.py` | `samantha code [folder]`: her coding terminal, a small local Claude Code. She sees the folder's file list (git's, or a walk without build, hidden or secret files), asks to READ files, proposes whole-file edits shown as diffs and written only on a yes, asks to RUN a command (a plain argv, no shell, 120 s limit) and reads its output, up to 6 steps per request. `/undo` puts back the last write. Paths outside the folder, hidden paths and secrets are refused. The model is a local OpenAI-style server (`SAMANTHA_LLM_URL`, default :8000), started by `tools_llm.start_local` when none is up. |
@@ -115,6 +119,8 @@ Once she is trained, `app/ask.py` and `app/chat.py` handle questions. Before ans
 | `pixelmator/styles.py` | Painting styles for `pxm.py paint --engine magick --style`: squares, mosaic, dots, poster, sketch, glass. One quadtree cell plan (leaves only), drawn six ways, written as ImageMagick MVG. Stdlib only. |
 | `pixelmator/test_styles.py` | styles.py: the cell plan is an exact partition with detail where the photo is busy, every style draws on the canvas, poster keeps eight colors, sketch hatches dark ground harder than light sky, and the MVG has every primitive. |
 | `pixelmator/arc_text.py` | Text-along-arc rendering for logo design (used by `make_logo` tool). |
+| `pixelmator/probe.py` | Speed probe, run by hand on a Mac with Pixelmator Pro: times fill after make (what pxm.py does), fill inside make, and building in a group layer, and only counts a way whose layer count and fill match. |
+| `pixelmator/test_probe.py` | probe.py: what each script sends, and that a refusal or a dropped fill is reported instead of timed. The app is faked. |
 | `training/gen_hands_data.py` | Generates training data for the hands (tool picker). Harvests labeled examples for action classification. |
 | `training/hands_pools.py` | The filler pools gen_hands_data.py's templates fill in (names, sites, paths, (spoken, arg) pairs) and the not-a-command sentences (PLAIN, TRICKY, TASKS). Split out in 4.17.6; gen_hands_data re-exports every name. |
 | `training/feedback_to_data.py` | Turns `~/.samantha/feedback.jsonl` into picker training rows, gen_hands_data.py's exact JSONL shape: a down with a correction retargeted at what the correction really asks for (run through tools.plan, never guessed), an up confirming the tool she already picked. Deduped, and never a phrasing eval/actions.py, eval/basic_questions.py or eval/hands.py's own test set already owns. Not run automatically. |
@@ -214,30 +220,22 @@ Once she is trained, `app/ask.py` and `app/chat.py` handle questions. Before ans
 | `scratch/` | Experimental from-scratch transformer (character-level, no pre-trained weights). Deliberately tiny, proves we can build one without repeating the Arthur gibberish failure. Not intended to be fluent. |
 | `tui/` | Terminal UI. SwiftPM + SwiftTUI wrapper around the Python CLI. |
 | `web/status.json` | Training progress (loss chart, phase tracker). Generated by `training/parse_log.py`, read by the landing page. |
-| `docs/ARCHITECTURE.md` | Every ability in the words you say, grouped: talk and listen, see, know, do, and the limits plainly. The README links here instead of listing everything itself. |
-| `docs/ARCHITECTURE.md` | Setup, step by step: an ElevenLabs key for her voice, a Higgsfield key and the character-creator skill for her face, what each costs, and the one thing that leaves the Mac. |
-| `docs/ARCHITECTURE.md` | How the same worker answers as Samantha or as Joshua: the `persona` field, the fixed lines, the pack, `asJoshua`, the cache key to bump, and his cloned voice on `/api/speak`. |
-| `docs/PROGRESS.md` | What the loop did, by phase, moved out of roadmap.md on 2026-09-23 so the roadmap holds only the plan and the open gaps. Every entry is the day's own note, word for word. |
-| `docs/PROGRESS.md` | One line per shipped loop round, newest first, each followed by the scorecard line. |
+| `docs/PROGRESS.md` | What shipped, one line per release, newest first, then the older notes by phase. |
 | `web/index.html` | Landing page, in the house layout Plank and Keyrate share: nav with the name in the middle, a hero of her commands as drifting keycaps over her real screen, the live demo on a halftone band, the ENIAC-era band of numbers and features, how she works, install, questions, engraved footer. Also holds the SVG filters for her page effects. |
 | `web/landing.css` | Every style on the landing: the tokens (dark and light), the house layout, the demo's stand-in Mac and chat, and the page effects' overlays (scanlines, grain, dots, vignette, the Bayer dither layer). No gradients. |
 | `web/hero.js` | The hero: keycaps of her commands at three depths, her screen tilted on the desk that flattens as you scroll, and the readout under the buttons that follows the video (the command, then what she said). Reduced motion gets a still scene. |
 | `web/footer.js` | The engraved footer plate, one WebGL fragment shader: a language model writing, every tone a hatch of ink lines. Animates only on screen. |
 | `web/art/` | Dither and halftone masks (eniac.png, screen.png), the second dithered from a real screenshot of her Mac, tinted silver by CSS. |
-| `web/reel/` | hero-loop.mp4 and its poster: the trailer with the title cards and captions cut and only her screen kept, so no video text sits under the headline. |
+| `web/reel/` | hero-loop.mp4 and its poster: the trailer with the title cards and captions cut and only her screen kept, so no video text sits under the headline. The ability cards play their own seconds of the same file. |
 | `web/shots/` | Three real screenshots of her on a Mac (Chess, TextEdit, Calculator) for the feature rows. |
 | `web/brand.html` | The brand kit as a page: mascot, colors, Samantha Sans specimen, shapes, voice. Same tokens as the landing, no script. |
-| `docs/ARCHITECTURE.md` | The brand kit in words, for GitHub. |
 | `brand/tokens.css` | The landing's design tokens (copied from the top of web/landing.css) as one stylesheet, for anything that wants them. |
 | `brand/mark.svg` | The mascot, copied from web/mascot.svg. |
 | `brand/icon-1024.png` | The app icon master: opaque, no alpha; web icons and favicons are cut from it. |
 | `web/favicon-32.png`, `web/apple-touch-icon.png` | Browser tab and home-screen icons, cut from brand/icon-1024.png. |
-| `docs/ARCHITECTURE.md` | The App Store plan at $1: what the listing leads with, the answers Apple asks for, what blocks the Mac and the iPhone, and the order of work. Nothing in it is submitted. |
-| `docs/TRAINING.md` | How she works, in one page. |
+| `docs/TRAINING.md` | How she works and how she is trained, the failures seen so far with their fixes, and the eval writeups. |
 | `docs/roadmap.md` | The plan, the majors and the open gaps. |
 | `docs/SAFETY.md` | What she will not do, and how to report a hole. |
-| `docs/TRAINING.md` | Training and eval failures seen so far, and the fix for each. |
-| `docs/TRAINING.md` | The first eval writeups from 2026-09-13, one section per run (the nine files that lived in `docs/results/` merged into one). |
 | `web/badge.svg` | Footer badge, engraved-style, white on black: Samantha in profile inside an ornate oval frame with SAMANTHA/TURING ribbons, and since 4.8 a starfield of constellations around her that grows at every minor version. Built by `app/tools_badge.py`, never hand-edited. |
 | `install/install.sh` | One-line Linux install: clones the repo to ~/samantha, builds a venv, installs llama-cpp-python (prebuilt CPU wheel), downloads her GGUF tool picker from the `portable` release, starts chat. |
 | `install/install.ps1` | The same one-line install for Windows PowerShell. |
@@ -347,7 +345,7 @@ Plain words, short sentences. No hedging filler ("I think," "it's possible that"
 
 ### Where she stops
 
-She defers to docs/SAFETY.md and docs/SAFETY.md for the parts that are actually enforced by code. This file is the spirit those rules are trying to protect: a small, honest, local assistant that never outgrows what it was told to do without telling you first.
+She defers to docs/SAFETY.md for the parts that are actually enforced by code. This file is the spirit those rules are trying to protect: a small, honest, local assistant that never outgrows what it was told to do without telling you first.
 
 ## Personas
 
@@ -379,7 +377,7 @@ Replies are cached by question. Joshua's key is `chat-joshua2`, Samantha's is `c
 
 ### His voice
 
-`/api/speak` takes `{"text":"...","format":"pcm8","voice":"joshua"}`. `voice: "joshua"` uses his cloned ElevenLabs voice (`JOSHUA_VOICE`) only when the text is an answer Turing itself gave, whole or one sentence (`markSaid`/`wasSaid`); other text, and anything else, uses Samantha's (`SPEAK_VOICE`). The audio cache key includes the voice id, so the two never mix. Joshua Tree's site worker forwards `?v=joshua` on `/api/speak` as that field.
+`/api/speak` takes `{"text":"...","format":"pcm8","voice":"joshua"}`. `format` is `pcm8` (8-bit unsigned), `pcm16` (signed 16-bit little-endian, what a Joshua Tree Pi asks for since 30.22.0: eight bits crackled under her voice), both mono at 16 kHz with no header, or anything else for an mp3. `voice: "joshua"` uses his cloned ElevenLabs voice (`JOSHUA_VOICE`) only when the text is an answer Turing itself gave, whole or one sentence (`markSaid`/`wasSaid`); other text, and anything else, uses Samantha's (`SPEAK_VOICE`). The audio cache key includes the voice id, so the two never mix. Joshua Tree's site worker forwards `?v=joshua` on `/api/speak` as that field.
 
 ### Where it is used
 
