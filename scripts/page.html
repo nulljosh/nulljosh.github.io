@@ -285,14 +285,29 @@ fetch('cadence/data.json').then(r => r.json()).then(({ stats, heatmap }) => {
   document.getElementById('cad-repos').textContent = 'Most active: ' + Object.entries(stats.perRepo || {}).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([r, n]) => r + ' ' + n).join(', ') + '.';
 }).catch(() => document.getElementById('cadence').remove());
 
-// Footer: the bulb set in moving dots, like the Nimbus under Joshua Tree's footer. Rests when unseen; one still frame for reduced motion.
+// Footer: the bulb set in dots. It swings on its cord, breathes, and its light goes out in rings; a finger or the mouse sends one too. Rests when unseen; one still frame for reduced motion.
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, S = 8;
   const foot = document.querySelector('.foot'), c = foot.querySelector('canvas'), ctx = c.getContext('2d'), mark = new Image();
-  let dots = [], seen = false, raf = 0;
+  let dots = [], taps = [], seen = false, raf = 0, W = 0, H = 0;
   const draw = t => {
     ctx.clearRect(0, 0, c.width, c.height); ctx.beginPath();
-    for (const [x, y, ink] of dots) { const r = S * (.08 + .36 * ink) * (1 + .22 * Math.sin(x * .02 + y * .03 - t / 700)); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7); }
+    const a = still ? 0 : Math.sin(t / 1100) * .16, cos = Math.cos(a), sin = Math.sin(a), breath = still ? .5 : .5 + .5 * Math.sin(t / 900);
+    const gx = W / 2 - sin * H * .45, gy = H * .4, cols = mark.cols, rows = mark.rows;
+    taps = taps.filter(p => t - p.t < 2200);
+    for (const [x, y] of dots) {
+      // the picture is turned round the top of the cord, so each dot looks up where it would have been
+      const u = x - W / 2, v = y, sx = Math.floor((u * cos + v * sin + W / 2) / S), sy = Math.floor((v * cos - u * sin) / S);
+      const ink = sx < 0 || sy < 0 || sx >= cols || sy >= rows ? 0 : mark.ink[sy * cols + sx];
+      let r;
+      if (ink > .05) r = .08 + .36 * ink * (ink < .6 ? .7 + .6 * breath : 1);
+      else {
+        const d = Math.hypot(x - gx, y - gy), ring = still ? 0 : Math.max(0, Math.cos(d / 26 - t / 420)) ** 4;
+        r = .07 + .27 * ring * Math.max(0, 1 - d / (W < 600 ? 300 : 620));
+      }
+      for (const p of taps) { const d = Math.hypot(x - p.x, y - p.y) - (t - p.t) * .22; r += .2 * Math.exp(-d * d / 300) * (1 - (t - p.t) / 2200); }
+      r = Math.min(.48, r) * S; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7);
+    }
     ctx.fill();
     raf = seen && !still ? requestAnimationFrame(draw) : 0;
   };
@@ -301,16 +316,19 @@ fetch('cadence/data.json').then(r => r.json()).then(({ stats, heatmap }) => {
     const w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1), cols = Math.ceil(w / S), rows = Math.ceil(h / S);
     const small = document.createElement('canvas'); small.width = cols; small.height = rows;
     const s = small.getContext('2d'), mh = rows * .88, mw = mh * mark.width / mark.height;
-    s.drawImage(mark, (cols - mw) / 2, (rows - mh) / 2, mw, mh);
+    s.drawImage(mark, (cols - mw) / 2, rows * .04, mw, mh);
     const p = s.getImageData(0, 0, cols, rows).data; // one pixel a dot: black line big, yellow glass middling, empty small
-    dots = Array.from({ length: cols * rows }, (_, i) => { const k = i * 4, light = (p[k] * .3 + p[k + 1] * .59 + p[k + 2] * .11) / 255;
-      return [(i % cols + .5) * S, (Math.floor(i / cols) + .5) * S, p[k + 3] / 255 * (1 - .65 * light)]; });
+    mark.cols = cols; mark.rows = rows; W = w; H = h;
+    mark.ink = Array.from({ length: cols * rows }, (_, i) => { const k = i * 4, light = (p[k] * .3 + p[k + 1] * .59 + p[k + 2] * .11) / 255; return p[k + 3] / 255 * (1 - .65 * light); });
+    dots = Array.from({ length: cols * rows }, (_, i) => [(i % cols + .5) * S, (Math.floor(i / cols) + .5) * S]);
     c.width = w * dpr; c.height = h * dpr; ctx.scale(dpr, dpr); go();
   };
   mark.src = 'pwa/logo.svg';
   mark.decode().then(() => {
     foot.classList.add('dots'); size();
     new ResizeObserver(size).observe(c);
+    const tap = e => { const b = c.getBoundingClientRect(), t = performance.now(); if (!still && e.clientY > b.top && (!taps.length || t - taps.at(-1).t > 160)) taps.push({ x: e.clientX - b.left, y: e.clientY - b.top, t }); };
+    foot.addEventListener('pointerdown', tap); foot.addEventListener('pointermove', tap);
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(c);
   }).catch(() => foot.classList.remove('dots'));
 })();
