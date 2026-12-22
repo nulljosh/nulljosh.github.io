@@ -29,7 +29,7 @@ enum PortfolioData {
     ]
 
     static let name = "Joshua Trommel"
-    static let location = "Langley, BC"
+    static let location = "Vancouver, BC"
     static let bio = "Software engineer building financial tools, health trackers, and native Mac apps."
     static let email = "jatrommel@gmail.com"
     static let phone = "[removed]"
