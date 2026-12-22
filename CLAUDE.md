@@ -25,7 +25,7 @@ Static portfolio for `jaybulb.com`. v4.1.0.
 
 Two systems, kept apart:
 - `tokens.css` is the shared Jaybulb system every app site loads (Orchard edition: clay accent, cream paper, 12px radius). Never repaint it for a portfolio look; it changes 30 sites.
-- The portfolio runs on `brand/tokens.css` (white and cool greys, dark mode follows the system; bulb yellow for the headline highlight, facts, heatmap and footer) with the kit in `brand/BRAND.md`. Bump its `?v=` in `index.html` when it changes, Cloudflare caches CSS.
+- The portfolio loads `brand/tokens.css` (font and bulb yellow for the mark) with the kit in `brand/BRAND.md`. The page colours are Joshua Tree's (paper, bark ink, blue accent), set in `scripts/page.html`; dark mode follows the system. Bump its `?v=` in `index.html` when it changes, Cloudflare caches CSS.
 
 System font only. No webfonts, no serif. `tokens-lovefrom.css` is legacy, only `docs.html` still loads it. Retired themes sit in `themes/`.
 

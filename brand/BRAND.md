@@ -15,25 +15,24 @@ A light bulb whose base turns into a pencil tip.
 - No text in the icon, no outline around the tile, no drop shadow on the mark.
 
 ## Color
-Defined in `brand/tokens.css`. The page adds its own cool greys and dark mode in `scripts/page.html`, same as things.jaybulb.com.
+The bulb yellow in `brand/tokens.css` belongs to the mark. The page itself uses Joshua Tree's colours, set with its dark mode in `scripts/page.html`.
 
-| Role | Value |
-|---|---|
-| Bulb (logo, link underlines, heatmap, selection, button hover) | `#ffca30` |
-| Ink | `#000` |
-| Footer body | `#333` |
-| Blurbs, prices, footer meta | `#555` |
-| Paper | `#fff` |
-| Hairline (borders, rules) | `#eee` |
-| Button / hover | `#f4f4f4` / `#e8e8e8` |
+| Role | Light | Dark |
+|---|---|---|
+| Bulb (logo) | `#ffca30` | `#ffca30` |
+| Paper | `#f4f3ec` | `#17110d` |
+| Ink | `#261a13` | `#f4f3ec` |
+| Blurbs, meta | `#6b5f57` | `#b8ada4` |
+| Tiles, footer card | `#eae8df` | `#261a13` |
+| Accent (headline, selection, button hover) | `#0062cc` | `#4da3ff` |
 
-White page, cool grey tiles, one dark band. Yellow marks the headline, the big numbers, the commit heatmap, text selection, hover and the footer card. The colour comes from the app icons.
+Paper page, warm tiles, ink bands. Blue marks the headline, the big numbers, the commit heatmap, text selection and hover.
 
 ## Type
 System font only: SF Pro, then Lato, then Helvetica. No webfonts, no serif.
 
 ## Layout
-Same as things.jaybulb.com: a floating nav pill, a hero card with app icons drifting behind the headline, a facts band, shelves of icon tiles, the commit heatmap and a yellow footer card. 28 px card corners, pill buttons.
+Same as things.jaybulb.com: a floating nav pill, a hero card with app icons drifting behind the headline, a facts band, shelves of icon tiles, the commit heatmap and a footer card. 28 px card corners, pill buttons.
 
 ## Not this file
 `/tokens.css` is the shared system every app site loads (clay accent, cream paper). Don't copy the portfolio's yellow into it, and don't pull its clay into here.
