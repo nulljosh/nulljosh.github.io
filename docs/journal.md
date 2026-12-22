@@ -1,91 +1,57 @@
 # Architecture
 
-Journal is a personal blog built with Jekyll, deployed via GitHub Pages. Posts are written as Markdown files in `_posts/`, organized by date. The site is static HTML generated from Markdown and Liquid templates. No backend, no database, no comments.
+Journal is a personal blog built with Jekyll and served by Cloudflare Pages at `journal.jaybulb.com`. Posts are Markdown files in `_posts/`. The site is static HTML. No backend, no database, no comments.
 
 ## How it runs
 
-**Build:** Posts are stored as Markdown files (`_posts/YYYY-MM-DD-slug.md`). Jekyll reads the config (`_config.yml`), processes the Markdown through Liquid templates, and generates static HTML in `_site/`. GitHub Actions runs Jekyll automatically on every push to `main`.
+**Build:** Jekyll reads `_config.yml`, runs the posts through the Liquid templates and writes `_site/`.
 
-**Deploy:** The built site is pushed to the `gh-pages` branch (or the Pages workflow handles it), and GitHub Pages serves it at `journal.heyitsmejosh.com`.
+**Deploy:** `scripts/deploy.sh` is the only publish path. It regenerates the graphs, lints the posts, commits and pushes graph files only for a new post, builds locally, ships `_site/` with `wrangler pages deploy` to the `journal-heyitsmejosh` project, then syncs the portfolio's post list. Regenerated copies of existing graphs are used for the build and then restored, so the ones in git are older than the live ones. A `git push` deploys nothing.
 
-**Content:** Each post is a Markdown file with YAML front matter (title, date, tags, etc.). Posts are listed on the home page with excerpts and links. A theme toggle switches between light and dark modes via CSS variables.
+**CI:** `.github/workflows/test.yml` runs the Jekyll build and checks README file references on pushes and pull requests to `main`. It does not deploy.
 
 ## Structure
 
 | File/Folder | What it owns |
 |---|---|
-| `_posts/` | All blog posts. Markdown files named `YYYY-MM-DD-slug.md`. YAML front matter includes title, date, tags, excerpt. Content is Markdown. Posts are sorted by date, newest first. |
-| `_layouts/default.html` | Base template. Header, footer, navigation, theme toggle. All other layouts extend this. |
-| `_layouts/home.html` | Home page layout. Post list with excerpts, date, tags. Extends default. |
-| `_layouts/post.html` | Post page layout. Post title, date, tags, content, related posts. Extends default. |
-| `_includes/` | Reusable HTML snippets. `header.html` (site nav), `footer.html` (footer), `post-list.html` (list of posts), `post-meta.html` (date/tags), `theme-script.html` (theme toggle JS), `theme-toggle.html` (toggle button). |
-| `_includes/graphs/` | Dynamic graphs. `streak.html` renders a commit history streak visualization (fetches from GitHub API). |
-| `_config.yml` | Jekyll config. Site title, URL, plugins, theme, build settings, gem dependencies. |
-| `assets/css/main.css` | Main stylesheet. Layout, typography, light/dark theme via CSS variables. |
-| `assets/` | Static assets. CSS and images. Copied into `_site/` during build. |
-| `index.html` | Home page (alternative to `_layouts/home.html`; may be a redirect or alias). |
-| `year.html` | Yearly archive page. Lists posts grouped by year. |
-| `sw.js` | Service worker for offline support. Caches the blog shell and recent posts. |
+| `_posts/` | All posts, named `YYYY-MM-DD-slug.md`. Front matter: layout, title, date, description, categories. |
+| `_layouts/default.html` | Base page: head, stylesheets, theme script and toggle, service worker registration. |
+| `_layouts/home.html` | Home page: header, post list, footer. |
+| `_layouts/post.html` | Post page: title, date and reading time, content, previous and next links. |
+| `_includes/` | Shared snippets: header, footer, post list, post meta, theme script and toggle. |
+| `_includes/headers/` | Hand-made SVG summary cards, inlined near the bottom of a post. |
+| `_includes/graphs/` | Written by `scripts/graphs.py`: one commit chart per post, `year.svg` and `streak.html` (a number). Never hand-edited. |
+| `assets/css/main.css` | Layout and typography. Defines no colours of its own. |
+| `assets/og/` | Share images, one per post, written by `scripts/graphs.py`. |
+| `brand/tokens.css` | Colours and fonts. `brand/BRAND.md` has the rules. |
+| `index.html` | Home page, using the `home` layout. |
+| `year.html` | `/year/`: a chart of commits per week with the posts marked. |
+| `projects.html` | `/projects/`: each project in `_data/projects.yml` with the posts that name it. |
+| `book/` | `/book/`: the posts as a short book, written by `scripts/gen-book.py`. |
+| `_headers`, `_redirects` | Cloudflare Pages security headers and redirects for merged posts. |
+| `sw.js` | Service worker. Pages are network first with the cache as an offline fallback. Other files are cache first, matched by full URL, so a bumped `?v=` fetches the new file. |
 
-## Theme and styling
+## Theme
 
-| Feature | How |
-|---|---|
-| Light/dark mode | CSS variables and media query. `prefers-color-scheme` sets defaults; theme toggle button overrides via `data-theme` attribute on `<html>`. Persisted to `localStorage`. |
-| Typography | System fonts (SF Pro, Helvetica). Responsive sizing. No custom fonts, no Google Fonts. |
-| Responsive | Mobile-first. Flex layout. Adjusts for viewport size. |
-| Colors | Design tokens in `brand/tokens.css`, same names as the app repos. Blue and neutral tones. |
-
-## Build and deployment
-
-| Tool/File | Purpose |
-|---|---|
-| `.github/workflows/` | GitHub Actions. `test.yml` runs Jekyll build on every PR. Native-release.yml (if present) handles native app releases (not relevant for this Jekyll blog). |
-| `Gemfile` / `Gemfile.lock` | Ruby dependencies. Jekyll, plugins, theme gems. `bundle install` installs them. |
-| `.github/workflows/pages.yml` | (Auto-generated by GitHub) Runs Jekyll and deploys to Pages. |
+`_includes/theme-script.html` sets `data-theme` on `<html>` before first paint, from `localStorage` or else the system setting. The toggle button saves the choice. System fonts, no webfonts.
 
 ## Scripts
 
 | File | Purpose |
 |---|---|
-| `scripts/deploy.sh` | Deployment script. Builds the site and pushes to Pages (or runs `wrangler pages deploy` if hosted on Cloudflare). |
-| `scripts/daily-scaffold.sh` | Scaffolds a new daily journal entry with today's date and template. Creates the Markdown file in `_posts/` with front matter. |
-| `scripts/weekly-entry.sh` | Scaffolds a weekly entry. Aggregates the week's work for a consolidated post. |
-| `scripts/graphs.py` | Generates data for the streak graph. Fetches commit history from GitHub and outputs JSON for `_includes/graphs/streak.html` to render. |
-| `scripts/lint-posts.py` | Linter. Checks post front matter (required fields), filename format (YYYY-MM-DD), Markdown syntax, and enforces house writing rules (no em dashes, no jargon, etc.). |
-| `scripts/sync-portfolio.sh` | Syncs the portfolio repo (`nulljosh.github.io`) with links to recent posts (optional, may not be in use). |
+| `scripts/deploy.sh` | Publishes the site. |
+| `scripts/graphs.py` | Draws the graphs from the git history of the repos next to this one, and the share images if `rsvg-convert` is installed. |
+| `scripts/lint-posts.pk` | Checks the post rules, in [Plank](https://plank.jaybulb.com): word caps, no em dashes, emojis, hashes or version numbers. `lint-posts.py` has the same rules for a Mac without Plank, so change both. |
+| `scripts/gen-book.py` | Rebuilds `book/index.html` from the posts. Run by hand. |
+| `scripts/sync-portfolio.sh` | Updates the post list in the portfolio repo (`nulljosh.github.io`) and its iOS app, then commits and pushes there. |
 
 ## Kotlin Multiplatform
 
-Note: Journal has a KMP implementation for Android and desktop viewing.
-
-| File | Purpose |
-|---|---|
-| `kmp/shared/src/commonMain/kotlin/com/nulljosh/journal/Feed.kt` | Shared code. Parses the blog feed (RSS or JSON feed generated by Jekyll) and renders posts. |
-| `kmp/shared/src/commonTest/kotlin/com/nulljosh/journal/FeedTest.kt` | Tests for feed parsing. |
-| `kmp/composeApp/src/commonMain/kotlin/com/nulljosh/journal/JournalScreen.kt` | Shared Compose UI for Android and desktop. Displays the post list and individual post reading. |
-| `kmp/composeApp/src/androidMain/kotlin/com/nulljosh/journal/MainActivity.kt` | Android entry point. |
-| `kmp/composeApp/src/desktopMain/kotlin/com/nulljosh/journal/Main.kt` | Desktop entry point. |
-
-## Content guidelines
-
-- **Posts are Markdown:** Write in Markdown, not HTML. Front matter (YAML) handles metadata.
-- **No future dates:** Posts with `date` in the future are not published by default. Check `_config.yml` if future-dating is needed.
-- **One entry per few months:** Per the house rules, entries are big (not daily logs). Consolidate related work into one entry.
-- **URL slugs from filename:** The URL is derived from the filename (`YYYY-MM-DD-slug.md` → `/YYYY/MM/DD/slug/`). Don't slugify titles; keep it simple.
-- **Plain English:** House writing voice. Prose, not bullet points. No em dashes, no jargon, no AI voice.
-
-## How it differs from other blogs
-
-- No comments (comments are gone; moderation costs more than the value they add)
-- No feed reader optimization (RSS is supported by Jekyll but not hand-optimized)
-- No CMS UI (posts are files, edited in a text editor; git is the version control)
-- No dynamic content (everything is static HTML at build time)
-- Static site generator (not a server running at request time)
+`kmp/` is a small Android and desktop reader. `kmp/shared` fetches and parses `feed.xml`, with tests. `kmp/composeApp` is the Compose UI and the two entry points. It is not part of the site build.
 
 ## Gotchas
 
-- **Timezone:** Post dates are in UTC by default (check Jekyll config). If a post is dated in the future relative to the server's timezone, it may not be published until the timezone catches up.
-- **Rebuild on every push:** GitHub Actions rebuilds the whole site on every push, even if only one post changed. This is fine for a small blog but could be optimized with incremental builds.
-- **No drafts:** There is no draft/unpublished concept in Jekyll by default. Either the post is in `_posts/` (published when built) or it's not. A workaround: posts dated in the future are skipped, so use a future date for drafts.
-- **localhost testing:** Run `bundle exec jekyll serve` locally to test changes before pushing. The site rebuilds on file changes (with live reload if configured).
+- **Future dates publish:** `future: true` is set in `_config.yml`, so a post dated ahead goes live on the next deploy. There is no drafts workflow yet.
+- **URLs come from the filename**, not the title: `YYYY-MM-DD-slug.md` becomes `/YYYY/MM/DD/slug/`.
+- **Dates** use the `America/Vancouver` timezone.
+- **CSS changes** need the `?v=` on both links in `_layouts/default.html` bumped.

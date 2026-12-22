@@ -7,7 +7,7 @@ Talli helps people in BC track and manage their disability benefits. It pulls a 
 1. **Web entry**: `web/landing.html` is public. Login at `web/login.html` triggers OAuth or credential entry. Successful auth redirects to `web/unified.html` (the dashboard).
 2. **Dashboard fetch**: On load, `/api/latest` hits the backend, which runs `src/http-scraper.js` against live BC Self-Serve, parses portal data, caches it in KV, and returns to the client. Stale-while-revalidate pattern: cached data served immediately, live scrape happens in background.
 3. **Mobile apps**: iOS/macOS apps call the same API endpoints, store auth in Keychain, persist dashboard data locally, and sync state across phone/computer via shared `/api` endpoints.
-4. **Native Android**: KMP shared code + Android-specific UI via Compose (stub, not yet published).
+4. **Android and Linux**: one Kotlin and Compose app in `kmp/`.
 5. **watchOS companion**: Simplified views showing payment, messages, benefits. Reads from the same `/api/` endpoints as iOS.
 
 ## Web
@@ -137,15 +137,16 @@ Minimal UI: three glances (payment, benefits, messages). Read-only companion to 
 | `watchos/Models/WatchModels.swift` | TalliSummary, TalliMessage shapes. |
 | `watchos/Views/` | PaymentGlance (next payment + amount, calendar), BenefitsView (status grid), MessagesView (message list with timestamps). |
 
-## Kotlin Multiplatform (Android stub)
+## Android and Linux (`kmp/`)
+
+One Kotlin and Compose app for both, with the same four tabs as the iPhone. It builds and is tested only on GitHub (`.github/workflows/build-native.yml`).
 
 | File | What it owns |
 |---|---|
-| `kmp/shared/src/commonMain/kotlin/com/nulljosh/talli/` | Shared code: Models.kt (data shapes), TalliApi.kt (HTTP client via Ktor, mirrors backend shapes). |
-| `kmp/shared/src/commonTest/kotlin/` | DashboardParserTest. Tests shared model decoding. |
-| `kmp/composeApp/src/androidMain/kotlin/` | MainActivity. Android entry, sets content. |
-| `kmp/composeApp/src/commonMain/kotlin/` | App.kt (307 lines). Shared UI in Compose. Not yet fully featured (stub). |
-| `kmp/composeApp/src/desktopMain/kotlin/` | Desktop test app (Main.kt). |
+| `kmp/shared/src/commonMain/kotlin/com/nulljosh/talli/` | Models.kt (data shapes), TalliApi.kt (the server; a failed sign-in is never retried), Day.kt (dates and countdowns), SavedCookies.kt (stays signed in). |
+| `kmp/composeApp/src/commonMain/kotlin/` | AppModel.kt (state), App.kt (tabs and sign-in), Pages.kt (every page), Look.kt (colours, hills, cards). |
+| `kmp/composeApp/src/androidMain/`, `desktopMain/` | What differs: the entry point, the back button, where the session is kept. |
+| `kmp/qa/` | A pretend server, and `drive.py`, which uses the real app on an emulator and a Linux desktop and photographs each page. |
 
 ## Tools & Scripts
 
@@ -156,7 +157,6 @@ Test suite covering scraper, parsing, date logic, payment dates, message parsing
 | `tools/test.js` | Main test runner. Checks scraper sections, portal data freshness, parsing correctness. |
 | `tools/test-*.js` | Individual test files: http-scraper (portal parse), messages (extraction), pay-dates (schedule verification), program-schema (routes), paid-status (monthly paid months format), pay-schedule-sync (every cheque table matches gov.bc.ca, and the Home payday list reads it), i18n (string validity), stripe-webhook (Stripe event handling), webmcp (tool registration), response-split (Content-Length bug), school-grades (file loading), scrape-lock (concurrency guard), read-messages (read-state persistence). |
 | `tools/native-decode-check/` | Swift cross-check: both native clients shipped shape-mismatch bugs (Workers truncated by 1 byte, macOS had wrong field names). This standalone check decodes the payload natively to catch future drift. |
-| `tools/school/fill_pdf.py` | Biology 12 fill-in-the-blank PDF filler. Finds blanks, matches them to answer key using Claude. |
 | `tools/dtc_apply.py` | T2201/DTC application helper (file -> CSV). |
 | `tools/test-avatar.js` | Every avatar file exists, the same user always gets the same face, regenerate always changes it, users spread over the set. |
 | `tools/test-cli.js` | bin/talli.js views from good, partial, missing and garbage summaries, and the TUI frame at two terminal sizes. |
@@ -214,7 +214,6 @@ Test suite covering scraper, parsing, date logic, payment dates, message parsing
 - **Reporting window**: Days 1-5 every month. Banner auto-shows, auto-scrapes (6h gate via localStorage), fields auto-populate. Deadline is hardcoded (not computed) due to ministry extension.
 - **Design system sync**: web/tokens.css imports canonical jaybulb.com/tokens.css live (no copy-paste drift). Talli adds only the blue accent override.
 - **Widgets on iOS/macOS**: Share the same TimelineProvider pattern but fetch independently (no shared state, each polls the same API endpoint).
-- **KMP Android**: Stub. Shared code is in place (Models, API client); UI (Compose) not yet feature-complete.
 
 ## Security Notes
 
