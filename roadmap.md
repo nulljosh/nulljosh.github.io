@@ -135,5 +135,5 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
 
 ## Ingested 2026-12-22
 - [ ] (Note "Portfolio") Refresh to include all projects. Rank by relevancy.
-- [ ] (Note "Portfolio") Refresh footer to match Joshua Tree.
-- [ ] (Note "Portfolio") Integrate Cadence and remove header.
+- [x] (Note "Portfolio") Refresh footer to match Joshua Tree.
+- [x] (Note "Portfolio") Integrate Cadence and remove header.

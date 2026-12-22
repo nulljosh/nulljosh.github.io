@@ -33,7 +33,7 @@ White page, cool grey tiles, one dark band. Yellow marks the headline, the big n
 System font only: SF Pro, then Lato, then Helvetica. No webfonts, no serif.
 
 ## Layout
-Same as things.jaybulb.com: a floating nav pill, a hero card with app icons drifting behind the headline, a facts band, shelves of icon tiles, the commit heatmap and a yellow footer card. 28 px card corners, pill buttons.
+Same as things.jaybulb.com: a floating nav pill, a hero card with app icons drifting behind the headline, a facts band, shelves of icon tiles, the commit heatmap and a yellow footer card. The footer ends on the bulb set in moving dots, after Joshua Tree's. 28 px card corners, pill buttons.
 
 ## Not this file
 `/tokens.css` is the shared system every app site loads (clay accent, cream paper). Don't copy the portfolio's yellow into it, and don't pull its clay into here.
