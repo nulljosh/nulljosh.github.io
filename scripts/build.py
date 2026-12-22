@@ -40,7 +40,12 @@ def main():
     items = [it for s in data for it in s['items']]
     missing = [it['icon'] for it in items if it.get('icon') and not os.path.exists(at(it['icon']))]
     assert not missing, f'missing icons: {missing}'
-    commits = sum(json.load(open(at('cadence', 'data.json')))['heatmap'].values())
+    cadence = json.load(open(at('cadence', 'data.json')))
+    commits = sum(cadence['heatmap'].values())
+    # busiest first by commits in the past 30 days; ties keep the projects.json order, and so does the hand-picked first shelf
+    recent = {p['name']: p['commits30'] for p in cadence['projects']}
+    for s in data[1:]:
+        s['items'].sort(key=lambda it: -recent.get(it['url'].split('//')[1].split('.')[0], 0))
     sky = '\n'.join(f'<img class="float d{d}{" mid" if 20 < y < 80 else ""}" src="{ver("images/apps/" + n)}" alt="" width="{w}" height="{w}" '
                     f'style="--x:{x}%;--y:{y}%;--w:{w}px;--r:{r}deg;--dl:-{i * 1.7 % 6:.1f}s">' for i, (n, x, y, d, w, r) in enumerate(SKY))
     page = open(at('scripts', 'page.html')).read()
