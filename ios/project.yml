@@ -24,6 +24,12 @@ targets:
     platform: iOS
     sources:
       - path: Sources
+      # The site's own project list and icons, so the app can't drift from index.html.
+      - path: ../projects.json
+        buildPhase: resources
+      - path: ../images/apps
+        type: folder
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.portfolio

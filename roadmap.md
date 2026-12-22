@@ -26,11 +26,11 @@ Icons across all apps shipping to the App Store, portfolio page + ASC.
 - [ ] Redesign icons that don't match the set's style, rule: icons mostly black/white, color sprinkled in only. Not actionable without a per-icon visual audit; blocked. (Also applies to ASC listing icons, not this repo's orphaned `images/icons/*.svg`, ignore those, they're unused.)
 
 ## Someday / Explore
-- [ ] "Null folio" idea (from Null folio.pdf, imported 2026-07-21): a folio/resume variant needing a better name, should mirror the main site's style more closely, and wants Animoji-style avatars with animations. Not scoped/actionable yet, needs a naming + design pass before starting.
+- [ ] "Null folio" idea (from Null folio.pdf, imported 2026-07-21): a folio/resume variant needing a better name, should mirror the main site's style more closely, and wants Animoji-style avatars with animations. Scoped to the personal iOS build (`ios/`): it now follows the site's look, reads `projects.json`, and the still memoji bobs. Left for Joshua: pick the name, and export a real Animoji to replace the still.
 
 ## Deferred (2026-07-21)
 - [ ] Custom SVG piece-level animation of the Animoji (e.g. animate.css-style or custom)
-- [ ] Port the Animoji float/animation to iOS app
+- [x] Port the Animoji float/animation to iOS app
 
 ## App Store submission freeze, LIFTED 2026-08-18
 Freeze lifted 2026-08-18 (Guideline 5.6 suspension expired). Submitted that day and now
