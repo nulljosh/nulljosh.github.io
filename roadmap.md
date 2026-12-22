@@ -23,7 +23,11 @@ publicly invisible, and pulling records mid-conduct-review is a bad optic. Nothi
 
 ## From icons-bugs.pdf (imported 2026-06-30)
 Icons across all apps shipping to the App Store, portfolio page + ASC.
-- [ ] Redesign icons that don't match the set's style, rule: icons mostly black/white, color sprinkled in only. Not actionable without a per-icon visual audit; blocked. (Also applies to ASC listing icons, not this repo's orphaned `images/icons/*.svg`, ignore those, they're unused.)
+- [ ] Redesign icons that don't match the set's style, rule: icons mostly black/white, color sprinkled in only. (Also applies to ASC listing icons, not this repo's orphaned `images/icons/*.svg`, ignore those, they're unused.)
+  Audit 2026-12-22 of the 55 icons in `projects.json`:
+  - Match: Turing, jmux, Coda, Plain, Keyrate, Plank, plus Plan and Pith (SVGs, recolored here; copy them back to their own repos).
+  - Leave: Things (the yellow brand tile, see `brand/BRAND.md`). Borderline: Duke (black tile, eight colored buttons).
+  - Still off, the other 45: all WebP renders, so each needs a new `brand/icon-1024.png` in its own repo, then a fresh 320px WebP here.
 
 ## Someday / Explore
 - [ ] "Null folio" idea (from Null folio.pdf, imported 2026-07-21): a folio/resume variant needing a better name, should mirror the main site's style more closely, and wants Animoji-style avatars with animations. Not scoped/actionable yet, needs a naming + design pass before starting.
