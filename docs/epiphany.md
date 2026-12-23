@@ -54,7 +54,7 @@ Epiphany is a personal intelligence dashboard for your money, location, and mark
 
 | File | What it owns |
 |---|---|
-| `server/api/people.js` + `server/api/people-index.js` + `server/api/people-crossref.js` | People search: web search + Wikipedia/Crunchbase enrichment. Index stores recent searches. Crossref pulls social links (Twitter, LinkedIn, etc). Stored in KV under `people-index:<userId>` and `people-crossref:<userId>:<personId>` |
+| `server/api/people.js` + `server/api/people-index.js` + `server/api/people-crossref.js` | People search: Brave or Google when a key is set, otherwise Wikidata (people, photo, social accounts) and Wikipedia, which need no key. Index stores recent searches. Crossref pulls social links (Twitter, LinkedIn, etc). Stored in KV under `people-index:<userId>` and `people-crossref:<userId>:<personId>` |
 | `server/api/people-import.js` | Import contacts from iOS Contacts app (web only via file upload, native via native API). Normalizes and stores |
 | `server/api/ontology.js` | Personal knowledge graph. Typed objects (asset, person, event, place, account, transaction, note, alert, decision) with relationships (owns, located_at, mentions, related_to, caused_by, part_of). CRUD via API. Stored in KV under `ont:<userId>`. Types live in `src/lib/ontology.js` |
 
@@ -119,8 +119,9 @@ Epiphany is a personal intelligence dashboard for your money, location, and mark
 | `ios/Models/` | 8 Swift model files for Codable types: Stock, User, Portfolio (FinanceData), SituationData (earthquakes, flights, incidents, etc). All match the API response JSON |
 | `ios/Services/TallyService.swift` | Tally (BNPL) API client. Stores credentials in Keychain. Fetches next payment date + amount |
 | `ios/Helpers/` | SVGRasterizer (WKWebView-based SVG-to-UIImage), helpers (formatting, colors, palette), device-frame script for screenshots |
-| `Shared/` | 15 Swift files shared between iOS, macOS, watchOS. Data models: FinanceData, Portfolio, Holding, SituationData, NewsArticle, etc. Indicator calculations (SMA, EMA, RSI, MACD, Heikin Ashi). Shared UI components where applicable |
+| `Shared/` | Swift files shared between iOS and macOS. watchOS leaves it out: it computes no signals and shows what `watchos/Models/WatchAPI.swift` reads from the server. Data models: FinanceData, Portfolio, Holding, SituationData, NewsArticle, etc. Indicator calculations (SMA, EMA, RSI, MACD, Heikin Ashi). Shared UI components where applicable |
 | `Shared/PaperAutopilotCard.swift` | Display-only Autopilot status card on iOS (Settings) and macOS (Portfolio): running or off, paper or live, what runs when, last trade. No manual orders, no live switch, no enrollment, which stays on the web (App Review fallback, Guideline 3.2.1). The full `AutopilotSection` stays hidden. watchOS has no Autopilot screen |
+| `Shared/PilotsCard.swift` | Pilots card in Portfolio on iOS and macOS, read only from `/api/pilots`, mirrors `src/components/PilotsCard.jsx`. Hidden when the filings can't load. watchOS has no Pilots |
 
 ## CLI
 
@@ -220,7 +221,7 @@ Epiphany is a personal intelligence dashboard for your money, location, and mark
 | `tradingview/pbo.py` | Probability of backtest overfitting on 18 variants of Trend 2x (average length and band) over the real SSO, BIL and SPY prices: 12,870 splits, prints PBO and how many variants beat SPY, output in `tradingview/results-pbo.txt` |
 | `scripts/ibkr-quality.py` | Quality as its own $50k paper sleeve: buy QUAL (iShares MSCI USA Quality Factor, nearest fund to French's most profitable tenth) once, whole shares, one DAY market order, then hold. No rebalance, never sells. Prints the plan; `--go` sends the order. Refuses non-D accounts unless `--live`. Own clientId 26, writes `tradingview/ibkr-quality.json` (start date, SPY close, shares, orders); a state file with a start means nothing to do. Not scheduled: the luck audit (`results-audit.txt`) judged Quality likely luck, so it only runs by hand |
 | `scripts/ibkr-order.py` + `scripts/ibkr-watch.py` | One manual paper order; one-shot account watch. Debug helpers for the Gateway connection |
-| `scripts/menubar.py` | Epiphany Live menu bar app (rumps + AppKit). Title is the holdings' return, the icon tints green, yellow or red against the S&P 500. The menu says one thing: beating, matching or trailing the market, with a line on why (holdings vs the S&P 500, the best or worst position) and one on what Trend 2x holds now. Then the phone watchlist, Pause/Resume, Open Log, Quit. Starts and supervises `ibkr-live.py`, hides the Gateway window, single instance via `tradingview/menubar.lock`. Tests: `tests/py/test_menubar.py` |
+| `scripts/menubar.py` | Epiphany Live menu bar app (rumps + AppKit). Title is the holdings' return plus, while Gateway is up, the whole account's P&L today, repainted every second from IB's `reqPnL` feed (own read-only connection, clientId 24). The icon tints green, yellow or red against the S&P 500. The menu says one thing: beating, matching or trailing the market, with a line on why (holdings vs the S&P 500, the best or worst position) and one on what Trend 2x holds now. Then the phone watchlist, Pause/Resume, Open Log, Quit. Starts and supervises `ibkr-live.py`, hides the Gateway window, single instance via `tradingview/menubar.lock`. Tests: `tests/py/test_menubar.py` |
 | `scripts/ibkr-live.py` | The runner the menu bar starts. Alerts, then the daily paper trades at 3:45pm New York. Reports fills to `/api/broker/ibkr-report` and treats the app's Autopilot switch as its kill switch (only an explicit off stops it). IB Gateway never opens at login: the menu bar starts it 3:30 to 4:15pm New York on weekdays, or on request |
 | `scripts/edge-search.py` | Random strategy search, backtests only. `--crypto` runs a BTC/ETH/LTC basket with its own state and log. The menu bar runs both |
 | `scripts/build-menubar-app.sh` | Builds `~/Applications/Epiphany Live.app`, a no-Dock launcher that restarts `menubar.py` if it dies |
@@ -241,6 +242,7 @@ Epiphany is a personal intelligence dashboard for your money, location, and mark
 - **NOAA / Environment Canada**: Weather alerts
 - **USGS**: Earthquake data
 - **EONET / NASA**: Wildfire tracking
+- **Polymarket**: Prediction-market odds and whale trades, read only through its public Gamma and CLOB APIs (no key). The only prediction market integrated so far. Kalshi and Wealthsimple Predict are not integrated (see roadmap.md)
 - **Yelp**: Venue details (photos, reviews, hours)
 - **Nominatim**: Geocoding
 - **Google News / GDELT**: News feed
