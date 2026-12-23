@@ -179,14 +179,8 @@
    {
     "name": "Ergot",
     "url": "https://ergot.jaybulb.com",
-    "blurb": "One lab for every STEM field",
+    "blurb": "One lab for every STEM field, with check questions",
     "icon": "images/apps/ergot.webp"
-   },
-   {
-    "name": "Fieldbook",
-    "url": "https://fieldbook.jaybulb.com",
-    "blurb": "89 fields with check questions",
-    "icon": "images/apps/fieldbook.webp"
    }
   ]
  },
@@ -268,15 +262,9 @@
    {
     "name": "Pan",
     "url": "https://pan.jaybulb.com",
-    "blurb": "Graphing calculator",
+    "blurb": "Graphing and free-form calculator",
     "store": "6794988370",
     "icon": "images/apps/pan.webp"
-   },
-   {
-    "name": "Numen",
-    "url": "https://numen.jaybulb.com",
-    "blurb": "Free-form calculator",
-    "icon": "images/apps/numen.webp"
    },
    {
     "name": "Blackcomb",
