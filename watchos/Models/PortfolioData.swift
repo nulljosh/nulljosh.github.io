@@ -22,8 +22,9 @@ private struct Cadence: Decodable {
 }
 
 enum PortfolioData {
-    /// Every project, ranked by the rule in `scripts/build.py`: the hand-picked first shelf,
-    /// then the rest by commits in the past 30 days. Ties keep the `projects.json` order.
+    /// Every project: the hand-picked first shelf, then the rest of all shelves together by
+    /// commits in the past 30 days (`cadence/data.json`). Ties keep the `projects.json` order.
+    /// The site sorts within each shelf instead, so the order can differ from the site.
     static let work: [WorkItem] = {
         let shelves = load([Shelf].self, "projects") ?? []
         let repos = load(Cadence.self, "data")?.projects ?? []
@@ -33,7 +34,7 @@ enum PortfolioData {
             return (offset: offset, commits: recent[repo] ?? 0, item: item)
         }
         let ranked = rest.sorted { ($1.commits, $0.offset) < ($0.commits, $1.offset) }
-        return (shelves.first?.items ?? []) + ranked.map(\.item)
+        return (shelves.first?.items ?? []) + ranked.map { $0.item }
     }()
 
     private static func load<T: Decodable>(_ type: T.Type, _ name: String) -> T? {
