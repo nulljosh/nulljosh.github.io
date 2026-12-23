@@ -131,7 +131,7 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
 ## Ingested 2026-12-19
 - [ ] (Note "Portfolio") Needs redesign. Use Joshua Tree. Goes with the 2026-11-29 and 2026-12-14 items.
 - [ ] (Note "Portfolio") "No more mostly free". (Question: drop the "mostly free" wording?)
-- [ ] (Note "Portfolio") Make scroll animations smoother.
+- [x] (Note "Portfolio") Make scroll animations smoother.
 
 ## Ingested 2026-12-22
 - [ ] (Note "Portfolio") Refresh to include all projects. Rank by relevancy.
