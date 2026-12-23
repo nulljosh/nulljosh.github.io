@@ -56,7 +56,7 @@ heyitsmejosh.com, so the app adds nothing but a rejection record.
 The only version worth building is a different product: a portfolio *builder*
 other people use. That is a new app, not a resubmit.
 - [ ] Manual step (Joshua, ASC dashboard): remove the Nullfolio app record (id 6788180394). No API exists for deleting an app record.
-- [ ] Vibe-clone Nous Research's site aesthetic into the portfolio (from Notes: "Nous research / Portfolio / Vibe clone nous into our portfolio").
+- [x] Vibe-clone Nous Research's site aesthetic into the portfolio (from Notes: "Nous research / Portfolio / Vibe clone nous into our portfolio"). Took the monospace labels and ruled grid only; colours, type and layout stay Jaybulb.
 
 ## Rename: heyitsmejosh.com → jaybulb.com
 

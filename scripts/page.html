@@ -56,7 +56,7 @@ a:focus-visible,button:focus-visible{outline:4px solid color-mix(in srgb,var(--f
              radial-gradient(ellipse 36% 30% at 50% 8%,color-mix(in srgb,var(--bulb) 30%,transparent),transparent 70%),
              var(--sky)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
-  background-image:radial-gradient(color-mix(in srgb,var(--fg) 9%,transparent) 1px,transparent 1.4px);background-size:18px 18px;
+  --rule:color-mix(in srgb,var(--fg) 14%,transparent) 1px,transparent 1px;background:linear-gradient(var(--rule)) 50% 50%/48px 48px,linear-gradient(90deg,var(--rule)) 50% 50%/48px 48px;
   -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 35%,#000 100%);mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 35%,#000 100%)}
 .sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .float{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;
@@ -70,7 +70,8 @@ a:focus-visible,button:focus-visible{outline:4px solid color-mix(in srgb,var(--f
 .float.d2{--k:14;opacity:.92}
 .float.d3{--k:26}
 .hero-copy{position:relative;max-width:900px}
-.label{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+.label,.fact span,.count{font:500 12px/1.5 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.label{margin:0 0 16px;color:var(--sub)}
 h1{margin:0;font-size:clamp(46px,8vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:800}
 h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--bulb) 62%,var(--bulb) 92%,transparent 92%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .lead{text-wrap:balance;margin:24px auto 0;max-width:34em;font-size:clamp(17px,1.6vw,20px);color:var(--sub)}
@@ -85,7 +86,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--bulb) 6
 .fact{padding:32px;border-right:1px solid var(--dark-line)}
 .fact:last-child{border-right:0}
 .fact b{display:block;font-size:clamp(40px,4.4vw,64px);line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--bulb)}
-.fact span{display:block;margin-top:8px;color:var(--dark-sub);font-size:15px}
+.fact span{display:block;margin-top:8px;color:var(--dark-sub)}
 
 /* find: type to filter every shelf */
 .find{position:sticky;top:76px;z-index:3;display:flex;align-items:center;gap:12px;max-width:520px;margin:8px auto 0}
@@ -109,7 +110,7 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 .shelf-head{display:flex;align-items:baseline;gap:16px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
 .shelf-head h2{margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1;font-weight:700}
 .num{font:600 13px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--sub);background:var(--tile);border-radius:8px;padding:6px 8px;align-self:center}
-.count{margin-left:auto;color:var(--sub);font-size:15px}
+.count{margin-left:auto;color:var(--sub);white-space:nowrap}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:32px 16px}
 .grid li{min-width:0}
 .grid li{display:flex;flex-direction:column;align-items:flex-start}
