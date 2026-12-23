@@ -19,21 +19,26 @@ SKY = [('joshuatree.webp', 9, 15, 3, 112, -8), ('flamingo.webp', 89, 20, 3, 120,
        ('elah.webp', 69, 10, 1, 76, -6), ('grouse.webp', 50, 94, 1, 70, 4), ('hamurapi.webp', 94, 88, 3, 100, -6),
        ('tether.webp', 5, 92, 1, 76, -8)]
 
-def card(it):
+def also(it):
+    """A similar project, listed on the card of the one it names in "with"."""
+    return (f'<a class="also" href="{e(it["url"])}"><img src="{e(ver(it.get("icon", FALLBACK)))}" alt="" width="32" height="32" loading="lazy" decoding="async">'
+            f'<span><strong>{e(it["name"])}</strong> {e(it["blurb"])}</span></a>')
+
+def card(it, similar):
     if it.get('store'): get = f'<a class="get" href="https://apps.apple.com/app/id{it["store"]}" aria-label="{e(it["name"])} on the App Store">App Store</a>'
     elif it.get('source'): get = f'<a class="get" href="{e(it["source"])}" aria-label="{e(it["name"])} on GitHub">GitHub</a>'
     else: get = ''
     icon = e(ver(it.get('icon', FALLBACK)))
     return (f'<li><a class="card" href="{e(it["url"])}"><span class="tile"><img class="glow" src="{icon}" alt="" width="96" height="96" loading="lazy" decoding="async">'
             f'<img class="icon" src="{icon}" alt="" width="96" height="96" loading="lazy" decoding="async"></span>'
-            f'<b>{e(it["name"])}</b><span class="blurb">{e(it["blurb"])}</span></a>{get}</li>')
+            f'<b>{e(it["name"])}</b><span class="blurb">{e(it["blurb"])}</span></a>{get}{"".join(map(also, similar))}</li>')
 
 def shelf(i, sh):
     s, n = slug(sh['shelf']), len(sh['items'])
     return '\n'.join([f'<section class="shelf{" first" if i == 1 else ""}" id="{s}" aria-labelledby="h-{s}">',
                       f'<header class="shelf-head"><span class="num">{i:02d}</span><h2 id="h-{s}">{e(sh["shelf"])}</h2>'
                       f'<span class="count">{n} {"project" if n == 1 else "projects"}</span></header>', '<ul class="grid">',
-                      *map(card, sh['items']), '</ul>', '</section>'])
+                      *(card(it, [p for p in sh['items'] if p.get('with') == it['name']]) for it in sh['items'] if 'with' not in it), '</ul>', '</section>'])
 
 def main():
     data = json.load(open(at('projects.json')))

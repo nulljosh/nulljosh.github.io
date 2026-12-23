@@ -186,7 +186,8 @@
     "name": "Fieldbook",
     "url": "https://fieldbook.jaybulb.com",
     "blurb": "89 fields with check questions",
-    "icon": "images/apps/fieldbook.webp"
+    "icon": "images/apps/fieldbook.webp",
+    "with": "Ergot"
    }
   ]
  },
@@ -276,7 +277,8 @@
     "name": "Numen",
     "url": "https://numen.jaybulb.com",
     "blurb": "Free-form calculator",
-    "icon": "images/apps/numen.webp"
+    "icon": "images/apps/numen.webp",
+    "with": "Pan"
    },
    {
     "name": "Blackcomb",
@@ -360,7 +362,8 @@
     "name": "BC Garage Doors",
     "url": "https://bcgd.jaybulb.com",
     "blurb": "Garage door repair in Langley, BC",
-    "icon": "images/apps/bcgd.webp"
+    "icon": "images/apps/bcgd.webp",
+    "with": "Doorstock"
    },
    {
     "name": "Secretary",
