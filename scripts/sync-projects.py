@@ -67,6 +67,8 @@ def main(dry):
             if not k and (k := renamed(href, src)) and src[k]['home']:
                 # keep the curated blurb and icon; only the name and the link follow the rename
                 it['name'], it['url'] = k[:1].upper() + k[1:], src[k]['home']
+                for p in sh['items']:
+                    if p.get('with') == name: p['with'] = it['name']
                 log.append(f'~ {name}: renamed to {it["name"]}'); name = it['name']
             if k and k in seen: log.append(f'- {name}: duplicate of {k}'); continue
             s = src.get(k) if k else None
@@ -76,6 +78,9 @@ def main(dry):
                 if s['archived']: log.append(f'- {name}: archived'); continue
                 if stale(s): log.append(f'- {name}: quiet since {s["date"]}'); continue
             kept.append(it)
+        names = {it['name'] for it in kept}
+        for it in kept:
+            if it.get('with') not in names: it.pop('with', None)  # its main project was dropped, so it gets its own card
         sh['items'] = kept
     for n, s in sorted(src.items()):
         if n in seen or n in SKIP or not s['home'] or s['archived'] or s['private'] or not s['about'] or stale(s): continue
