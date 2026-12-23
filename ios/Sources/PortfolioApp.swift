@@ -17,9 +17,6 @@ struct Shelf: Decodable, Identifiable {
     let shelf: String
     let items: [Project]
 
-    /// The items plus the similar projects that share their cards.
-    var projects: [Project] { items.flatMap { [$0] + ($0.also ?? []) } }
-
     static let all: [Shelf] = {
         guard let url = Bundle.main.url(forResource: "projects", withExtension: "json"),
               let data = try? Data(contentsOf: url) else { return [] }
@@ -35,7 +32,6 @@ struct Project: Decodable, Identifiable {
     let store: String?
     let source: URL?
     let icon: String?
-    let also: [Project]?
 
     /// nil for the SVG icons, which UIImage can't draw.
     var image: UIImage? {
@@ -77,7 +73,7 @@ struct ContentView: View {
         .background(Color(.systemBackground))
     }
 
-    private var projects: [Project] { shelves.flatMap(\.projects) }
+    private var projects: [Project] { shelves.flatMap(\.items) }
 
     private var facts: some View {
         HStack(alignment: .top) {
@@ -168,7 +164,7 @@ struct ShelfView: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(shelf.shelf).font(.title.bold()).accessibilityAddTraits(.isHeader)
                 Spacer()
-                Text("\(shelf.projects.count) \(shelf.projects.count == 1 ? "project" : "projects")")
+                Text("\(shelf.items.count) \(shelf.items.count == 1 ? "project" : "projects")")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -208,16 +204,6 @@ struct ProjectView: View {
                     .frame(minHeight: 32)
                     .background(Color(.secondarySystemBackground), in: Capsule())
                     .accessibilityLabel("\(project.name) on \(get.label == "GitHub" ? "GitHub" : "the App Store")")
-            }
-            ForEach(project.also ?? []) { other in
-                Link(destination: other.url) {
-                    VStack(alignment: .leading) {
-                        Text(other.name).fontWeight(.semibold).foregroundStyle(Color(.label))
-                        Text(other.blurb).foregroundStyle(Color(.secondaryLabel))
-                    }
-                    .font(.footnote)
-                    .multilineTextAlignment(.leading)
-                }
             }
         }
     }
