@@ -113,7 +113,7 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
 ## Ingested 2026-11-14
 
 ## Ingested 2026-11-16
-- [ ] (Note "Cleanup") Slim the portfolio the same way as the repos: combine similar projects.
+- [x] (Note "Cleanup") Slim the portfolio the same way as the repos: combine similar projects.
 
 ## Ingested 2026-11-23
 
