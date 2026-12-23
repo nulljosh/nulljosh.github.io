@@ -1,28 +1,46 @@
 import Foundation
 
-/// A hand-kept short work list for the watch. The site and the iOS app both read
-/// `projects.json` instead; this copy has to be updated by hand.
-struct WorkItem: Identifiable {
+/// One project from the site's `projects.json`, bundled by `project.yml`.
+struct WorkItem: Decodable, Identifiable {
     var id: String { name }
     let name: String
-    let meta: String
+    let url: URL
+    let blurb: String
+}
+
+private struct Shelf: Decodable {
+    let items: [WorkItem]
+}
+
+/// The part of `cadence/data.json` the ranking needs.
+private struct Cadence: Decodable {
+    struct Repo: Decodable {
+        let name: String
+        let commits30: Int
+    }
+    let projects: [Repo]
 }
 
 enum PortfolioData {
-    static let work: [WorkItem] = [
-        WorkItem(name: "Epiphany", meta: "Web · iOS · macOS · watchOS"),
-        WorkItem(name: "Talli", meta: "Web · iOS · watchOS"),
-        WorkItem(name: "Voxprint", meta: "Web · iOS · macOS"),
-        WorkItem(name: "Hikko", meta: "Web · iOS · macOS · watchOS"),
-        WorkItem(name: "Healstack", meta: "Web · iOS"),
-        WorkItem(name: "Lexly", meta: "Web · iOS · macOS"),
-        WorkItem(name: "Litigate", meta: "Web · iOS · macOS"),
-        WorkItem(name: "Quotable", meta: "Web · iOS"),
-        WorkItem(name: "NYC", meta: "iOS · macOS"),
-        WorkItem(name: "Wiretext", meta: "Web · iOS · macOS"),
-        WorkItem(name: "Curvely", meta: "Web · iOS · macOS"),
-        WorkItem(name: "Nimble", meta: "macOS"),
-    ]
+    /// Every project, ranked by the rule in `scripts/build.py`: the hand-picked first shelf,
+    /// then the rest by commits in the past 30 days. Ties keep the `projects.json` order.
+    static let work: [WorkItem] = {
+        let shelves = load([Shelf].self, "projects") ?? []
+        let repos = load(Cadence.self, "data")?.projects ?? []
+        let recent = Dictionary(repos.map { ($0.name, $0.commits30) }, uniquingKeysWith: max)
+        let rest = shelves.dropFirst().flatMap(\.items).enumerated().map { offset, item in
+            let repo = item.url.host()?.split(separator: ".").first.map(String.init) ?? ""
+            return (offset: offset, commits: recent[repo] ?? 0, item: item)
+        }
+        let ranked = rest.sorted { ($1.commits, $0.offset) < ($0.commits, $1.offset) }
+        return (shelves.first?.items ?? []) + ranked.map(\.item)
+    }()
+
+    private static func load<T: Decodable>(_ type: T.Type, _ name: String) -> T? {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return nil }
+        return try? JSONDecoder().decode(type, from: data)
+    }
 
     static let name = "Joshua Trommel"
     static let location = "Vancouver, BC"
