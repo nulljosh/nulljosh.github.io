@@ -220,12 +220,13 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const sky = document.getElementById('sky'), hero = sky.parentElement;
-  let mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+  let mx = 0, my = 0, tx = 0, ty = 0, sy = 0, raf = 0;
   const tick = () => {
-    tx += (mx - tx) * .08; ty += (my - ty) * .08;
+    const target = Math.min(scrollY, innerHeight);
+    tx += (mx - tx) * .08; ty += (my - ty) * .08; sy += (target - sy) * .15;
     sky.style.setProperty('--mx', tx.toFixed(3)); sky.style.setProperty('--my', ty.toFixed(3));
-    sky.style.setProperty('--sy', Math.min(scrollY, innerHeight).toFixed(0));
-    raf = Math.abs(mx - tx) + Math.abs(my - ty) > .002 ? requestAnimationFrame(tick) : 0;
+    sky.style.setProperty('--sy', sy.toFixed(1));
+    raf = Math.abs(mx - tx) + Math.abs(my - ty) > .002 || Math.abs(target - sy) > .5 ? requestAnimationFrame(tick) : 0;
   };
   const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
   hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = -((e.clientX - r.left) / r.width - .5); my = -((e.clientY - r.top) / r.height - .5); go(); });
