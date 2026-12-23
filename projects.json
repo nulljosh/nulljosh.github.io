@@ -180,13 +180,15 @@
     "name": "Ergot",
     "url": "https://ergot.jaybulb.com",
     "blurb": "One lab for every STEM field",
-    "icon": "images/apps/ergot.webp"
-   },
-   {
-    "name": "Fieldbook",
-    "url": "https://fieldbook.jaybulb.com",
-    "blurb": "89 fields with check questions",
-    "icon": "images/apps/fieldbook.webp"
+    "icon": "images/apps/ergot.webp",
+    "also": [
+     {
+      "name": "Fieldbook",
+      "url": "https://fieldbook.jaybulb.com",
+      "blurb": "89 fields with check questions",
+      "icon": "images/apps/fieldbook.webp"
+     }
+    ]
    }
   ]
  },
@@ -270,13 +272,15 @@
     "url": "https://pan.jaybulb.com",
     "blurb": "Graphing calculator",
     "store": "6794988370",
-    "icon": "images/apps/pan.webp"
-   },
-   {
-    "name": "Numen",
-    "url": "https://numen.jaybulb.com",
-    "blurb": "Free-form calculator",
-    "icon": "images/apps/numen.webp"
+    "icon": "images/apps/pan.webp",
+    "also": [
+     {
+      "name": "Numen",
+      "url": "https://numen.jaybulb.com",
+      "blurb": "Free-form calculator",
+      "icon": "images/apps/numen.webp"
+     }
+    ]
    },
    {
     "name": "Blackcomb",
@@ -347,7 +351,15 @@
     "url": "https://doorstock.jaybulb.com",
     "blurb": "Garage door inventory & jobs",
     "store": "6791106082",
-    "icon": "images/apps/doorstock.webp"
+    "icon": "images/apps/doorstock.webp",
+    "also": [
+     {
+      "name": "BC Garage Doors",
+      "url": "https://bcgd.jaybulb.com",
+      "blurb": "Garage door repair in Langley, BC",
+      "icon": "images/apps/bcgd.webp"
+     }
+    ]
    },
    {
     "name": "Temida",
@@ -355,12 +367,6 @@
     "blurb": "Litigation planner",
     "store": "6787857503",
     "icon": "images/apps/temida.webp"
-   },
-   {
-    "name": "BC Garage Doors",
-    "url": "https://bcgd.jaybulb.com",
-    "blurb": "Garage door repair in Langley, BC",
-    "icon": "images/apps/bcgd.webp"
    },
    {
     "name": "Secretary",
