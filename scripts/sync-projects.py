@@ -59,34 +59,35 @@ def main(dry):
     shelves = json.load(open(path))
     src, today, seen, log = sources(), datetime.date.today(), set(), []
     stale = lambda s: s['date'] and (today - datetime.date.fromisoformat(s['date'])).days > STALE_DAYS
-    def keep(it):
-        name, href, store = it['name'], it['url'], it.get('store')
-        k = key(href, src)
-        if not k and (k := renamed(href, src)) and src[k]['home']:
-            # keep the curated blurb and icon; only the name and the link follow the rename
-            it['name'], it['url'] = k[:1].upper() + k[1:], src[k]['home']
-            log.append(f'~ {name}: renamed to {it["name"]}'); name = it['name']
-        if k and k in seen: log.append(f'- {name}: duplicate of {k}'); return False
-        s = src.get(k) if k else None
-        if k: seen.add(k)
-        if not store:
-            if not s: log.append(f'- {name}: no repo or labs folder'); return False
-            if s['archived']: log.append(f'- {name}: archived'); return False
-            if stale(s): log.append(f'- {name}: quiet since {s["date"]}'); return False
-        return True
     for sh in shelves:
         kept = []
         for it in sh['items']:
-            ok, also = keep(it), [p for p in it.pop('also', []) if keep(p)]
-            if ok and also: it['also'] = also
-            kept += [it] if ok else also  # a dropped project leaves its card to the ones that shared it
+            name, href, store = it['name'], it['url'], it.get('store')
+            k = key(href, src)
+            if not k and (k := renamed(href, src)) and src[k]['home']:
+                # keep the curated blurb and icon; only the name and the link follow the rename
+                it['name'], it['url'] = k[:1].upper() + k[1:], src[k]['home']
+                for p in sh['items']:
+                    if p.get('with') == name: p['with'] = it['name']
+                log.append(f'~ {name}: renamed to {it["name"]}'); name = it['name']
+            if k and k in seen: log.append(f'- {name}: duplicate of {k}'); continue
+            s = src.get(k) if k else None
+            if k: seen.add(k)
+            if not store:
+                if not s: log.append(f'- {name}: no repo or labs folder'); continue
+                if s['archived']: log.append(f'- {name}: archived'); continue
+                if stale(s): log.append(f'- {name}: quiet since {s["date"]}'); continue
+            kept.append(it)
+        names = {it['name'] for it in kept}
+        for it in kept:
+            if it.get('with') not in names: it.pop('with', None)  # its main project was dropped, so it gets its own card
         sh['items'] = kept
     for n, s in sorted(src.items()):
         if n in seen or n in SKIP or not s['home'] or s['archived'] or s['private'] or not s['about'] or stale(s): continue
         title = n[:1].upper() + n[1:]
         shelves[-1]['items'].append({'name': title, 'url': s['home'], 'blurb': s['about'].split('. ')[0].rstrip('.')})
         log.append(f'+ {title}: new repo')
-    print('\n'.join(log) or 'in sync', f'\n{sum(1 + len(it.get("also", [])) for s in shelves for it in s["items"])} projects')
+    print('\n'.join(log) or 'in sync', f'\n{sum(len(s["items"]) for s in shelves)} projects')
     if not dry:
         json.dump(shelves, open(path, 'w'), indent=1, ensure_ascii=False)
         subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build.py')], check=True)
