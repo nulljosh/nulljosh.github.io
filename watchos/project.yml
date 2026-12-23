@@ -19,6 +19,11 @@ targets:
           - "*.xcodeproj"
           - "*.yml"
           - "*.md"
+      # The site's own project list and commit counts, so the watch can't drift from index.html.
+      - path: ../projects.json
+        buildPhase: resources
+      - path: ../cadence/data.json
+        buildPhase: resources
     settings:
       INFOPLIST_FILE: ""
       GENERATE_INFOPLIST_FILE: YES
