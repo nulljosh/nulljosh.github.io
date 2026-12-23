@@ -33,6 +33,7 @@ System font only. No webfonts, no serif. `tokens-lovefrom.css` is legacy, only `
 
 The page matches things.jaybulb.com: floating hero, facts band, find box, shelves of icon tiles, commit heatmap, yellow footer.
 Edit `projects.json` or `scripts/page.html`, then `python3 scripts/build.py`. Counts come from the data.
+Similar projects share one card: list the smaller ones under the main one's `also`. They keep their own link and still count.
 The first shelf keeps its `projects.json` order; the build ranks every other shelf by commits in the past 30 days (`cadence/data.json`).
 Before deploying run `python3 scripts/sync-projects.py` (`--dry` to preview). It keys every project to its GitHub repo or labs
 folder, so renames can't add dupes, drops ones that are archived, gone, or quiet for 120 days (App Store apps stay),

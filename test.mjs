@@ -28,7 +28,7 @@ test("projects.json has the shape the iOS app decodes and every icon it loads ex
   const problems = [];
   for (const s of shelves) {
     if (typeof s.shelf !== "string" || !Array.isArray(s.items)) { problems.push(`bad shelf: ${JSON.stringify(s).slice(0, 60)}`); continue; }
-    for (const p of s.items) {
+    for (const p of s.items.flatMap(p => [p, ...(p.also ?? [])])) {
       for (const k of ["name", "url", "blurb"]) if (typeof p[k] !== "string" || !p[k]) problems.push(`${p.name ?? "?"} has no ${k}`);
       try { new URL(p.url); } catch { problems.push(`${p.name} has a bad url`); }
       if (p.icon && !existsSync(join(root, p.icon))) problems.push(`${p.name} icon missing: ${p.icon}`);

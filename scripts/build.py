@@ -19,6 +19,14 @@ SKY = [('joshuatree.webp', 9, 15, 3, 112, -8), ('flamingo.webp', 89, 20, 3, 120,
        ('elah.webp', 69, 10, 1, 76, -6), ('grouse.webp', 50, 94, 1, 70, 4), ('hamurapi.webp', 94, 88, 3, 100, -6),
        ('tether.webp', 5, 92, 1, 76, -8)]
 
+def every(items):
+    """The items plus the similar projects that share their cards ("also")."""
+    return [p for it in items for p in (it, *it.get('also', []))]
+
+def also(it):
+    return (f'<a class="also" href="{e(it["url"])}"><img src="{e(ver(it.get("icon", FALLBACK)))}" alt="" width="32" height="32" loading="lazy" decoding="async">'
+            f'<span><strong>{e(it["name"])}</strong> {e(it["blurb"])}</span></a>')
+
 def card(it):
     if it.get('store'): get = f'<a class="get" href="https://apps.apple.com/app/id{it["store"]}" aria-label="{e(it["name"])} on the App Store">App Store</a>'
     elif it.get('source'): get = f'<a class="get" href="{e(it["source"])}" aria-label="{e(it["name"])} on GitHub">GitHub</a>'
@@ -26,10 +34,10 @@ def card(it):
     icon = e(ver(it.get('icon', FALLBACK)))
     return (f'<li><a class="card" href="{e(it["url"])}"><span class="tile"><img class="glow" src="{icon}" alt="" width="96" height="96" loading="lazy" decoding="async">'
             f'<img class="icon" src="{icon}" alt="" width="96" height="96" loading="lazy" decoding="async"></span>'
-            f'<b>{e(it["name"])}</b><span class="blurb">{e(it["blurb"])}</span></a>{get}</li>')
+            f'<b>{e(it["name"])}</b><span class="blurb">{e(it["blurb"])}</span></a>{get}{"".join(map(also, it.get("also", [])))}</li>')
 
 def shelf(i, sh):
-    s, n = slug(sh['shelf']), len(sh['items'])
+    s, n = slug(sh['shelf']), len(every(sh['items']))
     return '\n'.join([f'<section class="shelf{" first" if i == 1 else ""}" id="{s}" aria-labelledby="h-{s}">',
                       f'<header class="shelf-head"><span class="num">{i:02d}</span><h2 id="h-{s}">{e(sh["shelf"])}</h2>'
                       f'<span class="count">{n} {"project" if n == 1 else "projects"}</span></header>', '<ul class="grid">',
@@ -37,7 +45,7 @@ def shelf(i, sh):
 
 def main():
     data = json.load(open(at('projects.json')))
-    items = [it for s in data for it in s['items']]
+    items = [it for s in data for it in every(s['items'])]
     missing = [it['icon'] for it in items if it.get('icon') and not os.path.exists(at(it['icon']))]
     assert not missing, f'missing icons: {missing}'
     cadence = json.load(open(at('cadence', 'data.json')))
