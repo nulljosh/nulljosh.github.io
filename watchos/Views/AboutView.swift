@@ -22,9 +22,6 @@ struct AboutView: View {
 
                 Text(PortfolioData.email)
                     .font(.caption2)
-                Text(PortfolioData.phone)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 4)
