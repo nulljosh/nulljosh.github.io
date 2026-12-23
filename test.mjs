@@ -51,6 +51,25 @@ test("the iOS app's Swift compiles", t => {
   assert.equal(run.status, 0, run.stderr);
 });
 
+// Same for the watch app. Its project list and ranking only need Foundation, so that file is type-checked on Linux too.
+test("the watch app's Swift compiles", t => {
+  const dir = join(root, "watchos");
+  const files = readdirSync(dir, { recursive: true }).filter(f => f.endsWith(".swift")).map(f => join(dir, f));
+  assert.ok(files.length > 0);
+  const flags = ["-parse-as-library", "-swift-version", "6"];
+  const sdk = spawnSync("xcrun", ["--sdk", "watchsimulator", "--show-sdk-path"], { encoding: "utf8" });
+  const runs = sdk.status === 0
+    ? [["xcrun", ["--sdk", "watchsimulator", "swiftc", "-typecheck", ...flags, "-target", "arm64-apple-watchos10.0-simulator", ...files]]]
+    : [["swiftc", ["-typecheck", ...flags, join(dir, "Models/PortfolioData.swift")]], ["swiftc", ["-parse", ...flags, ...files]]];
+  for (const [cmd, args] of runs) {
+    const run = spawnSync(cmd, args, { encoding: "utf8" });
+    // Skipping is fine on a laptop, but the pull request check has to really compile it.
+    if (run.error?.code === "ENOENT" && !process.env.CI) return t.skip("no Swift compiler here");
+    assert.equal(run.status, 0, run.stderr || String(run.error));
+  }
+  t.diagnostic(sdk.status === 0 ? "type-checked against the watchOS SDK" : "project list type-checked, views syntax only, no watchOS SDK here");
+});
+
 test("no old project names on the page", () => {
   const page = readFileSync(join(root, "index.html"), "utf8");
   const old = ["Plaintxt", "Icelus", "Nimble Answers", "Quotestreak", "Thinkpond", "Curbfind", "Windgate", "Conics", "Tripwire", "Noema", "Voxprint"];
