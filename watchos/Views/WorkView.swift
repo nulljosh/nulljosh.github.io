@@ -1,15 +1,14 @@
 import SwiftUI
 
-/// The `#work` list from `index.html` / the iOS app's `work` array, trimmed to the two
-/// fields that fit a watch face: project name and shipped platforms. Ranked most- to
-/// least-shipped, same order as the source (see nulljosh.github.io/CLAUDE.md).
+/// Every project on the site, trimmed to the two fields that fit a watch face: name and
+/// blurb. `PortfolioData.work` does the ranking.
 struct WorkView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Work")
                     .font(.headline)
-                Text("\(PortfolioData.work.count) projects shipped")
+                Text("\(PortfolioData.work.count) projects")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
 
@@ -19,7 +18,7 @@ struct WorkView: View {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(item.name)
                             .font(.caption.weight(.medium))
-                        Text(item.meta)
+                        Text(item.blurb)
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
