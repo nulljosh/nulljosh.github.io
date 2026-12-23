@@ -13,8 +13,6 @@ SKIP = {'nulljosh.github.io', 'homebrew-tap', 'labs', 'dotfiles', 'scripts', 'ru
 LOCAL = set()
 # subdomain -> source, where they differ
 ALIAS = {'swing': ('irisa', 'marmoset')}  # swing is mid-rename; rename the row once the new host serves
-# repo -> the row it was combined into; kept off the page so sync never re-adds it as a new card
-MERGED = {'numen': 'pan', 'fieldbook': 'ergot'}
 FOLD = re.compile(r'^(Fold |Point links|Move |Merge )')  # monorepo bookkeeping, not real work
 
 def gh(*args):
@@ -80,7 +78,7 @@ def main(dry):
             kept.append(it)
         sh['items'] = kept
     for n, s in sorted(src.items()):
-        if n in seen or n in SKIP or n in MERGED or not s['home'] or s['archived'] or s['private'] or not s['about'] or stale(s): continue
+        if n in seen or n in SKIP or not s['home'] or s['archived'] or s['private'] or not s['about'] or stale(s): continue
         title = n[:1].upper() + n[1:]
         shelves[-1]['items'].append({'name': title, 'url': s['home'], 'blurb': s['about'].split('. ')[0].rstrip('.')})
         log.append(f'+ {title}: new repo')
