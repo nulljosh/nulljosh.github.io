@@ -201,6 +201,13 @@
     "icon": "images/apps/vancouvervice.webp"
    },
    {
+    "name": "Dusk",
+    "url": "https://dusk.jaybulb.com",
+    "blurb": "A pixel survivors game: last ten minutes, then kill the Warden. Plays in your browser",
+    "source": "https://github.com/nulljosh/dusk",
+    "icon": "images/apps/dusk.webp"
+   },
+   {
     "name": "Flamingo",
     "url": "https://flamingo.jaybulb.com",
     "blurb": "The unofficial GTA VI map: every place in Leonida and all 91 missions",
