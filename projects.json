@@ -56,8 +56,8 @@
     "icon": "images/apps/nimble.webp"
    },
    {
-    "name": "Machaon",
-    "url": "https://machaon.jaybulb.com",
+    "name": "Comfrey",
+    "url": "https://comfrey.jaybulb.com",
     "blurb": "Track what you take, and what it does",
     "store": "6785764864",
     "icon": "images/apps/machaon.webp"
@@ -402,6 +402,11 @@
     "url": "https://things.jaybulb.com",
     "blurb": "Everything I use, one list",
     "icon": "images/apps/things.svg"
+   },
+   {
+    "name": "Ringtails",
+    "url": "https://ringtails.jaybulb.com",
+    "blurb": "A party game for 1 to 8 players, as raccoons in somebody else's house"
    }
   ]
  }
