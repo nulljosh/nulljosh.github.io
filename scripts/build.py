@@ -33,12 +33,16 @@ def card(it, similar):
             f'<img class="icon" src="{icon}" alt="" width="96" height="96" loading="lazy" decoding="async"></span>'
             f'<b>{e(it["name"])}</b><span class="blurb">{e(it["blurb"])}</span></a>{get}{"".join(map(also, similar))}</li>')
 
+SHOWN = 4  # a long shelf opens on its busiest few, and a button shows the rest
+
 def shelf(i, sh):
-    s, n = slug(sh['shelf']), len(sh['items'])
-    return '\n'.join([f'<section class="shelf{" first" if i == 1 else ""}" id="{s}" aria-labelledby="h-{s}">',
+    s, n, cards = slug(sh['shelf']), len(sh['items']), sum('with' not in it for it in sh['items'])
+    fold = i > 1 and cards > SHOWN
+    return '\n'.join([f'<section class="shelf{" first" if i == 1 else " fold" if fold else ""}" id="{s}" aria-labelledby="h-{s}">',
                       f'<header class="shelf-head"><span class="num">{i:02d}</span><h2 id="h-{s}">{e(sh["shelf"])}</h2>'
-                      f'<span class="count">{n} {"project" if n == 1 else "projects"}</span></header>', '<ul class="grid">',
-                      *(card(it, [p for p in sh['items'] if p.get('with') == it['name']]) for it in sh['items'] if 'with' not in it), '</ul>', '</section>'])
+                      f'<span class="count">{n} {"project" if n == 1 else "projects"}</span></header>', f'<ul class="grid" id="g-{s}">',
+                      *(card(it, [p for p in sh['items'] if p.get('with') == it['name']]) for it in sh['items'] if 'with' not in it), '</ul>',
+                      *([f'<button class="more" type="button" aria-expanded="false" aria-controls="g-{s}" aria-label="Show all {cards} in {e(sh["shelf"])}">Show all {cards}</button>'] if fold else []), '</section>'])
 
 def main():
     data = json.load(open(at('projects.json')))
