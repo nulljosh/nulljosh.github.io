@@ -16,7 +16,7 @@ Journal is a personal blog built with Jekyll and served by Cloudflare Pages at `
 |---|---|
 | `_posts/` | All posts, named `YYYY-MM-DD-slug.md`. Front matter: layout, title, date, description, categories. |
 | `_layouts/default.html` | Base page: head, stylesheets, theme script and toggle, service worker registration. |
-| `_layouts/home.html` | Home page: header, post list, footer. |
+| `_layouts/home.html` | Home page: header, the latest post in full, post list, footer. |
 | `_layouts/post.html` | Post page: title, date and reading time, content, previous and next links. |
 | `_includes/` | Shared snippets: header, footer, post list, post meta, theme script and toggle. |
 | `_includes/headers/` | Hand-made SVG summary cards, inlined near the bottom of a post. |

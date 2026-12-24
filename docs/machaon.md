@@ -26,7 +26,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 | `src/pages/LabResults.jsx` | Lab panel browser, renders marker charts (line graphs over time), per-marker flag badges (normal/low/high/critical), reference-range bars, interpretation text |
 | `src/pages/Biometrics.jsx` | Weight/BP/HR/sleep/steps tracking, radar chart visualization, upload biometric screenshots, entry history, bulk delete |
 | `src/pages/Health.jsx` | Biometric metrics form and screenshot gallery, stores parsed JSON locally, tab-switched view of charts and raw metrics |
-| `src/pages/Insights.jsx` | Heatmap of dose frequency (substance x time-of-day), sliding window (7/14/30 days), sub-tabs for trends + interactions + correlation analysis |
+| `src/pages/Insights.jsx` | Dose patterns over the last 30 days (all time if empty): day-by-hour heatmap and most used (Pro), dose stats, tolerance tracker |
 | `src/pages/Routine.jsx` | Daily checklist (medications, supplements, self-care tasks), progress bar per category, cumulative streak counter |
 | `src/pages/Meridians.jsx` | Acupuncture meridian browser, selects meridian from list, displays 12+ points per meridian with indications and technique notes, logs session when point is tapped |
 | `src/pages/Feet.jsx` + `Hands.jsx` + `Abdomen.jsx` | Reflexology zone maps (SVG or canvas), labeled zones highlight on hover, zone detail panel with organ/system/technique, logs session when zone is tapped |
@@ -107,7 +107,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 | `macos/Views/BodyMapView.swift` | Interactive SVG renderer for reflexology zone maps, scales to viewport, highlights selected zone, renders outlines and zone paths |
 | `macos/Views/MacAbdomenView.swift` | Abdominal reflexology zones in 3x3 grid layout, tap to select and show zone details, log-session button |
 | `macos/Views/MacDashboardView.swift` | macOS Summary: the iPhone's cards (`ios/Views/SummaryCard.swift`) for doses, heart rate, sleep and steps, then the top insight and recent doses |
-| `macos/Views/MacFacemaxxingView.swift` | Skincare and fitness protocol tracker with sidebar protocol list and detail pane showing steps and progress count |
+| `macos/Views/MacFacemaxxingView.swift` | Looksmaxxing and Lifemaxxing: up to five picked habits to tick each day, the rest to choose from, and what to skip. Habits live in `macos/Models/FacemaxxingData.swift`, matching `src/data/maxxing.js` |
 | `macos/Views/MacLabResultsView.swift` | Lab result panel viewer with marker entry form, date picker, lab name input, flag badges for abnormal values |
 | `macos/Views/MacMeridianListView.swift` | Expandable acupuncture meridian list showing 12 meridians, each with 10-14 points, point details on expand, log-session button |
 | `macos/Views/MacReflexologyView.swift` | Foot and hand reflexology map selector, swaps between modes, renders BodyMapView with zone outline and selected zone detail |
