@@ -134,6 +134,12 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 .first .tile{height:248px}.first .icon{width:128px;height:128px}
 .first .grid b{font-size:22px;line-height:28px;margin-top:16px}.first .blurb{font-size:17px;line-height:24px}
 
+/* a long shelf opens on its first four; the button, the find box or no JavaScript shows the rest */
+.more{display:none}
+.js .more{display:flex;align-items:center;height:48px;margin:32px auto 0;padding:0 24px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--fg);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s}
+.more:hover{background:var(--tile)}
+.js:not(.finding) .fold:not(.open) .grid li:nth-child(n+5),.finding .more{display:none}
+
 /* cadence: a year of commits */
 .cadence{margin:48px 12px 0;border-radius:var(--r);background:var(--band);color:#fff;padding:48px}
 .cadence h2{margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1;font-weight:700}
@@ -270,8 +276,13 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
       s.querySelectorAll('.grid li').forEach(li => { const ok = words.every(w => norm(li.textContent + ' ' + s.id).includes(w)); li.hidden = !ok; n += ok; });
       s.hidden = !n; s.classList.add('in'); hits += n; });
     none.style.display = hits ? 'none' : 'block';
+    document.documentElement.classList.toggle('finding', words.length > 0);
   };
   q.addEventListener('input', run);
+  document.querySelectorAll('.more').forEach(b => { const all = b.textContent, label = b.getAttribute('aria-label');
+    b.addEventListener('click', () => { const s = b.closest('.shelf'), open = s.classList.toggle('open');
+      b.textContent = open ? 'Show fewer' : all; b.setAttribute('aria-expanded', open); open ? b.removeAttribute('aria-label') : b.setAttribute('aria-label', label);
+      if (!open) s.scrollIntoView({ block: 'start' }); }); });
   q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; run(); q.blur(); } });
   addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q && !e.metaKey && !e.ctrlKey) { e.preventDefault(); q.focus({ preventScroll: true }); q.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
 })();

@@ -108,7 +108,7 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
 ## Ingested 2026-11-06
 
 ## Ingested 2026-11-13
-- [ ] Portfolio keeps approaching 20 listed projects. See the cleanup item in the labs root roadmap.
+- [x] Portfolio keeps approaching 20 listed projects. Each shelf opens on its four busiest, with a button for the rest; the find box still searches all of them.
 
 ## Ingested 2026-11-14
 
