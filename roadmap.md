@@ -23,7 +23,7 @@ publicly invisible, and pulling records mid-conduct-review is a bad optic. Nothi
 
 ## From icons-bugs.pdf (imported 2026-06-30)
 Icons across all apps shipping to the App Store, portfolio page + ASC.
-- [ ] Redesign icons that don't match the set's style, rule: icons mostly black/white, color sprinkled in only. Not actionable without a per-icon visual audit; blocked. (Also applies to ASC listing icons, not this repo's orphaned `images/icons/*.svg`, ignore those, they're unused.)
+- [ ] Redesign icons that don't match the set's style, rule: icons mostly black/white, color sprinkled in only. Audit and proposed list are in `brand/ICONS.md` (2026-12-24); waiting for Joshua to approve the list before any icon changes. (Also applies to ASC listing icons, not this repo's orphaned `images/icons/*.svg`, ignore those, they're unused.)
 
 ## Someday / Explore
 - [ ] "Null folio" idea (from Null folio.pdf, imported 2026-07-21): a folio/resume variant needing a better name, should mirror the main site's style more closely, and wants Animoji-style avatars with animations. Scoped to the personal iOS build (`ios/`): it now follows the site's look, reads `projects.json`, and the still memoji bobs. Left for Joshua: pick the name, and export a real Animoji to replace the still.
