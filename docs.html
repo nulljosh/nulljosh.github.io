@@ -38,6 +38,9 @@ article table{border-collapse:collapse;width:100%;font-size:.875rem;}
 article th,article td{text-align:left;vertical-align:top;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--color-hairline);}
 article th{color:var(--color-secondary);font-weight:600;}
 article td:first-child{white-space:nowrap;}
+article a{text-decoration-color:var(--color-secondary);}
+article ul.list{list-style:none;padding:0;columns:9rem;}
+.list a{display:block;padding:.45rem 0;}
 .src{margin-top:3rem;color:var(--color-secondary);font-size:.8125rem;}
 @media (max-width:720px){
   .wrap{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-top:2rem;}
@@ -55,8 +58,8 @@ article td:first-child{white-space:nowrap;}
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
 <script>
-const nav = document.querySelector('nav'), doc = document.getElementById('doc'), intro = doc.innerHTML;
-let repos = [];
+const nav = document.querySelector('nav'), doc = document.getElementById('doc');
+let repos = [], intro = doc.innerHTML;
 async function show() {
   const r = location.hash.slice(1);
   nav.querySelectorAll('a.repo').forEach(a => a.hash === '#' + r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -73,6 +76,7 @@ async function show() {
 fetch('docs/index.json').then(x => x.json()).then(list => {
   repos = list;
   nav.insertAdjacentHTML('beforeend', list.map(r => `<a class="repo" href="#${r}">${r}</a>`).join(''));
+  intro += `<ul class="list">${list.map(r => `<li><a href="#${r}">${r}</a></li>`).join('')}</ul>`;
   show();
 });
 addEventListener('hashchange', show);
