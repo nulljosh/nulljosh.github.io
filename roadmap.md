@@ -26,7 +26,6 @@ publicly invisible, and pulling records mid-conduct-review is a bad optic. Nothi
 
 ## Deferred (2026-07-21)
 - [ ] Custom SVG piece-level animation of the Animoji (e.g. animate.css-style or custom)
-- [x] Port the Animoji float/animation to iOS app
 
 ## App Store submission freeze, LIFTED 2026-08-18
 Freeze lifted 2026-08-18 (Guideline 5.6 suspension expired). Submitted that day and now
@@ -52,7 +51,6 @@ heyitsmejosh.com, so the app adds nothing but a rejection record.
 The only version worth building is a different product: a portfolio *builder*
 other people use. That is a new app, not a resubmit.
 - [ ] Manual step (Joshua, ASC dashboard): remove the Nullfolio app record (id 6788180394). No API exists for deleting an app record.
-- [x] Vibe-clone Nous Research's site aesthetic into the portfolio (from Notes: "Nous research / Portfolio / Vibe clone nous into our portfolio"). Took the monospace labels and ruled grid only; colours, type and layout stay Jaybulb.
 
 ## Rename: heyitsmejosh.com → jaybulb.com
 
@@ -104,12 +102,10 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
 ## Ingested 2026-11-06
 
 ## Ingested 2026-11-13
-- [x] Portfolio keeps approaching 20 listed projects. Each shelf opens on its four busiest, with a button for the rest; the find box still searches all of them.
 
 ## Ingested 2026-11-14
 
 ## Ingested 2026-11-16
-- [x] (Note "Cleanup") Slim the portfolio the same way as the repos: combine similar projects.
 
 ## Ingested 2026-11-23
 
@@ -127,12 +123,8 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
 ## Ingested 2026-12-19
 - [ ] (Note "Portfolio") Needs redesign. Use Joshua Tree. Goes with the 2026-11-29 and 2026-12-14 items.
 - [ ] (Note "Portfolio") "No more mostly free". (Question: drop the "mostly free" wording?)
-- [x] (Note "Portfolio") Make scroll animations smoother.
 
 ## Ingested 2026-12-22
-- [x] (Note "Portfolio") Refresh to include all projects. Rank by relevancy.
-- [x] (Note "Portfolio") Refresh footer to match Joshua Tree.
-- [x] (Note "Portfolio") Integrate Cadence and remove header.
 
 ## Ingested 2026-12-25
 - [ ] (Note "Portfolio") Docs page needs to be hyperlinked and dynamic. On the phone it shows only a heading, one sentence and a cut-off row of project names, then an empty page. (image: `brain/attachments/2026-12-25/24602-1.png`)
