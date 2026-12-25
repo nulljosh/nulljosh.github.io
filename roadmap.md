@@ -127,5 +127,3 @@ is loaded on the portfolio now; the Google Fonts <link> and preconnect are gone.
 ## Ingested 2026-12-22
 
 ## Ingested 2026-12-25
-- [ ] (Note "Portfolio") Docs page needs to be hyperlinked and dynamic. On the phone it shows only a heading, one sentence and a cut-off row of project names, then an empty page. (image: `brain/attachments/2026-12-25/24602-1.png`)
-- [ ] (Note "Notes") "What even is this link and repo": the Notes button in the footer. It goes to notes.jaybulb.com, the old notes repo, now merged into Brain. Point it at brain.jaybulb.com or drop it, before the old repo is deleted. (image: `brain/attachments/2026-12-25/24605-1.png`)
