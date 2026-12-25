@@ -15,7 +15,7 @@ Static portfolio for `jaybulb.com`. v4.1.0.
 ## Directories
 
 - `pwa/` - installability only: manifest, favicon, apple-touch-icon, maskable icons, og-image
-- `notes/` - redirect stub to notes.heyitsmejosh.com
+- `notes/` - redirect stub to brain.jaybulb.com (the old notes repo now lives in Brain)
 - `echo/` - redirect stub to echo.heyitsmejosh.com (Voxprint privacy policy)
 - `themes/` - retired token files (Fez, Fredrika, 30s, Sage, Bending Spoons), kept for reference, not loaded
 - `scripts/` - maintenance scripts
