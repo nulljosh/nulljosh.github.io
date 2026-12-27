@@ -260,13 +260,6 @@
   "shelf": "Tools",
   "items": [
    {
-    "name": "Cyllene",
-    "url": "https://cyllene.jaybulb.com",
-    "blurb": "App Store Connect, on your Mac",
-    "store": "6829353117",
-    "icon": "images/apps/cyllene.webp"
-   },
-   {
     "name": "Plain",
     "url": "https://plain.jaybulb.com",
     "blurb": "Plain text editor",
