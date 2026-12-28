@@ -1,0 +1,44 @@
+name: Sync Apps
+
+# Watches the App Store and each app's repo, so new apps and new icons reach the page on their own.
+
+on:
+  schedule:
+    - cron: '30 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-apps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Refresh apps and icons
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq webp
+          python3 scripts/sync-apps.py
+          python3 scripts/build.py
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          git add projects.json index.html images/apps scripts/sync-apps.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Sync apps and icons'
+          git push -q
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::warning::No CLOUDFLARE_API_TOKEN secret, so the change is committed but not live"; exit 0; }
+          S=$(mktemp -d)
+          rsync -a --exclude .git --exclude .github --exclude .claude --exclude LOOP-HANDOFF.md --include '/docs/*.md' --exclude '*.md' --exclude CNAME --exclude scripts --exclude test.mjs ./ "$S/"
+          npx -y wrangler pages deploy "$S" --project-name jaybulb --branch main

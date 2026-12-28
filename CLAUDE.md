@@ -31,14 +31,9 @@ System font only. No webfonts, no serif. `tokens-lovefrom.css` is legacy, only `
 
 ## Project list
 
-The page matches things.jaybulb.com: floating hero, facts band, find box, shelves of icon tiles, commit heatmap, yellow footer.
-Edit `projects.json` or `scripts/page.html`, then `python3 scripts/build.py`. Counts come from the data.
-Similar projects share one card on the page: give the smaller one `"with": "<main project's name>"`, on the same shelf. It keeps its own link and still counts. The iOS app ignores `with` and shows every project on its own.
-Shelves after the first show four cards and a "Show all" button (`SHOWN` in `scripts/build.py`, `nth-child(n+5)` in the template).
-The first shelf keeps its `projects.json` order; the build ranks every other shelf by commits in the past 30 days (`cadence/data.json`).
-Before deploying run `python3 scripts/sync-projects.py` (`--dry` to preview). It keys every project to its GitHub repo or labs
-folder, so renames can't add dupes, drops ones that are archived, gone, or quiet for 120 days (App Store apps stay),
-and adds new public repos with a jaybulb.com homepage to the last shelf. Names and blurbs are hand-curated; it never rewrites them.
+Three hand-picked shelves: App Store (10 at most), Projects (10 to 15), Games (all of them). No commit counts and no captions on the heatmap, only the blocks.
+Edit `projects.json` or `scripts/page.html`, then `python3 scripts/build.py`. Order on the page is the order in the file.
+`python3 scripts/sync-projects.py` (`--dry` to preview) drops dead rows and only reports repos that are not on the page.
 Icons live in `images/apps/` as 320px WebP (or SVG), from each repo's `brand/icon-1024.png`. CSS rounds the corners.
 No prices anywhere, and never "free or 99 cents". Apps are free to download with a Pro subscription inside (Joshua, 2026-12-18). Journal and Labs live in the footer.
 

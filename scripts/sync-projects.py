@@ -3,8 +3,8 @@
 
 Sources are nulljosh's public repos plus the folders of the labs monorepo. Each row is keyed to its
 source, so a renamed subdomain can never add a second row. Rows whose source is archived, gone, or
-quiet for STALE_DAYS are dropped, unless the app is on the App Store. Public repos with a jaybulb.com
-homepage that the list doesn't have yet join the last shelf; move them, and give them an icon, by hand. Curated blurbs are left alone; a renamed repo renames its row in place."""
+quiet for STALE_DAYS are dropped, unless the app is on the App Store. The page is a short hand-picked list, so
+repos it doesn't have are only reported. Curated blurbs are left alone; a renamed repo renames its row in place."""
 import datetime, json, os, re, subprocess, sys
 
 STALE_DAYS = 120
@@ -85,8 +85,7 @@ def main(dry):
     for n, s in sorted(src.items()):
         if n in seen or n in SKIP or not s['home'] or s['archived'] or s['private'] or not s['about'] or stale(s): continue
         title = n[:1].upper() + n[1:]
-        shelves[-1]['items'].append({'name': title, 'url': s['home'], 'blurb': s['about'].split('. ')[0].rstrip('.')})
-        log.append(f'+ {title}: new repo')
+        log.append(f'? {title}: not on the page (add it to projects.json by hand if it belongs)')
     print('\n'.join(log) or 'in sync', f'\n{sum(len(s["items"]) for s in shelves)} projects')
     if not dry:
         json.dump(shelves, open(path, 'w'), indent=1, ensure_ascii=False)

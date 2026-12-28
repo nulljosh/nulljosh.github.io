@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Jaybulb. Everything Joshua Trommel makes.</title>
-<meta name="description" content="Everything I make: 56 apps, games and tools by one person, plus a computer built from scratch.">
+<meta name="description" content="What I make: 35 apps, games and tools by one person, plus a computer built from scratch.">
 <link rel="icon" type="image/svg+xml" href="pwa/favicon.svg">
 <link rel="canonical" href="https://jaybulb.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaybulb.com/">
 <meta property="og:title" content="Jaybulb. Everything Joshua Trommel makes.">
-<meta property="og:description" content="Everything I make: 56 apps, games and tools by one person, plus a computer built from scratch.">
+<meta property="og:description" content="What I make: 35 apps, games and tools by one person, plus a computer built from scratch.">
 <meta property="og:image" content="https://jaybulb.com/pwa/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -70,7 +70,7 @@ a:focus-visible,button:focus-visible{outline:4px solid color-mix(in srgb,var(--f
 .float.d2{--k:14;opacity:.92}
 .float.d3{--k:26}
 .hero-copy{position:relative;max-width:900px}
-.label,.fact span,.count{font:500 12px/1.5 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.label,.count{font:500 12px/1.5 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
 .label{margin:0 0 16px;color:var(--sub)}
 h1{margin:0;font-size:clamp(46px,8vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:800}
 h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--bulb) 62%,var(--bulb) 92%,transparent 92%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -80,13 +80,6 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--bulb) 6
 .btn:hover{transform:translateY(-1px)}
 .btn.solid{background:var(--fg);color:var(--on-fg)}
 .btn.ghost{background:var(--glass);border:1px solid var(--line)}
-
-/* facts band */
-.facts{margin:0 12px;border-radius:var(--r);background:var(--band);color:#fff;display:grid;grid-template-columns:repeat(4,1fr)}
-.fact{padding:32px;border-right:1px solid var(--dark-line)}
-.fact:last-child{border-right:0}
-.fact b{display:block;font-size:clamp(40px,4.4vw,64px);line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--bulb)}
-.fact span{display:block;margin-top:8px;color:var(--dark-sub)}
 
 /* find: type to filter every shelf */
 .find{position:sticky;top:76px;z-index:3;display:flex;align-items:center;gap:12px;max-width:520px;margin:8px auto 0}
@@ -134,19 +127,11 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 .first .tile{height:248px}.first .icon{width:128px;height:128px}
 .first .grid b{font-size:22px;line-height:28px;margin-top:16px}.first .blurb{font-size:17px;line-height:24px}
 
-/* a long shelf opens on its first four; the button, the find box or no JavaScript shows the rest */
-.more{display:none}
-.js .more{display:flex;align-items:center;height:48px;margin:32px auto 0;padding:0 24px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--fg);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s}
-.more:hover{background:var(--tile)}
-.js:not(.finding) .fold:not(.open) .grid li:nth-child(n+5),.finding .more{display:none}
-
-/* cadence: a year of commits */
-.cadence{margin:48px 12px 0;border-radius:var(--r);background:var(--band);color:#fff;padding:48px}
-.cadence h2{margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1;font-weight:700}
-.cadence p{margin:8px 0 0;color:var(--dark-sub);font-size:15px}
-#cad-scroll{overflow-x:auto;scrollbar-width:none;margin:32px 0 16px}#cad-scroll::-webkit-scrollbar{display:none}
+/* cadence: a year of days, blocks only */
+.cadence{max-width:1120px;margin:64px auto 0;padding:0 24px}
+#cad-scroll{overflow-x:auto;scrollbar-width:none}#cad-scroll::-webkit-scrollbar{display:none}
 #cad-grid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;min-width:680px}
-#cad-grid i{aspect-ratio:1;border-radius:25%;background:var(--dark-line)}
+#cad-grid i{aspect-ratio:1;border-radius:25%;background:var(--line)}
 #cad-grid i[style]{background:var(--bulb)}
 
 /* footer */
@@ -165,16 +150,17 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
   .nav nav::-webkit-scrollbar{display:none}.brand span{display:none}.brand{margin-right:2px}}
 @media (max-width:760px){
   .brand,.nav nav a,.pill{height:44px}
-  .facts{grid-template-columns:repeat(2,1fr)}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--dark-line)}.fact{padding:24px 20px}
   .float{width:calc(var(--w) * .6)}.float.mid{display:none}
   .hero{padding:208px 20px 152px;min-height:0}h1{font-size:9.8vw}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{height:140px}.tile .icon{width:80px;height:80px}
   .first .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.first .tile{height:160px}.first .icon{width:96px;height:96px}
   .first .grid b{font-size:17px;line-height:24px;margin-top:12px}.first .blurb{font-size:15px;line-height:20px}
-  .cadence{padding:32px 24px}
   .foot{grid-template-columns:1fr;padding:32px 24px 24px}.foot canvas{height:300px}.foot.dots{padding-bottom:316px}.foot nav{justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .grid li{opacity:1;transform:none}.float{transform:translate(-50%,-50%) rotate(var(--r));animation:none}*{transition:none!important}}
+.foot nav{flex-wrap:nowrap}
+#app-store .grid,#projects .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:900px){.foot nav{flex-wrap:wrap}#app-store .grid,#projects .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -184,21 +170,21 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 <img class="float d3" src="images/apps/joshuatree.webp?v=b52a5a41" alt="" width="112" height="112" style="--x:9%;--y:15%;--w:112px;--r:-8deg;--dl:-0.0s">
 <img class="float d3" src="images/apps/flamingo.webp?v=751872d7" alt="" width="120" height="120" style="--x:89%;--y:20%;--w:120px;--r:8deg;--dl:-1.7s">
 <img class="float d3 mid" src="images/apps/patois.webp?v=749c3116" alt="" width="108" height="108" style="--x:16%;--y:70%;--w:108px;--r:6deg;--dl:-3.4s">
-<img class="float d2 mid" src="images/apps/hormuz.webp?v=4320b2cd" alt="" width="96" height="96" style="--x:86%;--y:66%;--w:96px;--r:-8deg;--dl:-5.1s">
+<img class="float d2 mid" src="images/apps/ringtails.svg?v=e8147009" alt="" width="96" height="96" style="--x:86%;--y:66%;--w:96px;--r:-8deg;--dl:-5.1s">
 <img class="float d1 mid" src="images/apps/turing.webp?v=e1ad5064" alt="" width="84" height="84" style="--x:4%;--y:44%;--w:84px;--r:10deg;--dl:-0.8s">
-<img class="float d1 mid" src="images/apps/costanza.webp?v=7a6418df" alt="" width="76" height="76" style="--x:96%;--y:45%;--w:76px;--r:-12deg;--dl:-2.5s">
+<img class="float d1 mid" src="images/apps/crimecouver.webp?v=c84aadcd" alt="" width="76" height="76" style="--x:96%;--y:45%;--w:76px;--r:-12deg;--dl:-2.5s">
 <img class="float d1" src="images/apps/nimble.webp?v=3fd3139a" alt="" width="72" height="72" style="--x:29%;--y:11%;--w:72px;--r:6deg;--dl:-4.2s">
 <img class="float d2" src="images/apps/trippy.webp?v=1e5a00de" alt="" width="84" height="84" style="--x:71%;--y:87%;--w:84px;--r:10deg;--dl:-5.9s">
-<img class="float d2" src="images/apps/cartons.webp?v=f4669bc8" alt="" width="84" height="84" style="--x:31%;--y:89%;--w:84px;--r:-10deg;--dl:-1.6s">
-<img class="float d1" src="images/apps/elah.webp?v=9747754e" alt="" width="76" height="76" style="--x:69%;--y:10%;--w:76px;--r:-6deg;--dl:-3.3s">
-<img class="float d1" src="images/apps/grouse.webp?v=71f8e151" alt="" width="70" height="70" style="--x:50%;--y:94%;--w:70px;--r:4deg;--dl:-5.0s">
-<img class="float d3" src="images/apps/hamurapi.webp?v=f3fdd2f4" alt="" width="100" height="100" style="--x:94%;--y:88%;--w:100px;--r:-6deg;--dl:-0.7s">
-<img class="float d1" src="images/apps/tether.webp?v=d4d02e32" alt="" width="76" height="76" style="--x:5%;--y:92%;--w:76px;--r:-8deg;--dl:-2.4s">
+<img class="float d2" src="images/apps/flint.webp?v=22b48977" alt="" width="84" height="84" style="--x:31%;--y:89%;--w:84px;--r:-10deg;--dl:-1.6s">
+<img class="float d1" src="images/apps/echo.webp?v=517b6cfa" alt="" width="76" height="76" style="--x:69%;--y:10%;--w:76px;--r:-6deg;--dl:-3.3s">
+<img class="float d1" src="images/apps/pith.svg?v=888af52f" alt="" width="70" height="70" style="--x:50%;--y:94%;--w:70px;--r:4deg;--dl:-5.0s">
+<img class="float d3" src="images/apps/hohohorde.webp?v=02e35267" alt="" width="100" height="100" style="--x:94%;--y:88%;--w:100px;--r:-6deg;--dl:-0.7s">
+<img class="float d1" src="images/apps/plank.webp?v=9689231b" alt="" width="76" height="76" style="--x:5%;--y:92%;--w:76px;--r:-8deg;--dl:-2.4s">
   </div>
   <div class="hero-copy">
     <p class="label">Jaybulb, by Joshua Trommel</p>
-    <h1>Everything I make.<br><em>On one page.</em></h1>
-    <p class="lead">56 apps, games and tools by one person in Vancouver, BC, including a programming language and a computer built from scratch.</p>
+    <h1>What I make.<br><em>On one page.</em></h1>
+    <p class="lead">35 apps, games and tools by one person in Vancouver, BC, including a programming language and a computer built from scratch.</p>
     <div class="cta">
       <a class="btn solid" href="#apps">See the projects</a>
       <a class="btn ghost" href="https://apps.apple.com/developer/id6779522177">App Store</a>
@@ -206,111 +192,64 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
   </div>
 </section>
 
-<section class="facts" aria-label="In numbers">
-  <div class="fact"><b data-n="56">56</b><span>projects</span></div>
-  <div class="fact"><b data-n="31">31</b><span>on the App Store</span></div>
-  <div class="fact"><b data-n="23238">23,238</b><span>commits in the past year</span></div>
-  <div class="fact"><b>1</b><span>person</span></div>
-</section>
 
 <main id="apps">
 <div class="find" role="search"><label><input id="q" type="search" placeholder="Find a project" aria-label="Find a project" autocomplete="off" spellcheck="false"><kbd>/</kbd></label></div>
 <p class="none" id="none" role="status"><b>Nothing by that name.</b>Maybe next month.</p>
-<section class="shelf first" id="start-here" aria-labelledby="h-start-here">
-<header class="shelf-head"><span class="num">01</span><h2 id="h-start-here">Start here</h2><span class="count">6 projects</span></header>
-<ul class="grid" id="g-start-here">
+<section class="shelf first" id="app-store" aria-labelledby="h-app-store">
+<header class="shelf-head"><span class="num">01</span><h2 id="h-app-store">App Store</h2><span class="count">10 projects</span></header>
+<ul class="grid" id="g-app-store">
+<li><a class="card" href="https://talli.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/talli.webp?v=5fa45b1a" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/talli.webp?v=5fa45b1a" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Talli</b><span class="blurb">When your BC assistance cheque lands, and how much</span></a><a class="get" href="https://apps.apple.com/app/id6782366555" aria-label="Talli on the App Store">App Store</a></li>
+<li><a class="card" href="https://echo.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/echo.webp?v=517b6cfa" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/echo.webp?v=517b6cfa" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Echo</b><span class="blurb">On-device speech to text for iPhone and Mac</span></a><a class="get" href="https://apps.apple.com/app/id6782604262" aria-label="Echo on the App Store">App Store</a></li>
+<li><a class="card" href="https://nimble.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/nimble.webp?v=3fd3139a" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/nimble.webp?v=3fd3139a" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Nimble</b><span class="blurb">Ask a question, get one sentence</span></a><a class="get" href="https://apps.apple.com/app/id6807858746" aria-label="Nimble on the App Store">App Store</a></li>
+<li><a class="card" href="https://kernel.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/kernel.webp?v=5ed85a9d" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/kernel.webp?v=5ed85a9d" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Kernel</b><span class="blurb">Reads your PDF or EPUB to you, word for word</span></a><a class="get" href="https://apps.apple.com/app/id6792376485" aria-label="Kernel on the App Store">App Store</a></li>
+<li><a class="card" href="https://patois.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/patois.webp?v=749c3116" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/patois.webp?v=749c3116" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Patois</b><span class="blurb">Learn anything: languages, code, math</span></a><a class="get" href="https://apps.apple.com/app/id6783501611" aria-label="Patois on the App Store">App Store</a></li>
+<li><a class="card" href="https://airwell.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/airwell.webp?v=d8b0e78e" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/airwell.webp?v=d8b0e78e" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Airwell</b><span class="blurb">Guided breathing</span></a><a class="get" href="https://apps.apple.com/app/id6810806058" aria-label="Airwell on the App Store">App Store</a></li>
+<li><a class="card" href="https://mailbag.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/mailbag.webp?v=b891961a" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/mailbag.webp?v=b891961a" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Mailbag</b><span class="blurb">Inbox zero, one button</span></a><a class="get" href="https://apps.apple.com/app/id6811141466" aria-label="Mailbag on the App Store">App Store</a></li>
+<li><a class="card" href="https://temida.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/temida.webp?v=bdedbb75" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/temida.webp?v=bdedbb75" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Temida</b><span class="blurb">Litigation planner</span></a><a class="get" href="https://apps.apple.com/app/id6787857503" aria-label="Temida on the App Store">App Store</a></li>
+<li><a class="card" href="https://epiphany.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/epiphany.webp?v=07343c8c" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/epiphany.webp?v=07343c8c" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Epiphany</b><span class="blurb">Finance dashboard</span></a><a class="get" href="https://apps.apple.com/app/id6779522175" aria-label="Epiphany on the App Store">App Store</a></li>
+<li><a class="card" href="https://flint.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/flint.webp?v=22b48977" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/flint.webp?v=22b48977" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Flint</b><span class="blurb">New startup ideas every day, voted by the crowd</span></a><a class="get" href="https://apps.apple.com/app/id6785162492" aria-label="Flint on the App Store">App Store</a></li>
+</ul>
+</section>
+<section class="shelf" id="projects" aria-labelledby="h-projects">
+<header class="shelf-head"><span class="num">02</span><h2 id="h-projects">Projects</h2><span class="count">14 projects</span></header>
+<ul class="grid" id="g-projects">
 <li><a class="card" href="https://joshuatree.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/joshuatree.webp?v=b52a5a41" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/joshuatree.webp?v=b52a5a41" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Joshua Tree</b><span class="blurb">An operating system built from scratch. Boots in your browser</span></a><a class="get" href="https://github.com/nulljosh/joshuatree" aria-label="Joshua Tree on GitHub">GitHub</a></li>
 <li><a class="card" href="https://turing.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/turing.webp?v=e1ad5064" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/turing.webp?v=e1ad5064" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Turing</b><span class="blurb">Samantha: a small, private AI that lives on your Mac</span></a><a class="get" href="https://github.com/nulljosh/turing" aria-label="Turing on GitHub">GitHub</a></li>
 <li><a class="card" href="https://jmux.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/jmux.webp?v=d3f841e5" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/jmux.webp?v=d3f841e5" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Jmux</b><span class="blurb">A terminal with vertical tabs, for coding agents</span></a></li>
-<li><a class="card" href="https://epiphany.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/epiphany.webp?v=07343c8c" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/epiphany.webp?v=07343c8c" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Epiphany</b><span class="blurb">Finance dashboard</span></a><a class="get" href="https://apps.apple.com/app/id6779522175" aria-label="Epiphany on the App Store">App Store</a></li>
-<li><a class="card" href="https://talli.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/talli.webp?v=5fa45b1a" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/talli.webp?v=5fa45b1a" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Talli</b><span class="blurb">When your BC assistance cheque lands, and how much</span></a><a class="get" href="https://apps.apple.com/app/id6782366555" aria-label="Talli on the App Store">App Store</a></li>
-<li><a class="card" href="https://echo.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/echo.webp?v=517b6cfa" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/echo.webp?v=517b6cfa" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Echo</b><span class="blurb">On-device speech to text for iPhone and Mac</span></a><a class="get" href="https://apps.apple.com/app/id6782604262" aria-label="Echo on the App Store">App Store</a></li>
-</ul>
-</section>
-<section class="shelf fold" id="everyday" aria-labelledby="h-everyday">
-<header class="shelf-head"><span class="num">02</span><h2 id="h-everyday">Everyday</h2><span class="count">12 projects</span></header>
-<ul class="grid" id="g-everyday">
-<li><a class="card" href="https://nimble.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/nimble.webp?v=3fd3139a" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/nimble.webp?v=3fd3139a" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Nimble</b><span class="blurb">Ask a question, get one sentence</span></a><a class="get" href="https://apps.apple.com/app/id6807858746" aria-label="Nimble on the App Store">App Store</a></li>
-<li><a class="card" href="https://mailbag.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/mailbag.webp?v=b891961a" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/mailbag.webp?v=b891961a" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Mailbag</b><span class="blurb">Inbox zero, one button</span></a><a class="get" href="https://apps.apple.com/app/id6811141466" aria-label="Mailbag on the App Store">App Store</a></li>
-<li><a class="card" href="https://comfrey.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/machaon.webp?v=8061540d" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/machaon.webp?v=8061540d" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Comfrey</b><span class="blurb">Track what you take, and what it does</span></a><a class="get" href="https://apps.apple.com/app/id6785764864" aria-label="Comfrey on the App Store">App Store</a></li>
-<li><a class="card" href="https://airwell.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/airwell.webp?v=d8b0e78e" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/airwell.webp?v=d8b0e78e" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Airwell</b><span class="blurb">Guided breathing</span></a><a class="get" href="https://apps.apple.com/app/id6810806058" aria-label="Airwell on the App Store">App Store</a></li>
-<li><a class="card" href="https://scrounger.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/scrounger.webp?v=49a76f1f" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/scrounger.webp?v=49a76f1f" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Scrounger</b><span class="blurb">Craigslist classifieds browser</span></a><a class="get" href="https://apps.apple.com/app/id6809031662" aria-label="Scrounger on the App Store">App Store</a></li>
-<li><a class="card" href="https://stormy.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/stormy.webp?v=0c4ef236" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/stormy.webp?v=0c4ef236" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Stormy</b><span class="blurb">The forecast, and nothing else</span></a></li>
-<li><a class="card" href="https://sighting.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/sighting.webp?v=fbde8f9b" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/sighting.webp?v=fbde8f9b" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Sighting</b><span class="blurb">Lost and found pets near you: a board, a map, printable posters and alerts</span></a><a class="get" href="https://apps.apple.com/app/id6829546358" aria-label="Sighting on the App Store">App Store</a></li>
-<li><a class="card" href="https://atlin.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/atlin.webp?v=a6374cd3" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/atlin.webp?v=a6374cd3" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Atlin</b><span class="blurb">Homes for sale and rent, anywhere</span></a><a class="get" href="https://apps.apple.com/app/id6824157219" aria-label="Atlin on the App Store">App Store</a></li>
-<li><a class="card" href="https://cartons.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/cartons.webp?v=f4669bc8" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/cartons.webp?v=f4669bc8" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Cartons</b><span class="blurb">Days until your UPS package shows up</span></a><a class="get" href="https://apps.apple.com/app/id6825115360" aria-label="Cartons on the App Store">App Store</a></li>
-<li><a class="card" href="https://tocks.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/tocks.webp?v=a6b65dce" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/tocks.webp?v=a6b65dce" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Tocks</b><span class="blurb">A clock that does what the iPhone clock does, in a browser tab</span></a><a class="get" href="https://apps.apple.com/app/id6826916379" aria-label="Tocks on the App Store">App Store</a></li>
-<li><a class="card" href="https://dream.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/dream.webp?v=0dda8ba5" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/dream.webp?v=0dda8ba5" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Dream</b><span class="blurb">Dream journal that reads each dream against your old ones</span></a></li>
-<li><a class="card" href="https://homeqi.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/homeqi.webp?v=d2cddd7c" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/homeqi.webp?v=d2cddd7c" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Homeqi</b><span class="blurb">24 questions that score your home by feng shui</span></a></li>
-</ul>
-<button class="more" type="button" aria-expanded="false" aria-controls="g-everyday" aria-label="Show all 12 in Everyday">Show all 12</button>
-</section>
-<section class="shelf fold" id="learn" aria-labelledby="h-learn">
-<header class="shelf-head"><span class="num">03</span><h2 id="h-learn">Learn</h2><span class="count">8 projects</span></header>
-<ul class="grid" id="g-learn">
-<li><a class="card" href="https://ergot.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/ergot.webp?v=35f4a082" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/ergot.webp?v=35f4a082" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Ergot</b><span class="blurb">One lab for every STEM field</span></a><a class="also" href="https://fieldbook.jaybulb.com"><img src="images/apps/fieldbook.webp?v=e4ab6685" alt="" width="32" height="32" loading="lazy" decoding="async"><span><strong>Fieldbook</strong> 89 fields with check questions</span></a></li>
-<li><a class="card" href="https://kernel.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/kernel.webp?v=5ed85a9d" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/kernel.webp?v=5ed85a9d" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Kernel</b><span class="blurb">Reads your PDF or EPUB to you, word for word</span></a><a class="get" href="https://apps.apple.com/app/id6792376485" aria-label="Kernel on the App Store">App Store</a></li>
-<li><a class="card" href="https://elah.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/elah.webp?v=9747754e" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/elah.webp?v=9747754e" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Elah</b><span class="blurb">Nine public domain Bibles, offline, on iPhone, iPad and Mac</span></a><a class="get" href="https://apps.apple.com/app/id6829146794" aria-label="Elah on the App Store">App Store</a></li>
-<li><a class="card" href="https://patois.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/patois.webp?v=749c3116" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/patois.webp?v=749c3116" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Patois</b><span class="blurb">Learn anything: languages, code, math</span></a><a class="get" href="https://apps.apple.com/app/id6783501611" aria-label="Patois on the App Store">App Store</a></li>
-<li><a class="card" href="https://bugle.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/bugle.webp?v=ced62d2c" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/bugle.webp?v=ced62d2c" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Bugle</b><span class="blurb">News, blogs and podcasts in one timeline</span></a><a class="get" href="https://apps.apple.com/app/id6787759999" aria-label="Bugle on the App Store">App Store</a></li>
-<li><a class="card" href="https://eponym.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/eponym.webp?v=267b6c40" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/eponym.webp?v=267b6c40" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Eponym</b><span class="blurb">Dictionary that shows where words come from</span></a><a class="get" href="https://apps.apple.com/app/id6794988021" aria-label="Eponym on the App Store">App Store</a></li>
-<li><a class="card" href="https://costanza.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/costanza.webp?v=7a6418df" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/costanza.webp?v=7a6418df" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Costanza</b><span class="blurb">Poetry network</span></a><a class="get" href="https://apps.apple.com/app/id6829546496" aria-label="Costanza on the App Store">App Store</a></li>
-</ul>
-<button class="more" type="button" aria-expanded="false" aria-controls="g-learn" aria-label="Show all 7 in Learn">Show all 7</button>
-</section>
-<section class="shelf fold" id="play" aria-labelledby="h-play">
-<header class="shelf-head"><span class="num">04</span><h2 id="h-play">Play</h2><span class="count">9 projects</span></header>
-<ul class="grid" id="g-play">
-<li><a class="card" href="https://flamingo.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/flamingo.webp?v=751872d7" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/flamingo.webp?v=751872d7" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Flamingo</b><span class="blurb">The unofficial GTA VI map: every place in Leonida and all 91 missions</span></a><a class="get" href="https://apps.apple.com/app/id6839451677" aria-label="Flamingo on the App Store">App Store</a></li>
-<li><a class="card" href="https://joshemon.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/joshemon.webp?v=ccbb9afd" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/joshemon.webp?v=ccbb9afd" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Joshemon</b><span class="blurb">A monster-collecting RPG for the Game Boy Advance, written in C</span></a></li>
-<li><a class="card" href="https://coda.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/coda.webp?v=9ed3e483" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/coda.webp?v=9ed3e483" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Coda</b><span class="blurb">Movie quote trivia game: one line, name the movie, show, game, song or book</span></a><a class="get" href="https://apps.apple.com/app/id6804394619" aria-label="Coda on the App Store">App Store</a></li>
-<li><a class="card" href="https://toroid.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/toroid.webp?v=19f087ef" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/toroid.webp?v=19f087ef" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Toroid</b><span class="blurb">Conway&#x27;s Game of Life, a pattern simulator, on a wrapping grid</span></a><a class="get" href="https://apps.apple.com/app/id6806324937" aria-label="Toroid on the App Store">App Store</a></li>
-<li><a class="card" href="https://hamurapi.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/hamurapi.webp?v=f3fdd2f4" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/hamurapi.webp?v=f3fdd2f4" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Hamurapi</b><span class="blurb">Be king for ten years: the 1968 strategy game, rebuilt</span></a><a class="get" href="https://apps.apple.com/app/id6819131590" aria-label="Hamurapi on the App Store">App Store</a></li>
-<li><a class="card" href="https://mirage.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/mirage.webp?v=b08670c3" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/mirage.webp?v=b08670c3" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Mirage</b><span class="blurb">A small desert platformer that runs inside Joshua Tree, a computer built from scratch</span></a></li>
-<li><a class="card" href="https://gastown.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/gastown.webp?v=05e21843" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/gastown.webp?v=05e21843" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Gastown</b><span class="blurb">A Vancouver colony game: send a crew, build machines that run themselves, raise the Gastown Steam Clock</span></a><a class="get" href="https://apps.apple.com/app/id6782618198" aria-label="Gastown on the App Store">App Store</a></li>
-<li><a class="card" href="https://vancouvervice.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/vancouvervice.webp?v=692e8ee1" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/vancouvervice.webp?v=692e8ee1" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Vancouver Vice</b><span class="blurb">A GTA-style crime game in the real Vancouver</span></a></li>
-<li><a class="card" href="https://dusk.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/dusk.webp?v=1580f398" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/dusk.webp?v=1580f398" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Dusk</b><span class="blurb">A pixel survivors game: last ten minutes, then kill the Warden. Plays in your browser</span></a><a class="get" href="https://github.com/nulljosh/dusk" aria-label="Dusk on GitHub">GitHub</a></li>
-</ul>
-<button class="more" type="button" aria-expanded="false" aria-controls="g-play" aria-label="Show all 9 in Play">Show all 9</button>
-</section>
-<section class="shelf fold" id="tools" aria-labelledby="h-tools">
-<header class="shelf-head"><span class="num">05</span><h2 id="h-tools">Tools</h2><span class="count">12 projects</span></header>
-<ul class="grid" id="g-tools">
-<li><a class="card" href="https://trippy.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/trippy.webp?v=1e5a00de" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/trippy.webp?v=1e5a00de" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Trippy</b><span class="blurb">Fixes your open GitHub issues</span></a></li>
-<li><a class="card" href="https://duke.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/duke.webp?v=ca8b868f" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/duke.webp?v=ca8b868f" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Duke</b><span class="blurb">Duke plays while you sleep: Duolingo, Factorio, Game Dev Tycoon and FEZ on autopilot</span></a></li>
-<li><a class="card" href="https://plain.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/plain.webp?v=706876da" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/plain.webp?v=706876da" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Plain</b><span class="blurb">Plain text editor</span></a><a class="get" href="https://apps.apple.com/app/id6809841903" aria-label="Plain on the App Store">App Store</a></li>
-<li><a class="card" href="https://plank.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/plank.webp?v=73fa92c0" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/plank.webp?v=73fa92c0" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Plank</b><span class="blurb">A compiled language you can read in an evening</span></a><a class="get" href="https://github.com/nulljosh/plank" aria-label="Plank on GitHub">GitHub</a></li>
+<li><a class="card" href="https://plank.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/plank.webp?v=9689231b" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/plank.webp?v=9689231b" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Plank</b><span class="blurb">A compiled language you can read in an evening</span></a><a class="get" href="https://github.com/nulljosh/plank" aria-label="Plank on GitHub">GitHub</a></li>
 <li><a class="card" href="https://pith.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/pith.svg?v=888af52f" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/pith.svg?v=888af52f" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Pith</b><span class="blurb">Makes files smaller than gzip, bzip2 and xz, with nothing lost</span></a><a class="get" href="https://github.com/nulljosh/pith" aria-label="Pith on GitHub">GitHub</a></li>
-<li><a class="card" href="https://keyrate.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/keyrate.webp?v=fee65785" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/keyrate.webp?v=fee65785" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Keyrate</b><span class="blurb">Typing test</span></a><a class="get" href="https://apps.apple.com/app/id6830043245" aria-label="Keyrate on the App Store">App Store</a></li>
-<li><a class="card" href="https://blackcomb.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/blackcomb.webp?v=8929c1eb" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/blackcomb.webp?v=8929c1eb" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Blackcomb</b><span class="blurb">A small WebKit browser</span></a><a class="get" href="https://apps.apple.com/app/id6809355192" aria-label="Blackcomb on the App Store">App Store</a></li>
-<li><a class="card" href="https://davey.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/davey.webp?v=aa621481" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/davey.webp?v=aa621481" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Davey</b><span class="blurb">Describe a screen and it takes shape</span></a><a class="get" href="https://apps.apple.com/app/id6794988951" aria-label="Davey on the App Store">App Store</a></li>
-<li><a class="card" href="https://pan.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/pan.webp?v=e8211902" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/pan.webp?v=e8211902" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Pan</b><span class="blurb">Graphing calculator</span></a><a class="get" href="https://apps.apple.com/app/id6794988370" aria-label="Pan on the App Store">App Store</a><a class="also" href="https://numen.jaybulb.com"><img src="images/apps/numen.webp?v=dd86af08" alt="" width="32" height="32" loading="lazy" decoding="async"><span><strong>Numen</strong> Free-form calculator</span></a></li>
-<li><a class="card" href="https://tether.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/tether.webp?v=d4d02e32" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/tether.webp?v=d4d02e32" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Tether</b><span class="blurb">Your mouse, back in a second</span></a></li>
-<li><a class="card" href="https://grouse.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/grouse.webp?v=71f8e151" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/grouse.webp?v=71f8e151" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Grouse</b><span class="blurb">Learn to break in on your own machine</span></a></li>
-</ul>
-<button class="more" type="button" aria-expanded="false" aria-controls="g-tools" aria-label="Show all 11 in Tools">Show all 11</button>
-</section>
-<section class="shelf fold" id="work-and-life" aria-labelledby="h-work-and-life">
-<header class="shelf-head"><span class="num">06</span><h2 id="h-work-and-life">Work and life</h2><span class="count">9 projects</span></header>
-<ul class="grid" id="g-work-and-life">
+<li><a class="card" href="https://ergot.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/ergot.webp?v=35f4a082" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/ergot.webp?v=35f4a082" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Ergot</b><span class="blurb">One lab for every STEM field</span></a></li>
+<li><a class="card" href="https://trippy.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/trippy.webp?v=1e5a00de" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/trippy.webp?v=1e5a00de" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Trippy</b><span class="blurb">Fixes your open GitHub issues</span></a></li>
+<li><a class="card" href="https://davey.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/davey.webp?v=2802cb4a" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/davey.webp?v=2802cb4a" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Davey</b><span class="blurb">Describe a screen and it takes shape</span></a><a class="get" href="https://apps.apple.com/app/id6794988951" aria-label="Davey on the App Store">App Store</a></li>
+<li><a class="card" href="https://pan.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/pan.webp?v=e8211902" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/pan.webp?v=e8211902" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Pan</b><span class="blurb">Graphing calculator</span></a><a class="get" href="https://apps.apple.com/app/id6794988370" aria-label="Pan on the App Store">App Store</a></li>
+<li><a class="card" href="https://plain.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/plain.webp?v=706876da" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/plain.webp?v=706876da" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Plain</b><span class="blurb">Plain text editor</span></a><a class="get" href="https://apps.apple.com/app/id6809841903" aria-label="Plain on the App Store">App Store</a></li>
+<li><a class="card" href="https://stormy.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/stormy.webp?v=0c4ef236" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/stormy.webp?v=0c4ef236" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Stormy</b><span class="blurb">The forecast, and nothing else</span></a></li>
 <li><a class="card" href="https://secretary.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/secretary.webp?v=6c13b1ac" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/secretary.webp?v=6c13b1ac" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Secretary</b><span class="blurb">A phone number that answers for you</span></a></li>
-<li><a class="card" href="https://temida.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/temida.webp?v=bdedbb75" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/temida.webp?v=bdedbb75" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Temida</b><span class="blurb">Litigation planner</span></a><a class="get" href="https://apps.apple.com/app/id6787857503" aria-label="Temida on the App Store">App Store</a></li>
-<li><a class="card" href="https://ringtails.jaybulb.com"><span class="tile"><img class="glow" src="icon.svg?v=cd3fa92e" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="icon.svg?v=cd3fa92e" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Ringtails</b><span class="blurb">A party game for 1 to 8 players, as raccoons in somebody else&#x27;s house</span></a></li>
-<li><a class="card" href="https://melete.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/melete.webp?v=a019eb26" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/melete.webp?v=a019eb26" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Melete</b><span class="blurb">Startup ideas, voted by the crowd</span></a><a class="get" href="https://apps.apple.com/app/id6785162492" aria-label="Melete on the App Store">App Store</a></li>
-<li><a class="card" href="https://things.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/things.svg?v=cd3fa92e" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/things.svg?v=cd3fa92e" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Things</b><span class="blurb">Everything I use, one list</span></a></li>
-<li><a class="card" href="https://plan.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/plan.svg?v=e86408fa" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/plan.svg?v=e86408fa" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Plan</b><span class="blurb">My next ten years on one page: LECSS, KPU, SFU, UBC</span></a></li>
-<li><a class="card" href="https://doorstock.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/doorstock.webp?v=2a9aae52" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/doorstock.webp?v=2a9aae52" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Doorstock</b><span class="blurb">Garage door inventory &amp; jobs</span></a><a class="get" href="https://apps.apple.com/app/id6791106082" aria-label="Doorstock on the App Store">App Store</a><a class="also" href="https://bcgd.jaybulb.com"><img src="images/apps/bcgd.webp?v=80f611e1" alt="" width="32" height="32" loading="lazy" decoding="async"><span><strong>BC Garage Doors</strong> Garage door repair in Langley, BC</span></a></li>
-<li><a class="card" href="https://hormuz.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/hormuz.webp?v=4320b2cd" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/hormuz.webp?v=4320b2cd" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Hormuz</b><span class="blurb">Is the Strait of Hormuz open? Ship counts and oil prices</span></a></li>
+<li><a class="card" href="https://bcgd.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/bcgd.webp?v=80f611e1" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/bcgd.webp?v=80f611e1" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>BC Garage Doors</b><span class="blurb">Garage door repair in Langley, BC</span></a></li>
+<li><a class="card" href="https://flamingo.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/flamingo.webp?v=751872d7" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/flamingo.webp?v=751872d7" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Flamingo</b><span class="blurb">The unofficial GTA VI map: every place in Leonida and all 91 missions</span></a><a class="get" href="https://apps.apple.com/app/id6839451677" aria-label="Flamingo on the App Store">App Store</a></li>
 </ul>
-<button class="more" type="button" aria-expanded="false" aria-controls="g-work-and-life" aria-label="Show all 8 in Work and life">Show all 8</button>
+</section>
+<section class="shelf" id="games" aria-labelledby="h-games">
+<header class="shelf-head"><span class="num">03</span><h2 id="h-games">Games</h2><span class="count">11 projects</span></header>
+<ul class="grid" id="g-games">
+<li><a class="card" href="https://crimecouver.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/crimecouver.webp?v=c84aadcd" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/crimecouver.webp?v=c84aadcd" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Crimecouver</b><span class="blurb">Welcome to Vancouver. Don’t get caught</span></a></li>
+<li><a class="card" href="https://ringtails.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/ringtails.svg?v=e8147009" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/ringtails.svg?v=e8147009" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Ringtails</b><span class="blurb">A party game for 1 to 8 players, as raccoons in somebody else’s house</span></a></li>
+<li><a class="card" href="https://hohohorde.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/hohohorde.webp?v=02e35267" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/hohohorde.webp?v=02e35267" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Ho Ho Horde</b><span class="blurb">Light twelve houses before midnight</span></a><a class="get" href="https://apps.apple.com/app/id6852204255" aria-label="Ho Ho Horde on the App Store">App Store</a></li>
+<li><a class="card" href="https://lanternjack.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/lanternjack.webp?v=e8895110" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/lanternjack.webp?v=e8895110" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Lantern Jack</b><span class="blurb">Survive ten minutes, then kill the Warden</span></a></li>
+<li><a class="card" href="https://bedtime.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/bedtime.webp?v=a5368272" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/bedtime.webp?v=a5368272" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Bedtime</b><span class="blurb">Three kids, two dogs and a moon costume. You are Mom</span></a></li>
+<li><a class="card" href="https://joshemon.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/joshemon.webp?v=ccbb9afd" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/joshemon.webp?v=ccbb9afd" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Joshemon</b><span class="blurb">A monster-collecting RPG for the Game Boy Advance, written in C</span></a></li>
+<li><a class="card" href="https://gastown.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/gastown.webp?v=8435f144" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/gastown.webp?v=8435f144" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Gastown</b><span class="blurb">A Vancouver colony game: send a crew, build machines that run themselves, raise the Gastown Steam Clock</span></a><a class="get" href="https://apps.apple.com/app/id6782618198" aria-label="Gastown on the App Store">App Store</a></li>
+<li><a class="card" href="https://hamurapi.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/hamurapi.webp?v=f3fdd2f4" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/hamurapi.webp?v=f3fdd2f4" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Hamurapi</b><span class="blurb">Be king for ten years: the 1968 strategy game, rebuilt</span></a><a class="get" href="https://apps.apple.com/app/id6819131590" aria-label="Hamurapi on the App Store">App Store</a></li>
+<li><a class="card" href="https://coda.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/coda.webp?v=9ed3e483" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/coda.webp?v=9ed3e483" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Coda</b><span class="blurb">Movie quote trivia game: one line, name the movie, show, game, song or book</span></a><a class="get" href="https://apps.apple.com/app/id6804394619" aria-label="Coda on the App Store">App Store</a></li>
+<li><a class="card" href="https://mirage.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/mirage.webp?v=b08670c3" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/mirage.webp?v=b08670c3" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Mirage</b><span class="blurb">A small desert platformer that runs inside Joshua Tree, a computer built from scratch</span></a></li>
+<li><a class="card" href="https://toroid.jaybulb.com"><span class="tile"><img class="glow" src="images/apps/toroid.webp?v=19f087ef" alt="" width="96" height="96" loading="lazy" decoding="async"><img class="icon" src="images/apps/toroid.webp?v=19f087ef" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>Toroid</b><span class="blurb">Conway&#x27;s Game of Life, a pattern simulator, on a wrapping grid</span></a><a class="get" href="https://apps.apple.com/app/id6806324937" aria-label="Toroid on the App Store">App Store</a></li>
+</ul>
 </section>
 </main>
 
-<section class="cadence" id="cadence" aria-labelledby="h-cadence">
-  <h2 id="h-cadence">Cadence</h2>
-  <p id="cad-line">Commits across every repo, past year.</p>
-  <div id="cad-scroll"><div id="cad-grid" role="img" aria-label="Commit heatmap, past year"></div></div>
-  <p id="cad-repos"></p>
+<section class="cadence" id="cadence" aria-label="Days worked, past year">
+  <div id="cad-scroll"><div id="cad-grid" role="img" aria-label="Days worked, past year"></div></div>
 </section>
 
 <footer class="foot">
@@ -356,13 +295,6 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
       if (on) a.parentElement.scrollTo({ left: a.offsetLeft - 24, behavior: still ? 'auto' : 'smooth' }); });
   }), { rootMargin: '-45% 0px -50% 0px' });
   shelves.forEach(s => spy.observe(s));
-  const facts = document.querySelector('.facts');
-  if (!still) new IntersectionObserver((es, o) => es.forEach(e => {
-    if (!e.isIntersecting) return; o.disconnect();
-    facts.querySelectorAll('b[data-n]').forEach(b => { const n = +b.dataset.n, t0 = performance.now();
-      const f = t => { const k = Math.min(1, (t - t0) / 900); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))).toLocaleString(); if (k < 1) requestAnimationFrame(f); };
-      b.textContent = 0; requestAnimationFrame(f); });
-  }), { threshold: .4 }).observe(facts);
 })();
 
 // Find: type to narrow every shelf at once; "/" jumps to the box, Escape clears it.
@@ -378,25 +310,19 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
     document.documentElement.classList.toggle('finding', words.length > 0);
   };
   q.addEventListener('input', run);
-  document.querySelectorAll('.more').forEach(b => { const all = b.textContent, label = b.getAttribute('aria-label');
-    b.addEventListener('click', () => { const s = b.closest('.shelf'), open = s.classList.toggle('open');
-      b.textContent = open ? 'Show fewer' : all; b.setAttribute('aria-expanded', open); open ? b.removeAttribute('aria-label') : b.setAttribute('aria-label', label);
-      if (!open) s.scrollIntoView({ block: 'start' }); }); });
   q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; run(); q.blur(); } });
   addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q && !e.metaKey && !e.ctrlKey) { e.preventDefault(); q.focus({ preventScroll: true }); q.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
 })();
 
 // Cadence: cadence/data.json is baked on each deploy (scripts/cadence/build.mjs), so there is no live API.
-fetch('cadence/data.json').then(r => r.json()).then(({ stats, heatmap }) => {
+fetch('cadence/data.json').then(r => r.json()).then(({ heatmap }) => {
   const g = document.getElementById('cad-grid'), max = Math.max(1, ...Object.values(heatmap)), d = new Date();
   d.setUTCDate(d.getUTCDate() - 364 - d.getUTCDay());
   for (let i = 0; i < 371; i++, d.setUTCDate(d.getUTCDate() + 1)) {
     const k = d.toISOString().slice(0, 10), n = heatmap[k] || 0, c = document.createElement('i');
-    if (n) c.style.opacity = .25 + .75 * Math.sqrt(n / max); c.title = k + ': ' + n; g.append(c);
+    if (n) c.style.opacity = .25 + .75 * Math.sqrt(n / max); g.append(c);
   }
   g.parentElement.scrollLeft = g.scrollWidth;
-  document.getElementById('cad-line').textContent = stats.total30.toLocaleString() + ' commits in 30 days, ' + stats.streak + '-day streak, best day ' + stats.bestDay + '.';
-  document.getElementById('cad-repos').textContent = 'Most active: ' + Object.entries(stats.perRepo || {}).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([r, n]) => r + ' ' + n).join(', ') + '.';
 }).catch(() => document.getElementById('cadence').remove());
 
 // Footer: the bulb set in dots. It swings on its cord, breathes, and its light goes out in rings; a finger or the mouse sends one too. Rests when unseen; one still frame for reduced motion.

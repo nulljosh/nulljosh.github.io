@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Jaybulb. Everything Joshua Trommel makes.</title>
-<meta name="description" content="Everything I make: {{TOTAL}} apps, games and tools by one person, plus a computer built from scratch.">
+<meta name="description" content="What I make: {{TOTAL}} apps, games and tools by one person, plus a computer built from scratch.">
 <link rel="icon" type="image/svg+xml" href="pwa/favicon.svg">
 <link rel="canonical" href="https://jaybulb.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaybulb.com/">
 <meta property="og:title" content="Jaybulb. Everything Joshua Trommel makes.">
-<meta property="og:description" content="Everything I make: {{TOTAL}} apps, games and tools by one person, plus a computer built from scratch.">
+<meta property="og:description" content="What I make: {{TOTAL}} apps, games and tools by one person, plus a computer built from scratch.">
 <meta property="og:image" content="https://jaybulb.com/pwa/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -70,7 +70,7 @@ a:focus-visible,button:focus-visible{outline:4px solid color-mix(in srgb,var(--f
 .float.d2{--k:14;opacity:.92}
 .float.d3{--k:26}
 .hero-copy{position:relative;max-width:900px}
-.label,.fact span,.count{font:500 12px/1.5 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.label,.count{font:500 12px/1.5 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
 .label{margin:0 0 16px;color:var(--sub)}
 h1{margin:0;font-size:clamp(46px,8vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:800}
 h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--bulb) 62%,var(--bulb) 92%,transparent 92%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -80,13 +80,6 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--bulb) 6
 .btn:hover{transform:translateY(-1px)}
 .btn.solid{background:var(--fg);color:var(--on-fg)}
 .btn.ghost{background:var(--glass);border:1px solid var(--line)}
-
-/* facts band */
-.facts{margin:0 12px;border-radius:var(--r);background:var(--band);color:#fff;display:grid;grid-template-columns:repeat(4,1fr)}
-.fact{padding:32px;border-right:1px solid var(--dark-line)}
-.fact:last-child{border-right:0}
-.fact b{display:block;font-size:clamp(40px,4.4vw,64px);line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--bulb)}
-.fact span{display:block;margin-top:8px;color:var(--dark-sub)}
 
 /* find: type to filter every shelf */
 .find{position:sticky;top:76px;z-index:3;display:flex;align-items:center;gap:12px;max-width:520px;margin:8px auto 0}
@@ -134,19 +127,11 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 .first .tile{height:248px}.first .icon{width:128px;height:128px}
 .first .grid b{font-size:22px;line-height:28px;margin-top:16px}.first .blurb{font-size:17px;line-height:24px}
 
-/* a long shelf opens on its first four; the button, the find box or no JavaScript shows the rest */
-.more{display:none}
-.js .more{display:flex;align-items:center;height:48px;margin:32px auto 0;padding:0 24px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--fg);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s}
-.more:hover{background:var(--tile)}
-.js:not(.finding) .fold:not(.open) .grid li:nth-child(n+5),.finding .more{display:none}
-
-/* cadence: a year of commits */
-.cadence{margin:48px 12px 0;border-radius:var(--r);background:var(--band);color:#fff;padding:48px}
-.cadence h2{margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1;font-weight:700}
-.cadence p{margin:8px 0 0;color:var(--dark-sub);font-size:15px}
-#cad-scroll{overflow-x:auto;scrollbar-width:none;margin:32px 0 16px}#cad-scroll::-webkit-scrollbar{display:none}
+/* cadence: a year of days, blocks only */
+.cadence{max-width:1120px;margin:64px auto 0;padding:0 24px}
+#cad-scroll{overflow-x:auto;scrollbar-width:none}#cad-scroll::-webkit-scrollbar{display:none}
 #cad-grid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;min-width:680px}
-#cad-grid i{aspect-ratio:1;border-radius:25%;background:var(--dark-line)}
+#cad-grid i{aspect-ratio:1;border-radius:25%;background:var(--line)}
 #cad-grid i[style]{background:var(--bulb)}
 
 /* footer */
@@ -165,16 +150,17 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
   .nav nav::-webkit-scrollbar{display:none}.brand span{display:none}.brand{margin-right:2px}}
 @media (max-width:760px){
   .brand,.nav nav a,.pill{height:44px}
-  .facts{grid-template-columns:repeat(2,1fr)}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--dark-line)}.fact{padding:24px 20px}
   .float{width:calc(var(--w) * .6)}.float.mid{display:none}
   .hero{padding:208px 20px 152px;min-height:0}h1{font-size:9.8vw}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{height:140px}.tile .icon{width:80px;height:80px}
   .first .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.first .tile{height:160px}.first .icon{width:96px;height:96px}
   .first .grid b{font-size:17px;line-height:24px;margin-top:12px}.first .blurb{font-size:15px;line-height:20px}
-  .cadence{padding:32px 24px}
   .foot{grid-template-columns:1fr;padding:32px 24px 24px}.foot canvas{height:300px}.foot.dots{padding-bottom:316px}.foot nav{justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .grid li{opacity:1;transform:none}.float{transform:translate(-50%,-50%) rotate(var(--r));animation:none}*{transition:none!important}}
+.foot nav{flex-wrap:nowrap}
+#app-store .grid,#projects .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:900px){.foot nav{flex-wrap:wrap}#app-store .grid,#projects .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -185,7 +171,7 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
   </div>
   <div class="hero-copy">
     <p class="label">Jaybulb, by Joshua Trommel</p>
-    <h1>Everything I make.<br><em>On one page.</em></h1>
+    <h1>What I make.<br><em>On one page.</em></h1>
     <p class="lead">{{TOTAL}} apps, games and tools by one person in Vancouver, BC, including a programming language and a computer built from scratch.</p>
     <div class="cta">
       <a class="btn solid" href="#apps">See the projects</a>
@@ -194,12 +180,6 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
   </div>
 </section>
 
-<section class="facts" aria-label="In numbers">
-  <div class="fact"><b data-n="{{TOTAL}}">{{TOTAL}}</b><span>projects</span></div>
-  <div class="fact"><b data-n="{{STORE}}">{{STORE}}</b><span>on the App Store</span></div>
-  <div class="fact"><b data-n="{{COMMITS}}">{{COMMITS_TEXT}}</b><span>commits in the past year</span></div>
-  <div class="fact"><b>1</b><span>person</span></div>
-</section>
 
 <main id="apps">
 <div class="find" role="search"><label><input id="q" type="search" placeholder="Find a project" aria-label="Find a project" autocomplete="off" spellcheck="false"><kbd>/</kbd></label></div>
@@ -207,11 +187,8 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 {{LIST}}
 </main>
 
-<section class="cadence" id="cadence" aria-labelledby="h-cadence">
-  <h2 id="h-cadence">Cadence</h2>
-  <p id="cad-line">Commits across every repo, past year.</p>
-  <div id="cad-scroll"><div id="cad-grid" role="img" aria-label="Commit heatmap, past year"></div></div>
-  <p id="cad-repos"></p>
+<section class="cadence" id="cadence" aria-label="Days worked, past year">
+  <div id="cad-scroll"><div id="cad-grid" role="img" aria-label="Days worked, past year"></div></div>
 </section>
 
 <footer class="foot">
@@ -257,13 +234,6 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
       if (on) a.parentElement.scrollTo({ left: a.offsetLeft - 24, behavior: still ? 'auto' : 'smooth' }); });
   }), { rootMargin: '-45% 0px -50% 0px' });
   shelves.forEach(s => spy.observe(s));
-  const facts = document.querySelector('.facts');
-  if (!still) new IntersectionObserver((es, o) => es.forEach(e => {
-    if (!e.isIntersecting) return; o.disconnect();
-    facts.querySelectorAll('b[data-n]').forEach(b => { const n = +b.dataset.n, t0 = performance.now();
-      const f = t => { const k = Math.min(1, (t - t0) / 900); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))).toLocaleString(); if (k < 1) requestAnimationFrame(f); };
-      b.textContent = 0; requestAnimationFrame(f); });
-  }), { threshold: .4 }).observe(facts);
 })();
 
 // Find: type to narrow every shelf at once; "/" jumps to the box, Escape clears it.
@@ -279,25 +249,19 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
     document.documentElement.classList.toggle('finding', words.length > 0);
   };
   q.addEventListener('input', run);
-  document.querySelectorAll('.more').forEach(b => { const all = b.textContent, label = b.getAttribute('aria-label');
-    b.addEventListener('click', () => { const s = b.closest('.shelf'), open = s.classList.toggle('open');
-      b.textContent = open ? 'Show fewer' : all; b.setAttribute('aria-expanded', open); open ? b.removeAttribute('aria-label') : b.setAttribute('aria-label', label);
-      if (!open) s.scrollIntoView({ block: 'start' }); }); });
   q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; run(); q.blur(); } });
   addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q && !e.metaKey && !e.ctrlKey) { e.preventDefault(); q.focus({ preventScroll: true }); q.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
 })();
 
 // Cadence: cadence/data.json is baked on each deploy (scripts/cadence/build.mjs), so there is no live API.
-fetch('cadence/data.json').then(r => r.json()).then(({ stats, heatmap }) => {
+fetch('cadence/data.json').then(r => r.json()).then(({ heatmap }) => {
   const g = document.getElementById('cad-grid'), max = Math.max(1, ...Object.values(heatmap)), d = new Date();
   d.setUTCDate(d.getUTCDate() - 364 - d.getUTCDay());
   for (let i = 0; i < 371; i++, d.setUTCDate(d.getUTCDate() + 1)) {
     const k = d.toISOString().slice(0, 10), n = heatmap[k] || 0, c = document.createElement('i');
-    if (n) c.style.opacity = .25 + .75 * Math.sqrt(n / max); c.title = k + ': ' + n; g.append(c);
+    if (n) c.style.opacity = .25 + .75 * Math.sqrt(n / max); g.append(c);
   }
   g.parentElement.scrollLeft = g.scrollWidth;
-  document.getElementById('cad-line').textContent = stats.total30.toLocaleString() + ' commits in 30 days, ' + stats.streak + '-day streak, best day ' + stats.bestDay + '.';
-  document.getElementById('cad-repos').textContent = 'Most active: ' + Object.entries(stats.perRepo || {}).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([r, n]) => r + ' ' + n).join(', ') + '.';
 }).catch(() => document.getElementById('cadence').remove());
 
 // Footer: the bulb set in dots. It swings on its cord, breathes, and its light goes out in rings; a finger or the mouse sends one too. Rests when unseen; one still frame for reduced motion.
