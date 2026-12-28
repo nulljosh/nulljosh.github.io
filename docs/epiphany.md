@@ -125,7 +125,7 @@ Epiphany is a personal intelligence dashboard for your money, location, and mark
 
 ## Android, Windows and Linux
 
-`kmp/` is one Kotlin app for all three, and it does not match the web. It has email sign-in, holdings and account balances (read only), brokerage connect and disconnect, the Fear & Greed score and the S&P 500 list. It has no map, live prices, charts, signals, alerts, people, Autopilot or Pro purchase. The "native release" workflow builds it, on demand or on a `native-v*` tag.
+`kmp/` is one Kotlin app for all three, and it does not match the web. It has email sign-in, holdings and account balances (read only), brokerage connect and disconnect, the Fear & Greed score and the S&P 500 list. Pressing a company in that list shows its past year as a line chart with the web's Long, Hold or Short signal (`Indicators.kt`, which mirrors `signal()` in `src/utils/indicators.js`). It has no map, live prices, other chart types or ranges, alerts, people, Autopilot or Pro purchase. The "native release" workflow builds it, on demand or on a `native-v*` tag.
 
 ## CLI
 
@@ -215,6 +215,7 @@ Epiphany is a personal intelligence dashboard for your money, location, and mark
 |---|---|
 | `scripts/check-no-teal-purple.py` | Linter: scans CSS/JS for hardcoded teal/purple colors (design system violation). Part of pre-commit check |
 | `scripts/e2e-upgrade.mjs` | End-to-end test: simulates user upgrading from free to paid tier |
+| `scripts/landing-shots.mjs` | Retakes the light and dark landing page pictures from the live site with a sample user. `npm run shots` runs it |
 | `scripts/kv-portfolio-edit.sh` | Manual KV editing for admin. Fetch, edit, push portfolio JSON |
 | `scripts/rotate-keys.sh` | Walks through rotating the Stripe, spark-api and Upstash secrets. Not automated; manual run only |
 | `scripts/sync-version-badges.js` + `scripts/sync-version.sh` | Keep README version badge, package.json, and CLAUDE.md in sync |
