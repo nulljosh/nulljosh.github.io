@@ -34,10 +34,24 @@ def repo_icon(item):
     repo = REPOS.get(m.group(1), m.group(1))
     return get(f'https://raw.githubusercontent.com/nulljosh/{repo}/HEAD/{PATHS.get(repo, "brand/icon-1024.png")}')
 
+def margin(png):
+    """The box around the solid part of a PNG, as cwebp -crop arguments. Mac icons carry a blank margin that makes them look small."""
+    w, h = int.from_bytes(png[16:20], 'big'), int.from_bytes(png[20:24], 'big')
+    with tempfile.NamedTemporaryFile() as f, tempfile.NamedTemporaryFile() as g:
+        f.write(png); f.flush()
+        subprocess.run(['cwebp', '-quiet', '-resize', '320', '320', f.name, '-o', g.name], check=True)
+        px = subprocess.run(['dwebp', '-quiet', g.name, '-pam', '-o', '-'], capture_output=True, check=True).stdout[-320 * 320 * 4:]
+    solid = [i // 4 for i in range(3, len(px), 4) if px[i] > 200]
+    pad = min(min(i % 320 for i in solid), min(solid) // 320, 319 - max(i % 320 for i in solid), 319 - max(solid) // 320)
+    if pad < 8 or w != h: return []
+    cut = round(pad * w / 320)
+    return ['-crop', str(cut), str(cut), str(w - 2 * cut), str(h - 2 * cut)]
+
 def draw(data, dest):
     with tempfile.NamedTemporaryFile() as f:
         f.write(data); f.flush()
-        subprocess.run(['cwebp', '-quiet', '-resize', '320', '320', '-q', '90', f.name, '-o', dest], check=True)
+        crop = margin(data) if data[:4] == b'\x89PNG' else []
+        subprocess.run(['cwebp', '-quiet', *crop, '-resize', '320', '320', '-q', '90', f.name, '-o', dest], check=True)
 
 def main():
     shelves = json.load(open(at('projects.json')))
