@@ -9,12 +9,9 @@
 <link rel="canonical" href="https://jaybulb.com/docs">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="tokens.css?v=20260911">
-<link rel="stylesheet" href="tokens-lovefrom.css?v=20260913">
-<script>
-const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;
-</script>
 <style>
+:root{color-scheme:light dark;--color-bg:#fff;--color-text:#1d1d1f;--color-secondary:#6e6e73;--color-hairline:#e5e5ea;--color-underline:#c7c7cc;--color-underline-hover:#1d1d1f;--color-code-bg:#f5f5f7;--font-body:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--tracking:-.01em;}
+@media (prefers-color-scheme:dark){:root{--color-bg:#000;--color-text:#f5f5f7;--color-secondary:#a1a1a6;--color-hairline:#2c2c2e;--color-underline:#48484a;--color-underline-hover:#f5f5f7;--color-code-bg:#1c1c1e;}}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:var(--font-body);letter-spacing:var(--tracking);font-size:.9375rem;line-height:1.7;background:var(--color-bg);color:var(--color-text);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 a{color:inherit;text-decoration-color:var(--color-underline);text-underline-offset:3px;}
@@ -64,20 +61,34 @@ article ul.list{list-style:none;padding:0;columns:9rem;}
 const nav = document.querySelector('nav'), doc = document.getElementById('doc');
 let repos = [], intro = doc.innerHTML;
 const base = 'https://raw.githubusercontent.com/nulljosh/nulljosh.github.io/main/docs/';
+const label = {};
+// GitHub has the newest copy; the deployed one covers a slow or refused request
+const get = f => {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 2500);
+  return fetch(base + f, { signal: c.signal }).then(r => { clearTimeout(t); return r.ok ? r : Promise.reject(); }).catch(() => fetch('docs/' + f));
+};
 async function show() {
   const r = location.hash.slice(1);
   nav.querySelectorAll('a.repo').forEach(a => a.hash === '#' + r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (!repos.includes(r)) { doc.innerHTML = intro; return; }
-  const md = await fetch(`${base}${r}.md`).then(x => x.text());
-  doc.innerHTML = DOMPurify.sanitize(marked.parse(md.replace(/^# Architecture/m, '# ' + r)));
+  const md = await get(`${r}.md`).then(x => x.text());
+  doc.innerHTML = DOMPurify.sanitize(marked.parse(md.replace(/^# Architecture/m, '# ' + label[r])));
   doc.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'table'; t.replaceWith(w); w.append(t); });
-  document.title = `${r} docs, Joshua Trommel`;
+  document.title = `${label[r]} docs, Joshua Trommel`;
   scrollTo(0, 0);
 }
-fetch(`${base}index.json`).then(x => x.json()).then(list => {
+// grouped like the home page, anything not on it goes under More
+Promise.all([get('index.json').then(x => x.json()), fetch('projects.json').then(x => x.json()).catch(() => [])]).then(([list, shelves]) => {
   repos = list;
-  nav.insertAdjacentHTML('beforeend', list.map(r => `<a class="repo" href="#${r}">${r}</a>`).join(''));
-  intro += `<ul class="list">${list.map(r => `<li><a href="#${r}">${r}</a></li>`).join('')}</ul>`;
+  const left = new Set(list);
+  const groups = shelves.map(s => [s.shelf, s.items.flatMap(it => {
+    const sub = (it.url.match(/\/\/([a-z0-9-]+)\./) || [])[1], id = sub === 'lanternjack' ? 'lantern-jack' : sub;
+    return left.delete(id) ? [[id, it.name]] : [];
+  })]);
+  groups.push(['More', [...left].map(r => [r, r[0].toUpperCase() + r.slice(1)])]);
+  groups.forEach(g => g[1].forEach(([r, n]) => label[r] = n));
+  nav.insertAdjacentHTML('beforeend', groups.flatMap(g => g[1]).map(([r, n]) => `<a class="repo" href="#${r}">${n}</a>`).join(''));
+  intro += groups.filter(g => g[1].length).map(([h, rows]) => `<h2>${h}</h2><ul class="list">${rows.map(([r, n]) => `<li><a href="#${r}">${n}</a></li>`).join('')}</ul>`).join('');
   show();
 });
 addEventListener('hashchange', show);
