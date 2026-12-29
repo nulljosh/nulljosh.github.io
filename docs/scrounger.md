@@ -84,3 +84,5 @@ Craigslist's sapi returns search results as positional arrays indexed against a 
 - **HTML bodies:** Posting bodies are HTML written by strangers. Both `CraigslistAPI.sanitize()` and `worker/decode.js`'s `sanitizeBody()` collapse to plain text (no markup rendering) before display. Deliberately not a general HTML sanitizer.
 - **AI deal reasons:** Workers AI is best-effort. A missing or misbehaving model fails silently (deal ranking alone still works). Model names rotate without much warning; `worker/addDealReasons()` logs errors to `wrangler tail`.
 - **Prompt injection:** Titles go straight into the AI prompt. Reasons are only ever attached by an id the worker sent and already knows about, so the worst a hostile title can do is waste the model's output on a useless reason.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/scrounger/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the scrounger repo.</p>

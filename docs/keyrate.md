@@ -41,3 +41,5 @@ The page starts with the 1,000 English words. Picking the 5k list or another lan
 ## Word lists
 
 Counted for Keyrate from public domain novels on Project Gutenberg, never copied from another typing app. Every book weighs the same, a word has to turn up in several books, and names, archaic words and grim words are left out. The Gutenberg numbers are at the top of each file.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/keyrate/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the keyrate repo.</p>

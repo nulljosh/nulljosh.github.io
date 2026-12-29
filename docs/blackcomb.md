@@ -37,3 +37,5 @@ WebKit browser for Mac, iPhone and iPad from one xcodegen target. WebKit does th
 - One `#if` per concern: the `WebView` wrapper, Float (Mac), Pair (iOS).
 - Automation is the one network listener: loopback only, token required, no browser requests (Origin) or foreign hosts, private tabs hidden.
 - Keep `landing/privacy.html` true whenever storage changes.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/blackcomb/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the blackcomb repo.</p>

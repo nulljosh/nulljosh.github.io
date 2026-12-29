@@ -14,3 +14,5 @@ User signs in with Google/Microsoft/Apple OAuth (native uses system browser via 
 | `ios/project.yml` + `ios/Mailbag.xcodeproj` | xcodegen project definition. iOS + macOS targets (shared Swift code, different size constraints). |
 | `SKILL.md` | Claude Code skill for dev-tool alerting (Vercel/GitHub Actions/App Store Connect emails → filed to project). Separate from the app (requires Claude, not user-facing). |
 | `wrangler.toml` | Cloudflare Worker deployment, KV namespace for sessions, secrets for OAuth client IDs. |
+
+<p class="src">Source: <a href="https://github.com/nulljosh/mailbag/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the mailbag repo.</p>

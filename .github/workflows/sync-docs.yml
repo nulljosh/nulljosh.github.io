@@ -17,21 +17,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch every project's ARCHITECTURE.md
-        run: |
-          for r in $(python3 -c 'import json;print(" ".join(json.load(open("docs/index.json"))))'); do
-            # Only overwrite on a real 200, so a renamed or private repo keeps its last good copy.
-            curl -fsS --max-time 15 -o "/tmp/$r.md" \
-              "https://raw.githubusercontent.com/nulljosh/$r/main/docs/ARCHITECTURE.md" \
-              && mv "/tmp/$r.md" "docs/$r.md" \
-              || echo "skip $r"
-          done
+      - name: Rebuild docs from GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh scripts/sync-docs.sh
 
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/
+          git add -A docs/
           if git diff --staged --quiet; then
             echo "no change"
           else

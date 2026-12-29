@@ -10,7 +10,8 @@ import hashlib, json, os, re, subprocess, tempfile, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 at = lambda *p: os.path.join(ROOT, *p)
 ARTIST = 6779522177
-PATHS = {'crimecouver': 'brand/app-icon.png', 'lantern-jack': 'docs/brand/icon-1024.png', 'hohohorde': 'launch/icon-1024.png'}
+PATHS = {'crimecouver': 'brand/app-icon.png', 'lantern-jack': 'docs/brand/icon-1024.png', 'hohohorde': 'launch/icon-1024.png',
+         'jmux': 'site/brand/icon-1024.png', 'talli': 'web/icon-512.png'}
 REPOS = {'lanternjack': 'lantern-jack'}  # site name -> repo name, where they differ
 
 def get(url):

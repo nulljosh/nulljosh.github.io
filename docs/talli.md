@@ -222,3 +222,5 @@ Test suite covering scraper, parsing, date logic, payment dates, message parsing
 - No raw setInterval for API polling; use visibilityInterval() helper (pauses when tab hidden to save Worker requests).
 - Biometric unlock on iOS (LocalAuthentication framework) + Keychain fallback.
 - Stripe webhook validation (webhook signature checked before processing).
+
+<p class="src">Source: <a href="https://github.com/nulljosh/talli/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the talli repo.</p>

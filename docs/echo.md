@@ -84,3 +84,5 @@ You tap record. `AudioCapture` hands 16 kHz mono audio to `TranscriptionEngine`,
 - App icon PNGs must have no alpha, or upload fails with 90717.
 - Versions live only in `project.yml`. Never run `xcodegen generate` between a version bump and the archive.
 - A Release build fails without the bundled models. Run `scripts/fetch-tiny-model.sh` first.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/echo/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the echo repo.</p>

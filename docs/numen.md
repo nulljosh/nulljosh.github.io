@@ -73,3 +73,5 @@ None. Sheets live in `localStorage` (web) or `UserDefaults` (iOS/macOS/watchOS) 
 - **Cycles:** A node that (directly or indirectly) references itself returns NaN. The evaluator detects cycles with an in-progress set, not recursion limits.
 - **Implicit multiplication:** `2x` parses as `2 * x`, and `2(3+4)` parses as `2 * (3+4)`. The parser handles this in the term rule.
 - **Right-associative exponentiation:** `2^3^2` parses as `2^(3^2)` = 512, not `(2^3)^2` = 64. The exponent recurses through unary so `-3^2` is `-(3^2)` not `(-3)^2`.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/numen/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the numen repo.</p>

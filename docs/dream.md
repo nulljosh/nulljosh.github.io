@@ -21,7 +21,7 @@ Dream is a personal dream journal with AI interpretation. Users write or speak a
 | `web/index.html` | Main app. Text area for dream entry, "Speak" button (triggers `transcribe.js`), "Interpret" button, list of saved dreams, export/import buttons, delete button (two-step confirmation). A live region `#status` announces interpretations and errors (moved focus for accessibility). Cmd+Ctrl+Enter saves the entry. |
 | `web/app.js` | App logic. Manages `localStorage` (load/save journal), calls `/api/interpret`, handles UI state (loading, error, success), renders the dream list and interpretations. No server sync; all state is local. |
 | `web/onboarding.js` | First-run flow. If the journal is empty, show a welcome screen with explanation and an example dream. Dismissed on first entry. |
-| `web/bg.js` | Background shader (fragment shader, kaleidoscopic fractal). Procedurally generates a breathing, slowly rotating sixfold-symmetric fractal in deep blue and amber/coral. Runs at 30fps and two-thirds resolution. Frozen (not blanked) under `prefers-reduced-motion`. Stops drawing when the tab is hidden. Falls back to solid color if WebGL is unsupported. |
+| `web/land.css` | Landing page styles shared with Sighting, Scrounger and Homeqi (copied into each). Dream's own rules are in `web/style.css`. |
 | `web/sw.js` | Service worker. Caches the app shell for offline loading (though offline mode will not work without a cached API response). |
 | CSS and design | `web/index.html` embeds or links styles. Color palette from `tokens.css` (deep blue, amber, coral). No light mode. Text never sits directly on the shader background; all text is on an opaque or frosted panel with sufficient contrast (17:1 for primary text, 10:1 for dimmed). Focus ring is visible (golden, `#ffd79a`). No gradients, no gradients, no emojis, no teal or purple. Sans-serif only (SF or Helvetica). |
 
@@ -87,3 +87,5 @@ The interpretation prompt (`interpret.js`, `SYSTEM` variable) is tuned to avoid 
 - **localStorage quota:** A typical journal of 100 dreams with interpretations is under 1MB, well within the 5-10MB typical quota. Exporting periodically is still wise.
 - **Workers AI model names rotate:** `@cf/qwen/qwen3-30b-a3b-fp8` may be deprecated in the future. If the model fails, `/api/interpret` returns a 500. The app tells the user "interpretation unavailable" instead of breaking. The Worker logs the error (not the dream text) so the model name can be updated.
 - **Audio upload limit:** `/api/transcribe` has a file size limit (typically 25MB, but check Cloudflare docs). Users should check that their audio file is reasonable size.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/labs/blob/HEAD/dream/docs/ARCHITECTURE.md">dream/docs/ARCHITECTURE.md</a> in the labs repo.</p>

@@ -81,3 +81,5 @@ copies, like the other Mac files. `find macos/Sources -type f` lists them.
   brief uses the first slot until case editing lands.
 - Old names stay on purpose: bundle id `com.nulljosh.brief`, URL scheme `litigate://`. The old Pages
   project `litigate` stays up only to 301 old hosts to temida.jaybulb.com.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/temida/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the temida repo.</p>

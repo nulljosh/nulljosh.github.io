@@ -177,3 +177,5 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 - localStorage truncates silently at 4KB per key. Dose log heatmaps compress poorly; very active users hit the ceiling. Pro sync is the workaround (pushes to KV). No on-device archiving.
 - iOS app bundle ID and URL scheme are still `dose` (not `healstack`) to avoid App Store re-linking on the 2026-07 rename from Dose.
 - Biometric correlations are statistical only. A dose-sleep correlation doesn't prove causation. insightEngine computes mean and stddev over 7/14/30-day windows; user must reason about causality themselves.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/comfrey/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the comfrey repo.</p>

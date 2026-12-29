@@ -62,10 +62,12 @@ a:focus-visible,button:focus-visible{outline:4px solid color-mix(in srgb,var(--f
 .float{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;
   transform:translate(-50%,-50%) translate(calc(var(--mx,0) * var(--k) * 1px),calc((var(--my,0) * var(--k) - var(--sy,0) * var(--k) * .06) * 1px)) rotate(var(--r));
   border-radius:23%;box-shadow:0 24px 32px -12px rgba(16,18,24,.35);will-change:transform}
-.float{animation:bob var(--t,7s) ease-in-out var(--dl,0s) infinite alternate}
+.float{animation:bob2 5s ease-in-out var(--dl,0s) infinite alternate}
 .sky.rest .float{animation-play-state:paused}
-@keyframes bob{from{translate:0 calc(var(--a,10px) * -.5);rotate:-1.2deg}to{translate:0 calc(var(--a,10px) * .5);rotate:1.2deg}}
-.float.d1{--a:6px;--t:9s}.float.d2{--a:10px;--t:7.2s}.float.d3{--a:14px;--t:6s}
+@keyframes bob1{from{translate:-3px -6px;rotate:-2deg}to{translate:3px 6px;rotate:2deg}}
+@keyframes bob2{from{translate:-5px -9px;rotate:-2deg}to{translate:5px 9px;rotate:2deg}}
+@keyframes bob3{from{translate:-6px -12px;rotate:-2deg}to{translate:6px 12px;rotate:2deg}}
+.float.d1{animation-name:bob1;animation-duration:6s}.float.d3{animation-name:bob3;animation-duration:4.2s}
 .float.d1{--k:6;opacity:.55;filter:blur(1.2px)}
 .float.d2{--k:14;opacity:.92}
 .float.d3{--k:26}

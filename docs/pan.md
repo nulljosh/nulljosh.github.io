@@ -77,3 +77,5 @@ Sliders: rows matching `/^([a-z_]\w*)\s*=\s*(-?\d+)$/` become sliders instead of
 - Slider values are lost on a page reload in the web app (browser localStorage is not used). Native apps persist to disk.
 - watchOS cannot display equations (no input method); it shows presets only.
 - Service worker cache persists even after deploy; verify new content with a hard reload.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/pan/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the pan repo.</p>

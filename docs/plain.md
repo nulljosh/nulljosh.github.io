@@ -72,3 +72,5 @@ Build: `swiftc -O -o plain ios/App/Stats.swift cli/*.swift`
 | `tools/deploy.sh` | Copies tokens, icon and screenshots in, deploys the site with wrangler. |
 | `tools/ide-demo.py` | Regenerates `landing/ide-files.js`. Run after changing README or Stats. |
 | `brand/` | `Plain.icon` (Icon Composer source), `icon.svg`, `tokens.css`, `BRAND.md`. |
+
+<p class="src">Source: <a href="https://github.com/nulljosh/plain/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the plain repo.</p>

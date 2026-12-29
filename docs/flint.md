@@ -1,6 +1,6 @@
 # Architecture
 
-Melete is an idea forum. People post ideas, vote and comment. A model writes a build spec and a plan for each idea, and a cron adds five new ideas a day on its own. The web app is plain HTML, CSS and JavaScript with no build step. The iPhone, Mac and Apple Watch apps talk to the same API. Rows live in D1 and files in KV, behind the `jaybulb-api` Worker.
+Flint is an idea forum. People post ideas, vote and comment. A model writes a build spec and a plan for each idea, and a cron adds five new ideas a day on its own. The web app is plain HTML, CSS and JavaScript with no build step. The iPhone, Mac and Apple Watch apps talk to the same API. Rows live in D1 and files in KV, behind the `jaybulb-api` Worker.
 
 ## How it runs
 
@@ -8,7 +8,7 @@ Melete is an idea forum. People post ideas, vote and comment. A model writes a b
 2. The app calls `/api/*`. One Pages Function, `functions/api/[[route]].js`, sends each path to a handler in `api/`.
 3. Handlers read and write rows through the `jaybulb-api` Worker, using `api/_lib/spark.js`. Email goes out through Resend.
 4. The AI paths run `@cf/openai/gpt-oss-120b` on Workers AI through the `AI` binding. `callGemma` in `api/ai.js` makes the call.
-5. The cron Worker in `worker/` fires every hour. At 09:00, 12:00, 15:00, 18:00 and 21:00 UTC it asks for one new idea, then asks for that idea's spec and plan. In the other hours it asks for the spec and plan of one older idea that has none.
+5. The cron Worker in `worker/` fires every hour. At 09:00, 12:00, 15:00, 18:00 and 21:00 UTC it asks for one new idea, then asks for that idea's spec and plan, then for a small working app built from it. In the other hours it asks for the spec and plan of one older idea that has none.
 
 ## Top level
 
@@ -27,7 +27,7 @@ Melete is an idea forum. People post ideas, vote and comment. A model writes a b
 | `devices.css` | Device frame styles. Copied into `dist/`, but no page loads it. Candidate for removal. |
 | `manifest.json` | PWA manifest. |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon.svg`, `icon-192.svg`, `icon-512.svg`, `mark.svg` | Icons. `scripts/make-appicon.sh` builds the app icon PNGs from `icon.svg`. |
-| `Melete.icon` | Icon Composer bundle for the app icon. |
+| `Flint.icon` | Icon Composer bundle for the app icon. |
 | `wrangler.toml` | Pages project settings. Project name `sparkjar`, output `dist`, the `AI` binding, and public variables such as `APPLE_CLIENT_ID`. Secrets are not stored here. |
 | `static/_headers` | Security headers for Pages. |
 | `package.json` | npm scripts: `test`, `build`, `dev`, `deploy`. The `name` field still reads `hikko`. |
@@ -99,7 +99,7 @@ Each file is a handler. `functions/api/[[route]].js` maps the URL to it. Every r
 
 | File | What it does |
 |---|---|
-| `worker/worker.js` | Runs every hour. At 09:00, 12:00, 15:00, 18:00 and 21:00 UTC it calls `POST /api/ai?type=generate`, then `POST /api/ai?type=enrich` for the new idea. Otherwise it calls enrich for one post without a spec. A `fetch` handler runs the job by hand, behind the same secret, and writes an idea only if today has none. |
+| `worker/worker.js` | Runs every hour. At 09:00, 12:00, 15:00, 18:00 and 21:00 UTC it calls `POST /api/ai?type=generate`, then `POST /api/ai?type=enrich` and `POST /api/ai?type=build` for the new idea. Otherwise it calls enrich for one post without a spec. A `fetch` handler runs the job by hand, behind the same secret, and writes an idea only if today has none. |
 | `worker/wrangler.jsonc` | Worker name `sparkjar-cron`. Cron `0 * * * *`. Set `SPARK_DAEMON_SECRET` on it with `wrangler secret put`. It must match the Pages value. |
 
 Older posts without a spec are filled in one an hour. `scripts/backfill-enrich.sh`, run by hand, does them all at once.
@@ -140,7 +140,7 @@ Also generated from `project.yml`. Targets macOS 14 and later.
 | `Views/ProfileView.swift` | Own profile and sign out. |
 | `Views/AuthSheet.swift` | Sign-in sheet. |
 | `API/`, `Models/` | Same client and data shapes as iPhone. |
-| `Melete.icon` | Icon Composer bundle for the Mac app. |
+| `Flint.icon` | Icon Composer bundle for the Mac app. |
 
 ## Apple Watch (`watchos/`)
 
@@ -193,3 +193,5 @@ Rows live in D1 and files live in KV, behind the `jaybulb-api` Worker. The schem
 - **Public variables**, in `wrangler.toml`: `ALLOWED_ORIGIN`, `APP_URL`, `APPLE_CLIENT_ID` (the bundle ID).
 - **Worker secret**: `SPARK_DAEMON_SECRET` on the cron Worker, the same value as on Pages.
 - **Old host**: `melete.jaybulb.com` still serves the GitHub OAuth callback. Do not retire it.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/flint/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the flint repo.</p>

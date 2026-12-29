@@ -17,7 +17,7 @@ watchOS: Mirrors iOS, simplified for the small screen. Shows chapters and assess
 | `index.html` | Single-page app: questionnaire form with layers and questions, property name input, scoring logic that tallies concerns per layer, report view. Exports `tally(answers)` to calculate final scores. Uses localStorage to persist answers per property. |
 | `sw.js` | Service worker for offline support. Caches the page, assets, and manifest with a cache-versioned key. Network-first for pages, cache-first for hashed assets. |
 | `test.mjs` | Node test: validates the scoring logic by extracting layer/question tables from `index.html`, running test cases, and asserting expected tally results. |
-| `devices.css` | Device frame CSS (iPhone, Android, Mac window). Canonical copy in portfolio repo, synced locally for landing-page demos. |
+| `land.css` | Landing page styles (nav, hero card, closing card), shared with Sighting, Scrounger and Dream (copied into each). |
 
 ## iOS
 
@@ -46,3 +46,5 @@ watchOS: Mirrors iOS, simplified for the small screen. Shows chapters and assess
 - **Web**: Deployed via `wrangler pages deploy` to Cloudflare Pages. Served at homeqi.heyitsmejosh.com (DNS alias from old fengshui.heyitsmejosh.com).
 - **iOS/watchOS**: Bundle is built via Xcode, content.md is a bundled resource. No shared source between web and native question sets; hand-port AssessmentData.swift when web questions change.
 - **Content**: `content.md` bundled on iOS/watchOS. Web questions reference chapter IDs for tying answers to reading material.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/labs/blob/HEAD/homeqi/docs/ARCHITECTURE.md">homeqi/docs/ARCHITECTURE.md</a> in the labs repo.</p>

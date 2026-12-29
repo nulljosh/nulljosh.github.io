@@ -191,3 +191,5 @@ A gamified language and skills learning app featuring 12 languages plus math, sc
 **Daily reminder is local only**: UserNotifications, no push backend. Permission is asked after the first completed lesson. Reschedules to tomorrow after every lesson (so a day with a lesson never gets nagged).
 
 **Content symlink**: `ios/Sources/Resources/content` is symlinked to `content/`, so web edits reach the app bundle automatically without a copy step.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/patois/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the patois repo.</p>

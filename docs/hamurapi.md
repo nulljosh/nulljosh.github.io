@@ -85,3 +85,5 @@ Nothing here is drawn by hand or recorded. It is all code.
 ## Checks
 
 `.github/workflows/test.yml` runs the Python self-check, a scripted terminal game, both golden numbers in Python and JavaScript, the Swift tests on a Mac runner, and a check that every file the README points at exists.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/hamurapi/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the hamurapi repo.</p>

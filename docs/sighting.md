@@ -1,6 +1,6 @@
 # Architecture
 
-Homeward is a lost and found pet board. Post lost or found pets with photos, search by location, and mark listings resolved when a pet is found. Built as a web app (Next.js on Vercel) and native iOS/macOS (SwiftUI), plus Kotlin Multiplatform (Android, desktop) and CLI (Swift). All frontends share one Supabase backend.
+Sighting is a lost and found pet board. Post lost or found pets with photos, search by location, and mark listings resolved when a pet is found. Built as a web app (Next.js on Vercel) and native iOS/macOS (SwiftUI), plus Kotlin Multiplatform (Android, desktop) and CLI (Swift). All frontends share one Supabase backend.
 
 ## How it runs
 
@@ -19,7 +19,7 @@ CLI (TUI): reads listings from Supabase PostgREST directly, outputs as cards.
 | File | What it owns |
 |---|---|
 | `app/layout.tsx` | Root layout: metadata, font imports, WebMCP registration, share button |
-| `app/page.tsx` | Landing: hero wall of recent posts (intersection observer for reveal animation), features, install |
+| `app/page.tsx` | Landing: pill nav, painted hero, live "still out there" cards from the board, screenshot tiles, closing card |
 | `app/board/page.tsx` | Listings board: filter by lost/found, search by name/location, mark resolved, link to detail |
 | `app/listing/page.tsx` | Listing detail: photo, map, full metadata (species, sex, reward, etc), contact link, mark resolved button |
 | `app/listing/edit/page.tsx` | Token-gated resolve: confirm and mark resolved, triggers email notification |
@@ -33,16 +33,16 @@ CLI (TUI): reads listings from Supabase PostgREST directly, outputs as cards.
 | `lib/OAuthButtons.tsx` | OAuth button group: Apple, Google, GitHub |
 | `lib/webmcp.tsx` | WebMCP tool registration for agents to search listings and resolve posts |
 | `app/globals.css` | Global CSS: imports portfolio tokens and Tailwind, theme variables |
-| `app/landing.css` | Landing page styles: hero wall, features cards, accent colors |
+| `app/landing.css` | Landing page styles: pill nav, hero card, live pet cards, screenshot tiles, closing card, accent colors |
 | `public/sw.js` | Service worker: network-first for pages, cache-first for hashed assets |
-| `ios/Homeward/HomewardApp.swift` | SwiftUI app entry: window group, commands (share app link) |
-| `ios/Homeward/AuthView.swift` | Auth sheet: email/password, Apple/Google OAuth (with SHA256 nonce), password reset, account deletion |
-| `ios/Homeward/ListingsView.swift` | Board: lazy list of listings, filter by type/resolved status, search, mark resolved, detail navigation |
-| `ios/Homeward/PostListingView.swift` | Post form: photo picker, pet details, submit |
-| `ios/Homeward/ListingDetailView.swift` | Detail: photo, all metadata, location badge, mark resolved button |
-| `ios/Homeward/ListingStore.swift` | Observable state: listings array, loading/error flags, per-device edit token cache (UserDefaults), Supabase API calls |
-| `ios/Homeward/Listing.swift` | Listing and NewListing structs, Codable, ListingType (lost/found), ListingStatus (active/resolved) |
-| `ios/Homeward/SupabaseClient.swift` | Supabase client singleton: anon key baked in (public by design, RLS-guarded) |
+| `ios/Sighting/SightingApp.swift` | SwiftUI app entry: window group, commands (share app link) |
+| `ios/Sighting/AuthView.swift` | Auth sheet: email/password, Apple/Google OAuth (with SHA256 nonce), password reset, account deletion |
+| `ios/Sighting/ListingsView.swift` | Board: lazy list of listings, filter by type/resolved status, search, mark resolved, detail navigation |
+| `ios/Sighting/PostListingView.swift` | Post form: photo picker, pet details, submit |
+| `ios/Sighting/ListingDetailView.swift` | Detail: photo, all metadata, location badge, mark resolved button |
+| `ios/Sighting/ListingStore.swift` | Observable state: listings array, loading/error flags, per-device edit token cache (UserDefaults), Supabase API calls |
+| `ios/Sighting/Listing.swift` | Listing and NewListing structs, Codable, ListingType (lost/found), ListingStatus (active/resolved) |
+| `ios/Sighting/SupabaseClient.swift` | Supabase client singleton: anon key baked in (public by design, RLS-guarded) |
 | `kmp/shared/src/commonMain/kotlin/com/nulljosh/homeward/Listing.kt` | Serializable Listing data model, mirrored from iOS |
 | `kmp/shared/src/commonMain/kotlin/com/nulljosh/homeward/AuthClient.kt` | Ktor HTTP client for Supabase Auth (sign-up, sign-in, token refresh) |
 | `kmp/shared/src/commonMain/kotlin/com/nulljosh/homeward/ListingsClient.kt` | Ktor HTTP client for Supabase PostgREST (read-only listings list) |
@@ -60,7 +60,7 @@ CLI (TUI): reads listings from Supabase PostgREST directly, outputs as cards.
 
 ## Auth and tokens
 
-Supabase Auth handles email/password, Apple OAuth, and Google OAuth. Users are optional: posts can be made anonymously and edited via a UUID `edit_token` link (like Craigslist). Signed-in posts set `user_id` and can be edited without the token. Edit tokens are cached per-device in iOS UserDefaults and in KMP's shared storage. Password reset links go through Supabase's email flow. Account deletion calls a shared `delete-account` Edge Function in the `spark` Supabase project (Homeward shares that project to avoid free-tier limits).
+Supabase Auth handles email/password, Apple OAuth, and Google OAuth. Users are optional: posts can be made anonymously and edited via a UUID `edit_token` link (like Craigslist). Signed-in posts set `user_id` and can be edited without the token. Edit tokens are cached per-device in iOS UserDefaults and in KMP's shared storage. Password reset links go through Supabase's email flow. Account deletion calls a shared `delete-account` Edge Function in the `spark` Supabase project (Sighting shares that project to avoid free-tier limits).
 
 ## Storage and RLS
 
@@ -77,3 +77,5 @@ Photos are uploaded to Supabase Storage and referenced by URL in the listing rec
 - The `edit_token` column is not readable from the public `listings` view; direct table access via PostgREST returns 0 rows even if you're the owner, to prevent listing owners from accidentally discovering other owners' tokens.
 - Supabase Auth sends password reset emails directly. Configure a custom email template in the dashboard to match the app's branding.
 - iOS and macOS share one target; both entitlements files are needed if signing for real devices, or a build will fail with missing Mac profiles.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/sighting/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the sighting repo.</p>

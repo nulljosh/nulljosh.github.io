@@ -269,3 +269,5 @@ Epiphany is a personal intelligence dashboard for your money, location, and mark
 - `ont:<userId>` - Ontology objects and relationships
 - `people-index:<userId>`, `people-crossref:<userId>:<personId>` - People search
 - `statement-file:<id>`, `category-rules:<userId>` - Statements
+
+<p class="src">Source: <a href="https://github.com/nulljosh/epiphany/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the epiphany repo.</p>

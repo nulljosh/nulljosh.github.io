@@ -82,3 +82,5 @@ Action, `bin/davey.js` the command line.
 - Saved work keeps old names: the `blockprint: 1` key, the `blockprint-doc` storage key and `.blockprint` files.
 - Every source file stays under about 5,000 tokens (a pre-commit hook); split by responsibility, as above.
 - Copied text never carries styling. Highlights, tracing and zoom only change how the canvas draws.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/davey/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the davey repo.</p>

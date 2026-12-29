@@ -77,3 +77,5 @@ Eponym is a dictionary with etymology. Look up a word, follow its roots back thr
 | `docs/WHITEPAPER.md`, `docs/API.md` | The data pipeline, and the HTTP, MCP and WebMCP surfaces |
 | `docs/CONTRIBUTING.md`, `docs/SECURITY.md`, `LICENSE` | Contributing, security contact, MIT |
 | `architecture.svg`, `progress.svg` | The README diagrams |
+
+<p class="src">Source: <a href="https://github.com/nulljosh/eponym/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the eponym repo.</p>

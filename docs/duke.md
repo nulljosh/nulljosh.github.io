@@ -43,3 +43,5 @@ sh deploy.sh                      # landing: copies tokens and fonts, deploys Pa
 ```
 
 The menu bar app's rebuild steps are in `CLAUDE.md`. It must be copied to `~/Applications/Duke.app`, where the LaunchAgent runs it.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/duke/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the duke repo.</p>

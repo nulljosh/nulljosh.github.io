@@ -115,3 +115,5 @@ Engine choice saved in Preferences and survives app restart. Missing API key = s
 - math parsing intentionally rejects "2+2x" with an error instead of silently interpreting "2+2" like NSExpression. This strictness is a feature, not a bug.
 - Update checking runs on launch but throttles to 24-hour intervals (stored in Preferences).
 - Query results are held in-memory; closing the app forgets them. This is intentional (no logging).
+
+<p class="src">Source: <a href="https://github.com/nulljosh/nimble/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the nimble repo.</p>

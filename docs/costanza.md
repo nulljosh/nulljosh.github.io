@@ -32,3 +32,5 @@ Auth is handled by Supabase GoTrue (email/password, Apple, Google, GitHub, X OAu
 ## Clients
 
 All platforms are stateless: query the DB, get results, render. No polling, no websockets. Pagination handled by the client (top 50 for feed). Session token persists in browser localStorage (web) or UserDefaults (iOS/macOS) or SharedPreferences (Android).
+
+<p class="src">Source: <a href="https://github.com/nulljosh/costanza/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the costanza repo.</p>

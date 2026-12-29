@@ -151,6 +151,13 @@
     "icon": "images/apps/stormy.webp"
    },
    {
+    "name": "Tocks",
+    "url": "https://tocks.jaybulb.com",
+    "blurb": "World clocks, alarms and timers",
+    "icon": "images/apps/tocks.webp",
+    "store": "6826916379"
+   },
+   {
     "name": "Secretary",
     "url": "https://secretary.jaybulb.com",
     "blurb": "A phone number that answers for you",

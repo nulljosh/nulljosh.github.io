@@ -78,3 +78,5 @@ API keys, GitHub tokens, Stripe live keys, Supabase PEMs all live in secrets onl
 - Duolingo bot requires live browser session; no API-only mode.
 - Icon generator depends on Pixelmator for SVG rendering; vector-to-raster pipeline is not pure CLI.
 - Skills that call external APIs (skill-creator eval, pdf OCR) incur per-call costs and have rate limits.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/dotfiles/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the dotfiles repo.</p>

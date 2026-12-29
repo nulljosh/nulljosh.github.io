@@ -119,3 +119,5 @@ The old Supabase project is only asked about sign-ins from app builds up to 1.2.
 ## Whole books
 
 A PDF or EPUB is opened on the device or in the browser, cleaned, and saved as one row with `{"full":"1"}` in its `notes`. That mark is what keeps it private and free to run: no share link, no recap, no search by meaning, and only the device's own voice, since one book is about ten months of the shared natural voice budget. A row holds 2 MB, so an import stops at 1.9.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/kernel/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the kernel repo.</p>

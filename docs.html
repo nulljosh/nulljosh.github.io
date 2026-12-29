@@ -22,6 +22,7 @@ a:hover{text-decoration-color:var(--color-underline-hover);}
 .wrap{max-width:62rem;margin:0 auto;padding:4rem max(1.25rem,env(safe-area-inset-left)) 6rem;display:grid;grid-template-columns:11rem minmax(0,1fr);gap:3rem;}
 nav{position:sticky;top:2rem;align-self:start;max-height:calc(100vh - 4rem);overflow-y:auto;font-size:.875rem;}
 nav .home{display:block;margin-bottom:1.25rem;color:var(--color-secondary);}
+nav .all{display:none;}
 nav a.repo{display:block;padding:.15rem 0;text-decoration:none;color:var(--color-secondary);}
 nav a.repo[aria-current]{color:var(--color-text);font-weight:600;}
 article{min-width:0;overflow-wrap:anywhere;}
@@ -45,14 +46,16 @@ article ul.list{list-style:none;padding:0;columns:9rem;}
 @media (max-width:720px){
   .wrap{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-top:2rem;}
   nav{position:static;max-height:none;display:flex;gap:.9rem;overflow-x:auto;white-space:nowrap;}
-  nav .home,nav a.repo{flex:none;margin:0;padding:.65rem 0;}
+  nav .home{flex:none;margin:0;padding:.65rem 0;}
+  nav a.repo{display:none;}
+  nav .all{display:block;}
   article td:first-child{white-space:normal;}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav aria-label="Projects"><a class="home" href="/">Joshua Trommel</a></nav>
+  <nav aria-label="Projects"><a class="home" href="/">Joshua Trommel</a><a class="home all" href="#">All docs</a></nav>
   <article id="doc"><h1>Docs</h1><p>How every project is built: what each file does and how the whole thing runs. Pick a project.</p></article>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
@@ -60,20 +63,18 @@ article ul.list{list-style:none;padding:0;columns:9rem;}
 <script>
 const nav = document.querySelector('nav'), doc = document.getElementById('doc');
 let repos = [], intro = doc.innerHTML;
+const base = 'https://raw.githubusercontent.com/nulljosh/nulljosh.github.io/main/docs/';
 async function show() {
   const r = location.hash.slice(1);
   nav.querySelectorAll('a.repo').forEach(a => a.hash === '#' + r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (!repos.includes(r)) { doc.innerHTML = intro; return; }
-  const md = await fetch(`docs/${r}.md`).then(x => x.text());
+  const md = await fetch(`${base}${r}.md`).then(x => x.text());
   doc.innerHTML = DOMPurify.sanitize(marked.parse(md.replace(/^# Architecture/m, '# ' + r)));
   doc.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'table'; t.replaceWith(w); w.append(t); });
-  const own = ["atlin", "blackcomb", "bookrank", "conveyer", "scrounge", "epiphany", "icelus", "machaon", "joshuatree", "mailbag", "melete", "nimble", "notate", "patois", "plain", "plank", "bugle", "talli", "turing", "vancouvervice", "wordroot"]; // ponytail: repos with their own GitHub repo, the rest live in labs
-  const src = own.includes(r) ? `https://github.com/nulljosh/${r}/blob/main/docs/ARCHITECTURE.md` : `https://github.com/nulljosh/labs/tree/main/${r}`;
-  doc.insertAdjacentHTML('beforeend', `<p class="src">Source: <a href="${src}">${own.includes(r) ? 'docs/ARCHITECTURE.md' : r}</a> in the ${own.includes(r) ? r : 'labs'} repo.</p>`);
   document.title = `${r} docs, Joshua Trommel`;
   scrollTo(0, 0);
 }
-fetch('docs/index.json').then(x => x.json()).then(list => {
+fetch(`${base}index.json`).then(x => x.json()).then(list => {
   repos = list;
   nav.insertAdjacentHTML('beforeend', list.map(r => `<a class="repo" href="#${r}">${r}</a>`).join(''));
   intro += `<ul class="list">${list.map(r => `<li><a href="#${r}">${r}</a></li>`).join('')}</ul>`;

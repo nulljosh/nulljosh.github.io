@@ -51,3 +51,5 @@ After that the main branch's own tests are followed for a day. When one that pas
 ## Landing page
 
 `web/index.html` is static. `web/demo.js` turns its first section into a working sample of the app: made-up issues, a sweep that runs, diffs and Merge. It sends nothing anywhere. Without scripts the headline and a picture stay. Colours and sizes come from `web/tokens.css`, shown at `/brand`.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/trippy/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the trippy repo.</p>

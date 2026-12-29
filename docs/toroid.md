@@ -83,3 +83,5 @@ Note: Toroid's KMP implementation (if created) would mirror the JavaScript and S
 - **Engine parity:** `life.js` and `ios/Conway/Life.swift` must stay perfectly synchronized. Divergence is a bug, not an improvement. Both are pinned by the same test cases in `life.test.js` and `ios/Checks/main.swift`.
 - **Wrapping on tiny boards:** On a 1x1 board, a cell is its own neighbor in all 8 directions, so it sees itself 8 times. This is correct toroidal behavior. On a 1xN board, each cell sees itself 6 times (horizontally and vertically, but not diagonally). All edge cases are handled by the modulo arithmetic, not special-cased.
 - **No persistence:** The app does not save state across sessions. Each launch starts with a blank grid or a preset. This is by design to keep the app focused and simple.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/toroid/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the toroid repo.</p>

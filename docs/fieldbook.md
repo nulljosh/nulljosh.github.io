@@ -18,3 +18,5 @@ Encyclopedia of science and math fields. One page shows every field as a card: d
 | `Package.swift` | SwiftPM manifest for iOS, macOS, watchOS, and TUI targets. |
 | `data.test.mjs` + `ui.test.mjs` | Unit tests. `data.test.mjs` verifies the data structure matches what `gen.mjs` expects. `ui.test.mjs` checks layout rendering. |
 | `wrangler.toml` | Cloudflare Worker, static asset deployment. |
+
+<p class="src">Source: <a href="https://github.com/nulljosh/labs/blob/HEAD/fieldbook/docs/ARCHITECTURE.md">fieldbook/docs/ARCHITECTURE.md</a> in the labs repo.</p>

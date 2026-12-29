@@ -55,3 +55,5 @@ Journal is a personal blog built with Jekyll and served by Cloudflare Pages at `
 - **URLs come from the filename**, not the title: `YYYY-MM-DD-slug.md` becomes `/YYYY/MM/DD/slug/`.
 - **Dates** use the `America/Vancouver` timezone.
 - **CSS changes** need the `?v=` on both links in `_layouts/default.html` bumped.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/journal/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the journal repo.</p>

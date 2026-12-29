@@ -88,3 +88,5 @@ Buildings (`BuildingModel.swift`): Shelter 10 materials, Generator 15 materials,
 **No autoplay**: colonists only act on player orders. Do not reintroduce automatic assignment, and recruits arrive idle.
 
 **Platform sync**: macOS and iOS run the same loop; only input and view setup differ. The web game must keep the same numbers as `ColonySystem`, and both bots must keep winning.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/gastown/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the gastown repo.</p>

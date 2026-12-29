@@ -8,6 +8,8 @@ Static portfolio for `jaybulb.com`. v4.1.0.
 
 - `projects.json` - every project: shelf, name, link, blurb, icon, App Store id
 - `scripts/page.html` + `scripts/build.py` - the template and the build. `index.html` is generated, never edit it
+- `scripts/sync-docs.sh` - rebuilds `docs/` from every public repo and labs folder that has `docs/ARCHITECTURE.md` (nightly via `sync-docs.yml`). `docs.html` reads them from GitHub, so no deploy is needed. Fix a doc in its own repo, never here
+- `sw.js` - retired worker that removes itself; keep it
 - `CNAME` - custom domain
 - `robots.txt` - crawler directives
 - `sitemap.xml` - search engine sitemap

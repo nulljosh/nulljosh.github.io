@@ -68,3 +68,5 @@ jaybulb-api lives in its own folder. The Coda tables are `quotestreak_scores`, `
 - `game.js` throws if a game element is missing, so it never loads on the landing page.
 - Pre-commit rejects files over about 5,000 tokens. Split new UI into its own file instead of growing `game.js`.
 - The bundle id `com.heyitsmejosh.quotable` is tied to ASC record 6804394619 and never changes.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/coda/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the coda repo.</p>

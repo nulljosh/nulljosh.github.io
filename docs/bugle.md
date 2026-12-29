@@ -70,3 +70,5 @@ A refresh fetches every followed feed at once, parses each into entries tagged w
 - Deploy the web from the bugle root (`npx wrangler pages deploy --branch=main`), never from `web/`, or `functions/` is left out. Bump the `?v=` on reader assets and `CACHE` in `sw.js` on every web change.
 - The pre-commit hook rejects files over about 5000 tokens; split a file before it grows past that.
 - DEBUG self-checks run at launch in `JournalApp.init`; `node test.mjs` covers the web side.
+
+<p class="src">Source: <a href="https://github.com/nulljosh/bugle/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the bugle repo.</p>
