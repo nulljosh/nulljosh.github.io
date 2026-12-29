@@ -8,7 +8,7 @@ It runs in a browser and as apps on iPhone, Mac, and Apple Watch. The rules are 
 
 ## How it runs
 
-**Web:** User navigates to toroid.heyitsmejosh.com. The landing page (`index.html`) shows a hero and a live board in the background, pre-loaded with a Gosper gun pattern. `play.html` is the full interactive version: draw patterns by clicking cells, step or auto-run at variable speeds, clear, randomize, or load a preset pattern. The grid size is responsive to viewport size; patterns are preserved when the grid resizes. The engine is `life.js` (see below).
+**Web:** User navigates to toroid.jaybulb.com. The landing page (`index.html`) shows a hero and a live board in the background, pre-loaded with a Gosper gun pattern. `play.html` is the full interactive version: draw patterns by clicking cells, step or auto-run at variable speeds, clear, randomize, or load a preset pattern. The grid size is responsive to viewport size; patterns are preserved when the grid resizes. The engine is `life.js` (see below).
 
 **iOS/macOS:** Apps launch with a blank grid. SwiftUI views let users click cells to toggle them, press buttons to step/run, adjust speed, and load preset patterns. The engine is `Life.swift`, a line-for-line port of `life.js`. macOS gets a slightly larger default window.
 
