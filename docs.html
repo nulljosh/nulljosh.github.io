@@ -37,7 +37,8 @@ article th,article td{text-align:left;vertical-align:top;padding:.5rem .75rem .5
 article th{color:var(--color-secondary);font-weight:600;}
 article td:first-child{white-space:nowrap;}
 article a{text-decoration-color:var(--color-secondary);}
-article ul.list{list-style:none;padding:0;columns:9rem;}
+article ul.list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));column-gap:1rem;}
+article img{max-width:100%;height:auto;}
 .list a{display:block;padding:.45rem 0;}
 .src{margin-top:3rem;color:var(--color-secondary);font-size:.8125rem;}
 @media (max-width:720px){
@@ -73,6 +74,13 @@ async function show() {
   if (!repos.includes(r)) { doc.innerHTML = intro; return; }
   const md = await get(`${r}.md`).then(x => x.text());
   doc.innerHTML = DOMPurify.sanitize(marked.parse(md.replace(/^# Architecture/m, '# ' + label[r])));
+  // pictures and links are relative to the doc's own repo, not to this site
+  const src = doc.querySelector('.src a')?.href;
+  if (src) doc.querySelectorAll('img[src], a[href]').forEach(el => {
+    const k = el.tagName === 'IMG' ? 'src' : 'href', v = el.getAttribute(k);
+    if (/^([a-z]+:|#|\/\/)/i.test(v)) return;
+    el[k] = new URL(v, k === 'src' ? src.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/') : src).href;
+  });
   doc.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'table'; t.replaceWith(w); w.append(t); });
   document.title = `${label[r]} docs, Joshua Trommel`;
   scrollTo(0, 0);
