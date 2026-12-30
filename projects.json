@@ -246,11 +246,11 @@
     "icon": "images/apps/mirage.webp"
    },
    {
-    "name": "Toroid",
-    "url": "https://toroid.jaybulb.com",
+    "name": "Sockeye",
+    "url": "https://sockeye.jaybulb.com",
     "blurb": "Conway's Game of Life, a pattern simulator, on a wrapping grid",
     "store": "6806324937",
-    "icon": "images/apps/toroid.webp"
+    "icon": "images/apps/sockeye.webp"
    }
   ]
  }
