@@ -240,10 +240,10 @@
     "icon": "images/apps/coda.webp"
    },
    {
-    "name": "Mirage",
-    "url": "https://mirage.jaybulb.com",
-    "blurb": "A small desert platformer that runs inside Joshua Tree, a computer built from scratch",
-    "icon": "images/apps/mirage.webp"
+    "name": "Dowser",
+    "url": "https://dowser.jaybulb.com",
+    "blurb": "A small desert platformer about a borrowed walking stick and a town that is out of water",
+    "icon": "images/apps/dowser.webp"
    },
    {
     "name": "Sockeye",
