@@ -1,14 +1,14 @@
 # Architecture
 
-Toroid plays Conway's Game of Life. You get a grid of squares. Click to switch squares on, press play, and they live, die, and multiply by four simple rules. Patterns grow, settle, or march across the board on their own. There are no accounts, no sign-up, and nothing is saved or sent anywhere.
+Sockeye plays Conway's Game of Life. You get a grid of squares. Click to switch squares on, press play, and they live, die, and multiply by four simple rules. Patterns grow, settle, or march across the board on their own. There are no accounts, no sign-up, and nothing is saved or sent anywhere.
 
-The board has no edges. Anything that walks off the right side comes back on the left, and off the top comes back on the bottom, the way the surface of a doughnut joins up to itself. That is what "toroid" means.
+The board has no edges. Anything that walks off the right side comes back on the left, and off the top comes back on the bottom, the way the surface of a doughnut joins up to itself. That shape is a torus. Sockeye salmon do the same: they leave, and come back to where they started.
 
 It runs in a browser and as apps on iPhone, Mac, and Apple Watch. The rules are written twice, once for the web and once for the Apple apps, and both are checked against the same tests so they cannot drift apart.
 
 ## How it runs
 
-**Web:** User navigates to toroid.jaybulb.com. The landing page (`index.html`) shows a hero and a live board in the background, pre-loaded with a Gosper gun pattern. `play.html` is the full interactive version: draw patterns by clicking cells, step or auto-run at variable speeds, clear, randomize, or load a preset pattern. The grid size is responsive to viewport size; patterns are preserved when the grid resizes. The engine is `life.js` (see below).
+**Web:** User navigates to sockeye.jaybulb.com. The landing page (`index.html`) shows a hero and a live board in the background, pre-loaded with a Gosper gun pattern. `play.html` is the full interactive version: draw patterns by clicking cells, step or auto-run at variable speeds, clear, randomize, or load a preset pattern. The grid size is responsive to viewport size; patterns are preserved when the grid resizes. The engine is `life.js` (see below).
 
 **iOS/macOS:** Apps launch with a blank grid. SwiftUI views let users click cells to toggle them, press buttons to step/run, adjust speed, and load preset patterns. The engine is `Life.swift`, a line-for-line port of `life.js`. macOS gets a slightly larger default window.
 
@@ -52,7 +52,7 @@ The board is one long list of bytes, one per square, rather than a grid of grids
 
 | File | What it owns |
 |---|---|
-| `watchos/ToroidWatchApp.swift` | watchOS app entry point. Single `NavigationStack` with `ContentView` (page navigation). |
+| `watchos/SockeyeWatchApp.swift` | watchOS app entry point. Single `NavigationStack` with `ContentView` (page navigation). |
 | `watchos/Views/GridView.swift` | 12x12 grid display. Shows live cells as filled squares, dead cells as empty. Read-only on this view. |
 | `watchos/Views/ControlsView.swift` | Buttons to step/run and toggle auto-play. Speed control (fast/medium/slow). Tap targets sized for watch interaction. |
 | `watchos/Models/Life.swift` | 12x12 Game of Life engine. Simplified for a smaller board. |
@@ -60,7 +60,7 @@ The board is one long list of bytes, one per square, rather than a grid of grids
 
 ## Kotlin Multiplatform
 
-Note: Toroid's KMP implementation (if created) would mirror the JavaScript and Swift engines, sharing the same test cases in Kotlin.
+Note: Sockeye's KMP implementation (if created) would mirror the JavaScript and Swift engines, sharing the same test cases in Kotlin.
 
 ## Cloudflare Workers
 
@@ -84,4 +84,4 @@ Note: Toroid's KMP implementation (if created) would mirror the JavaScript and S
 - **Wrapping on tiny boards:** On a 1x1 board, a cell is its own neighbor in all 8 directions, so it sees itself 8 times. This is correct toroidal behavior. On a 1xN board, each cell sees itself 6 times (horizontally and vertically, but not diagonally). All edge cases are handled by the modulo arithmetic, not special-cased.
 - **No persistence:** The app does not save state across sessions. Each launch starts with a blank grid or a preset. This is by design to keep the app focused and simple.
 
-<p class="src">Source: <a href="https://github.com/nulljosh/toroid/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the toroid repo.</p>
+<p class="src">Source: <a href="https://github.com/nulljosh/sockeye/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the sockeye repo.</p>

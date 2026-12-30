@@ -1,14 +1,14 @@
 # Architecture
 
-Secretary is a phone number that answers for you. Someone calls it and has a real spoken conversation. Someone texts it and gets a written reply. An AI does the talking (Claude when it has credit, otherwise free Gemini or Workers AI), and it remembers the thread, so the caller does not have to repeat themselves. It can also work the other way around and place a call or send a text on your behalf with a goal in mind, like chasing a refund or cancelling a subscription.
+Millie is a phone number that answers for you. Someone calls it and has a real spoken conversation. Someone texts it and gets a written reply. An AI does the talking (Claude when it has credit, otherwise free Gemini or Workers AI), and it remembers the thread, so the caller does not have to repeat themselves. It can also work the other way around and place a call or send a text on your behalf with a goal in mind, like chasing a refund or cancelling a subscription.
 
 The number comes from Twilio, the phone company that lets software send and receive calls and texts. Everything else is one small program running on Cloudflare's network. A thread is kept for an hour, a short note per caller for 30 days, and call transcripts for 7 days.
 
 ## How it runs
 
-Someone texts the number. Twilio hands the message to Secretary, the AI writes a reply, and Twilio sends it back. Someone calls instead: Secretary answers with a greeting, listens for them to finish speaking, passes what they said to the AI along with the rest of the conversation, speaks the answer aloud, and listens again. That loop repeats until the AI says goodbye. When the call ends, Twilio tells Secretary, and Secretary texts Joshua what the caller said. Every inbound text is forwarded to Joshua too, before the AI even answers.
+Someone texts the number. Twilio hands the message to the Worker, the AI writes a reply, and Twilio sends it back. Someone calls instead: Millie answers with a greeting, listens for them to finish speaking, passes what they said to the AI along with the rest of the conversation, speaks the answer aloud, and listens again. That loop repeats until the AI says goodbye. When the call ends, Twilio tells the Worker, and Millie texts Joshua what the caller said. Every inbound text is forwarded to Joshua too, before the AI even answers.
 
-Going the other way, you give Secretary a phone number and what you want out of the call or text, along with a password so only you can do it. Secretary tells Twilio to dial, and the AI runs the conversation with that goal in mind. It waits through hold music, presses menu keys, and when a human agent asks for a PIN it rings your phone, then takes the call back after you hang up.
+Going the other way, you give Millie a phone number and what you want out of the call or text, along with a password so only you can do it. The Worker tells Twilio to dial, and the AI runs the conversation with that goal in mind. It waits through hold music, presses menu keys, and when a human agent asks for a PIN it rings your phone, then takes the call back after you hang up.
 
 | File | What it owns |
 |---|---|
@@ -17,7 +17,7 @@ Going the other way, you give Secretary a phone number and what you want out of 
 | `src/voice.ts`, `src/lines.ts` | Turning a line into speech, and the fixed lines and goodbyes. |
 | `src/live.ts` | The feed the Mac app listens to, lines typed in the app, and the way to the Mac. |
 | `src/owner.ts` | Joshua's own calls and texts, and the texted code that opens the private half. |
-| `src/desk.ts` | What Joshua may do on his Mac by phone, and the checks before it happens. The Mac's side is `macos/Secretary/Desk.swift`. |
+| `src/desk.ts` | What Joshua may do on his Mac by phone, and the checks before it happens. The Mac's side is `macos/Millie/Desk.swift`. |
 | `src/transcript.ts` | Signed transcript links and the transcript page. |
 | `src/memory.ts` | The 30-day note per caller: recall into the prompt, rewrite after each conversation, forget on request. |
 | `src/screen.ts` | Spoofed caller ID check and the block list. |
@@ -35,10 +35,10 @@ Going the other way, you give Secretary a phone number and what you want out of 
 
 ## Brand
 
-`brand/` holds the design system: `BRAND.md`, `tokens.css`, `mark.svg` and the 1024 icon. `Secretary.icon` is the Icon Composer bundle. The landing's own `landing/tokens.css` follows Plank and Keyrate (neutral paper and ink, one accent), and uses the same blue, `#0847c4`.
+`brand/` holds the design system: `BRAND.md`, `tokens.css`, `mark.svg` and the 1024 icon. `Millie.icon` is the Icon Composer bundle. The landing's own `landing/tokens.css` follows Plank and Keyrate (neutral paper and ink, one accent), and uses the same blue, `#0847c4`.
 
 ## Gotchas
 
-Twilio signature verification uses HMAC-SHA1 without timestamp/replay protection. Replay defense should be added if abuse shows up. Adding a custom domain turns the workers.dev address off unless `workers_dev = true` is set; Twilio webhooks point at secretary.jaybulb.com. Workers AI shares its daily quota with every other Worker on the account.
+Twilio signature verification uses HMAC-SHA1 without timestamp/replay protection. Replay defense should be added if abuse shows up. Adding a custom domain turns the workers.dev address off unless `workers_dev = true` is set; the site is millie.jaybulb.com, and Twilio webhooks still point at secretary.jaybulb.com, the first name, which the same Worker answers. Workers AI shares its daily quota with every other Worker on the account.
 
-<p class="src">Source: <a href="https://github.com/nulljosh/secretary/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the secretary repo.</p>
+<p class="src">Source: <a href="https://github.com/nulljosh/millie/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the millie repo.</p>
