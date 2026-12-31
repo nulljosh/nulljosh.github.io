@@ -22,10 +22,7 @@ publicly invisible, and pulling records mid-conduct-review is a bad optic. Nothi
 ## Fleet design (2026-09-25)
 
 ## Someday / Explore
-- [ ] "Null folio" idea (from Null folio.pdf, imported 2026-07-21): a folio/resume variant needing a better name, should mirror the main site's style more closely, and wants Animoji-style avatars with animations. Scoped to the personal iOS build (`ios/`): it now follows the site's look, reads `projects.json`, and the still memoji bobs. Left for Joshua: pick the name, and export a real Animoji to replace the still.
-
-## Deferred (2026-07-21)
-- [ ] Custom SVG piece-level animation of the Animoji (e.g. animate.css-style or custom)
+- [ ] "Null folio" idea (from Null folio.pdf, imported 2026-07-21): a folio/resume variant needing a better name, should mirror the main site's style more closely, and wants Animoji-style avatars with animations. Scoped to the personal iOS build (`ios/`): it now follows the site's look, reads `projects.json`, and the still memoji bobs, blinks and raises its brows. Left for Joshua: pick the name, and export a real Animoji to replace the still.
 
 ## App Store submission freeze, LIFTED 2026-08-18
 Freeze lifted 2026-08-18 (Guideline 5.6 suspension expired). Submitted that day and now
