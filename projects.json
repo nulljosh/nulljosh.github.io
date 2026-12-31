@@ -175,6 +175,13 @@
     "blurb": "The unofficial GTA VI map: every place in Leonida and all 91 missions",
     "icon": "images/apps/flamingo.webp",
     "store": "6839451677"
+   },
+   {
+    "name": "Pith Compressor",
+    "url": "https://pith.jaybulb.com",
+    "blurb": "Pith makes files smaller without losing a single byte",
+    "store": "6852645510",
+    "icon": "images/apps/pithcompressor.webp"
    }
   ]
  },
