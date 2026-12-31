@@ -180,6 +180,7 @@ Rows live in D1 and files live in KV, behind the `jaybulb-api` Worker. The schem
 | `scripts/make-appicon.sh` | Rebuilds the app icon PNGs from `icon.svg`. Always use it, never export by hand. |
 | `scripts/screenshots.mjs` | Captures hero screenshots in light and dark, with Playwright. |
 | `scripts/backfill-enrich.sh` | One-off. Writes specs and plans for old posts that have none. |
+| `scripts/training-data.mjs` | Writes the model's voted-up ideas as training examples for a model of our own, one JSON chat per line. `node scripts/training-data.mjs > ideas.jsonl` |
 | `scripts/set-resend-key.sh` | Checks a Resend key with Resend before it is stored. |
 | `scripts/simplify.sh` | Creates the standard folders if they are missing. |
 
