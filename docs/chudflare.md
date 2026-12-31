@@ -71,4 +71,4 @@ GitHub Actions runs `.github/workflows/test.yml` (layout check, formatting, vet,
 
 The website is built with `python3 site/build.py` and published as static files with Wrangler, using `wrangler.jsonc`. A push does not deploy it.
 
-<p class="src">Source: <a href="https://github.com/nulljosh/chudflare/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the chudflare repo.</p>
+<p class="src">Source: <a href="https://github.com/nulljosh/labs/blob/HEAD/chudflare/docs/ARCHITECTURE.md">chudflare/docs/ARCHITECTURE.md</a> in the labs repo.</p>

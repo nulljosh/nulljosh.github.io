@@ -36,4 +36,4 @@ Personal security dojo. Three tracks: web penetration testing (OWASP Juice Shop)
 4. Write a summary in the track's `solutions.md` (approach, tools, code snippet if applicable).
 5. Nothing here targets anything but the local instance and local binaries.
 
-<p class="src">Source: <a href="https://github.com/nulljosh/grouse/blob/HEAD/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> in the grouse repo.</p>
+<p class="src">Source: <a href="https://github.com/nulljosh/labs/blob/HEAD/grouse/docs/ARCHITECTURE.md">grouse/docs/ARCHITECTURE.md</a> in the labs repo.</p>
