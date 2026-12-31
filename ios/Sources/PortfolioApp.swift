@@ -214,10 +214,17 @@ struct MemojiView: View {
     /// A skin-colored lid that comes down over the eye.
     private func lid(_ box: CGRect, tilt: Double, closed: Double) -> some View {
         Ellipse()
-            .fill(Color(red: 226 / 255, green: 207 / 255, blue: 184 / 255))
-            .frame(width: box.width * scale, height: box.height * scale)
+            .fill(Color(red: 244 / 255, green: 226 / 255, blue: 209 / 255))
+            .frame(width: box.width * 1.1 * scale, height: box.height * scale)
             .mask(alignment: .top) {
                 Rectangle().frame(height: box.height * scale * closed)
+            }
+            // The lashes, so a closed eye reads as closed and not as a blank lens.
+            .overlay {
+                Ellipse().trim(from: 0.06, to: 0.44)
+                    .stroke(Color(red: 110 / 255, green: 72 / 255, blue: 48 / 255), style: StrokeStyle(lineWidth: 6 * scale, lineCap: .round))
+                    .frame(width: box.width * 1.1 * scale, height: box.height * scale)
+                    .opacity(closed * closed)
             }
             .rotationEffect(.degrees(tilt))
             .position(x: box.midX * scale, y: box.midY * scale)
